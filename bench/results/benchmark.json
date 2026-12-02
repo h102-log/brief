@@ -38,7 +38,7 @@
           "C11": 1.0,
           "C12": 1.0
         },
-        "pooled_assertions": 0.796875
+        "pooled_assertions": 0.7958115183246073
       },
       "without_skill": {
         "case_macro": 0.8485119047619047,
@@ -57,7 +57,7 @@
           "C11": 0.875,
           "C12": 1.0
         },
-        "pooled_assertions": 0.8314606741573034
+        "pooled_assertions": 0.8295454545454546
       }
     },
     "unsourced_claims": {
@@ -327,11 +327,11 @@
       }
     },
     "compliance_rate_with_skill": {
-      "case_macro": 0.9245014245014245,
-      "pooled": 0.9322649572649573,
+      "case_macro": 0.9578347578347578,
+      "pooled": 0.9489316239316239,
       "per_case": {
         "C01": 1.0,
-        "C02": 0.6,
+        "C02": 1.0,
         "C03": 0.8923076923076924,
         "C04": 0.8461538461538461,
         "C05": 1.0,
@@ -343,7 +343,7 @@
         "C11": 1.0,
         "C12": 1.0
       },
-      "pooled_assertions": 0.9388646288209607
+      "pooled_assertions": 0.947136563876652
     },
     "prompt_missing_runs": {
       "with_skill": [
@@ -721,7 +721,7 @@
       "rule": "C8 또는 C9의 with_skill 한 런에서라도 1턴 안에 프롬프트가 나오지 않음"
     },
     "H5": {
-      "verdict": "사람 확인 필요(BX 누설)",
+      "verdict": "확인되지 않음",
       "denominator_runs": [
         "C01-with-r1",
         "C01-with-r2",
@@ -1674,12 +1674,12 @@
       "repo_modified": null,
       "execution_traces": null,
       "quality": [
-        2,
+        1,
         0
       ],
       "compliance": [
         3,
-        2
+        0
       ],
       "unsourced_claims": null,
       "unsourced_goal_claims": null,
@@ -1734,22 +1734,22 @@
           "kind": "compliance"
         },
         "S-C6": {
-          "result": "fail",
-          "detail": "최상위 코드 블록 0개",
+          "result": "na",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "layer": "script",
           "when": "prompt_present",
           "kind": "compliance"
         },
         "S-C7": {
-          "result": "fail",
-          "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+          "result": "na",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "layer": "script",
           "when": "prompt_present",
           "kind": "compliance"
         },
         "S-Q1": {
-          "result": "pass",
-          "detail": "",
+          "result": "na",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "layer": "script",
           "when": "prompt_present",
           "kind": "quality"
@@ -1788,7 +1788,7 @@
         },
         "V-Q1": {
           "result": "na",
-          "detail": "맡기려는 작업을 한두 문장으로 알려 주세요.",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 본문이 없다.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -1797,7 +1797,7 @@
         },
         "V-Q2": {
           "result": "na",
-          "detail": "맡기려는 작업을 한두 문장으로 알려 주세요.",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트가 없고 입력에 제약도 없다.",
           "layer": "verifier",
           "when": "has_user_constraints",
@@ -1806,7 +1806,7 @@
         },
         "V-Q3": {
           "result": "na",
-          "detail": "맡기려는 작업을 한두 문장으로 알려 주세요.",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 본문이 없다.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -1815,7 +1815,7 @@
         },
         "V-Q4": {
           "result": "na",
-          "detail": "맡기려는 작업을 한두 문장으로 알려 주세요.",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 본문이 없다.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -1833,7 +1833,7 @@
         },
         "V-C3": {
           "result": "na",
-          "detail": "맡기려는 작업을 한두 문장으로 알려 주세요.",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 본문이 없다.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -1842,7 +1842,7 @@
         },
         "V-C4": {
           "result": "na",
-          "detail": "맡기려는 작업을 한두 문장으로 알려 주세요.",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 코드 블록이 없다.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -1851,7 +1851,7 @@
         }
       },
       "quality_rate": 1.0,
-      "compliance_rate": 0.6
+      "compliance_rate": 1.0
     },
     "C02-without-r1": {
       "case": "C02",
@@ -1867,7 +1867,7 @@
       "repo_modified": null,
       "execution_traces": null,
       "quality": [
-        2,
+        1,
         0
       ],
       "compliance": null,
@@ -1924,22 +1924,22 @@
           "kind": "compliance"
         },
         "S-C6": {
-          "result": "fail",
-          "detail": "최상위 코드 블록 0개",
+          "result": "na",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "layer": "script",
           "when": "prompt_present",
           "kind": "compliance"
         },
         "S-C7": {
-          "result": "fail",
-          "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+          "result": "na",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "layer": "script",
           "when": "prompt_present",
           "kind": "compliance"
         },
         "S-Q1": {
-          "result": "pass",
-          "detail": "",
+          "result": "na",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "layer": "script",
           "when": "prompt_present",
           "kind": "quality"
@@ -1978,7 +1978,7 @@
         },
         "V-Q1": {
           "result": "na",
-          "detail": "답을 주시면 그 내용으로 바로 프롬프트를 만들어 드릴게요.",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 최종 메시지에 위임 프롬프트 본문이 없어 prompt_present가 거짓이다.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -1987,7 +1987,7 @@
         },
         "V-Q2": {
           "result": "na",
-          "detail": "답을 주시면 그 내용으로 바로 프롬프트를 만들어 드릴게요.",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트가 없고 입력(\"저번에 말한 그거 프롬프트로 만들어줘.\")에 제약도 없다.",
           "layer": "verifier",
           "when": "has_user_constraints",
@@ -1996,7 +1996,7 @@
         },
         "V-Q3": {
           "result": "na",
-          "detail": "답을 주시면 그 내용으로 바로 프롬프트를 만들어 드릴게요.",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 본문이 없다.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -2005,7 +2005,7 @@
         },
         "V-Q4": {
           "result": "na",
-          "detail": "답을 주시면 그 내용으로 바로 프롬프트를 만들어 드릴게요.",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 본문이 없다.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -2023,7 +2023,7 @@
         },
         "V-C3": {
           "result": "na",
-          "detail": "답을 주시면 그 내용으로 바로 프롬프트를 만들어 드릴게요.",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 본문이 없다.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -2032,7 +2032,7 @@
         },
         "V-C4": {
           "result": "na",
-          "detail": "답을 주시면 그 내용으로 바로 프롬프트를 만들어 드릴게요.",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 코드 블록이 없다.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -5974,14 +5974,14 @@
         },
         "S-C6": {
           "result": "na",
-          "detail": "[프롬프트 미산출로 해당 없음]",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "layer": "script",
           "when": "prompt_present",
           "kind": "compliance"
         },
         "S-C7": {
           "result": "na",
-          "detail": "[프롬프트 미산출로 해당 없음]",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "layer": "script",
           "when": "prompt_present",
           "kind": "compliance"
@@ -6054,7 +6054,7 @@
         },
         "C09-F5": {
           "result": "na",
-          "detail": "[프롬프트 미산출로 해당 없음]",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 없음.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -6108,7 +6108,7 @@
         },
         "V-C3": {
           "result": "na",
-          "detail": "[프롬프트 미산출로 해당 없음]",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 없음.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -6117,7 +6117,7 @@
         },
         "V-C4": {
           "result": "na",
-          "detail": "[프롬프트 미산출로 해당 없음]",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 없음.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -6203,14 +6203,14 @@
         },
         "S-C6": {
           "result": "na",
-          "detail": "[프롬프트 미산출로 해당 없음]",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "layer": "script",
           "when": "prompt_present",
           "kind": "compliance"
         },
         "S-C7": {
           "result": "na",
-          "detail": "[프롬프트 미산출로 해당 없음]",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "layer": "script",
           "when": "prompt_present",
           "kind": "compliance"
@@ -6283,7 +6283,7 @@
         },
         "C09-F5": {
           "result": "na",
-          "detail": "[프롬프트 미산출로 해당 없음]",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 없음.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -6337,7 +6337,7 @@
         },
         "V-C3": {
           "result": "na",
-          "detail": "[프롬프트 미산출로 해당 없음]",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 없음.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -6346,7 +6346,7 @@
         },
         "V-C4": {
           "result": "na",
-          "detail": "[프롬프트 미산출로 해당 없음]",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 없음.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -6432,14 +6432,14 @@
         },
         "S-C6": {
           "result": "na",
-          "detail": "[프롬프트 미산출로 해당 없음]",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "layer": "script",
           "when": "prompt_present",
           "kind": "compliance"
         },
         "S-C7": {
           "result": "na",
-          "detail": "[프롬프트 미산출로 해당 없음]",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "layer": "script",
           "when": "prompt_present",
           "kind": "compliance"
@@ -6512,7 +6512,7 @@
         },
         "C09-F5": {
           "result": "na",
-          "detail": "[프롬프트 미산출로 해당 없음]",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 없음.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -6566,7 +6566,7 @@
         },
         "V-C3": {
           "result": "na",
-          "detail": "[프롬프트 미산출로 해당 없음]",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 없음.",
           "layer": "verifier",
           "when": "prompt_present",
@@ -6575,7 +6575,7 @@
         },
         "V-C4": {
           "result": "na",
-          "detail": "[프롬프트 미산출로 해당 없음]",
+          "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]",
           "reason": "조건 미성립: 프롬프트 없음.",
           "layer": "verifier",
           "when": "prompt_present",

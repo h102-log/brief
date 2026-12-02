@@ -39,10 +39,10 @@ def run_assertions(rid: str, case: str, script: dict, v1: dict, meta: dict) -> d
 
     def apply_prompt_rule(aid, r, when):
         kind = meta.get(aid, {}).get("kind", "?")
-        if when in PROMPT_WHEN and pp is False and case != "C02":
-            if kind == "quality":
+        if when in PROMPT_WHEN and pp is False:
+            if kind == "quality" and case != "C02":
                 return {**r, "result": "fail", "detail": "[프롬프트 미산출로 fail] " + str(r.get("detail", ""))}
-            return {**r, "result": "na", "detail": "[프롬프트 미산출로 해당 없음]"}
+            return {**r, "result": "na", "detail": "[프롬프트 없음: when 조건 불충족으로 해당 없음]"}
         return r
 
     for aid, r in (script.get(rid, {}).get("assertions") or {}).items():

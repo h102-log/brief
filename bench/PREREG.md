@@ -79,3 +79,8 @@
 - 효과: 검증자·비교자가 조건을 드러내는 런 폴더(`runs/<run_id>`)와 떨어진 곳에서 일한다. 비용이 호출마다 정확히 기록된다.
 - 바뀐 파일: `tools/grade_cli.py`(새), `tools/benchlib.py`(`max_attempts`), `tools/runctl.py`·`tools/run_cli.py`(시도 한도).
 - 해시 목록 갱신: 루트 `8417d2251a5f719fc375794050cf54e31e4f4342c0beb7fc458698d81e8f14bd` → `8bcb73ce6f18efe7cdd4b5d09c6f4230ed19f0d48fa98a2f3c658ff5859dc667`. fixed·fixtures·PLAN.md는 그대로다.
+
+## 장치 수정 4 — 집계기의 C02 처리 버그 (2026-12-02, 5단계 채점 뒤)
+
+`tools/aggregate.py`가 C02 런에서 프롬프트가 없을 때 when=prompt_present인 단언을 해당 없음으로 바꾸지 않고, 스크립트가 계산한 실패를 그대로 두었다. 그 결과 C02-with-r1의 S-C6·S-C7이 준수 실패로 집계됐다. 고정 규칙(`when_definitions.md`, `verdict_rules.md` "지표 정의")은 두 가지다. 프롬프트가 없으면 when=prompt_present 단언은 해당 없음이고, 실패로 세는 것은 C02를 뺀 케이스의 품질 단언뿐이다. 코드를 이 규칙에 맞게 고쳤다. 판정 기준은 바꾸지 않았다. 자체 시험은 48개 모두 통과했다.
+- 해시 목록 갱신: 루트 `8bcb73ce6f18efe7cdd4b5d09c6f4230ed19f0d48fa98a2f3c658ff5859dc667` → `c34e1be732ee4464de541c4dc183236deceb939ccd975f2e84fa8d5819c06cfe`(바뀐 파일은 `tools/aggregate.py`뿐).
