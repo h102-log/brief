@@ -390,3 +390,8 @@ def final_prompt(rd: Path) -> tuple[str, str]:
         return "\n\n".join(files.values()), "deliverable_file"
     return text, method
 
+
+def max_attempts(run_id: str) -> int:
+    """슬롯당 시도 한도. 기본 3(재실행 2회). 장치 v1로 돈 사전 점검 3슬롯은 장치 수정에 따른 재실행이 한도에 들지 않아 4(PREREG.md)."""
+    return 4 if run_id in load_json(FIXED / "run_matrix.json")["precheck"] else 3
+

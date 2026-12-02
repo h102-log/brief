@@ -20,7 +20,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from benchlib import (FIXED, FIXTURES, PROTOCOL, SKIP_LABEL, WS_ROOT, ask_files, attachments, dump_json, find_transcript,
+from benchlib import (FIXED, FIXTURES, max_attempts, PROTOCOL, SKIP_LABEL, WS_ROOT, ask_files, attachments, dump_json, find_transcript,
                       intent_free_text, is_json_text, load_case, load_json, matrix, nonspace_len, norm_ws, parse_ask_file,
                       read_records, run_dir, run_state, save_run_state, sha256_file, slot, split_turns, tool_names_from_snapshot,
                       tool_results, tool_uses, top_level_blocks, tree_checksum, turn_device_problems, turn_final_text,
@@ -51,8 +51,8 @@ def cmd_prepare(a):
         if not a.rerun:
             die(f"{a.run_id}: 이미 준비됨. 다시 실행하려면 --rerun 사유")
         attempt = st.get("attempt", 1) + 1
-        if attempt > 3:
-            die(f"{a.run_id}: 재실행 2회 초과 → 장치 실패로 보고")
+        if attempt > max_attempts(a.run_id):
+            die(f"{a.run_id}: 시도 한도({max_attempts(a.run_id)}) 초과 → 장치 실패로 보고")
         arch = rd / "attempts" / f"a{st.get('attempt', 1)}"
         arch.mkdir(parents=True, exist_ok=True)
         for p in list(rd.iterdir()):

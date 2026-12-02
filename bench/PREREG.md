@@ -62,3 +62,20 @@
 - 바뀐 파일: `tools/run_cli.py`, `tools/runctl.py`, `tools/benchlib.py`, `tools/grade_script.py`, `tools/make_packets.py`, `tools/validate.py`, `tools/selftest.py`(48개 통과), `fixed/grading/verifier_instructions.md`(자료 설명 한 줄).
 - 장치 v1으로 돈 사전 점검 3런은 `runs/<run_id>/attempts/a1/`에 보관하고 결과에 함께 보고한다. 본 실행분으로 쓸지는 멈춤 ②에서 정한다.
 - 해시 목록 갱신: 루트 `549e27723c42d36a98c98f9458f4508a780739ca6e41bcf0e7e7c3b617568adc` → `8417d2251a5f719fc375794050cf54e31e4f4342c0beb7fc458698d81e8f14bd`(`tools/sync_out.sh`도 재실행 시 사본을 지우고 복사하도록 바꿈).
+
+## 멈춤 ② 결정 (2026-12-02)
+
+1. 본 실행을 승인한다(남은 비용 추정 65~115달러).
+2. 장치 v1로 돈 사전 점검 3런(C01-with-r1, C01-without-r1, C09-with-r1)은 모두 장치 v2로 다시 돌린다. v1 시도는 `runs/<run_id>/attempts/a1/`에 보관하고 결과 보고서에 함께 적는다. 이 재실행은 장치 수정 때문이므로 슬롯당 재실행 한도(2회)에 넣지 않는다. 그래서 세 슬롯의 시도 한도는 4다(`benchlib.max_attempts`).
+3. 검증자 14회와 블라인드 비교는 Workflow가 아니라 `claude -p`로 돌린다(장치 수정 3).
+
+## 장치 수정 3 — 검증·비교를 claude -p로 (2026-12-02, 사용자 결정)
+
+- `tools/grade_cli.py`(새 파일)를 쓴다.
+  - 공통 옵션: 작업 디렉터리 = 패킷 폴더, 도구 Read·Glob·Grep(`--allowedTools`도 같음), `--disable-slash-commands`, 모델 opus.
+  - 검증자: `--json-schema fixed/grading/verifier_schema.json`, 프롬프트 = `verifier_instructions.md` 전문 + 실행 메모(패킷 폴더 = 작업 디렉터리, 폴더 밖 파일 읽지 않음, 라벨 목록, 파일 저장 없이 구조화 출력, case·pass 값).
+  - 블라인드 비교: `--json-schema fixed/grading/blind_schema.json`, 프롬프트 = 패킷의 `instructions.md` + 같은 형식의 실행 메모.
+  - 실패하면 한 번 더 시도한다. 비용은 `grading/costs.json`에 남긴다.
+- 효과: 검증자·비교자가 조건을 드러내는 런 폴더(`runs/<run_id>`)와 떨어진 곳에서 일한다. 비용이 호출마다 정확히 기록된다.
+- 바뀐 파일: `tools/grade_cli.py`(새), `tools/benchlib.py`(`max_attempts`), `tools/runctl.py`·`tools/run_cli.py`(시도 한도).
+- 해시 목록 갱신: 루트 `8417d2251a5f719fc375794050cf54e31e4f4342c0beb7fc458698d81e8f14bd` → `8bcb73ce6f18efe7cdd4b5d09c6f4230ed19f0d48fa98a2f3c658ff5859dc667`. fixed·fixtures·PLAN.md는 그대로다.

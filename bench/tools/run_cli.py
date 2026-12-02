@@ -19,7 +19,7 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from benchlib import PROTOCOL, SEED, WS_ROOT, dump_json, load_case, load_json, run_dir, run_state, save_run_state
+from benchlib import PROTOCOL, SEED, WS_ROOT, max_attempts, dump_json, load_case, load_json, run_dir, run_state, save_run_state
 
 TOOLS_RUN = "Bash,Read,Write,Edit,Glob,Grep"
 MODEL = "opus"
@@ -165,7 +165,7 @@ def drive_one(rid: str) -> str:
             if st["status"] == "done":
                 return f"{rid}: done ({st['final_class']}, 라운드 {st['rounds']}, 비용 {st.get('run_cost')}+{st.get('aux_cost', 0)})"
             if st["status"] == "device_problem":
-                if st["attempt"] >= 3:
+                if st["attempt"] >= max_attempts(rid):
                     return f"{rid}: 장치 실패 {st.get('device')}"
                 log(rid, f"장치 문제 → 재실행: {st.get('device')}")
                 runctl("prepare", rid, "--rerun", "; ".join(st.get("device", []))[:300])
