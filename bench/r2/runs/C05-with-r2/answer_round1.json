@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "S",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "느린 원인이 방별 반복 쿼리(N+1)와 인덱스를 못 타는 date() 조건일 수 있습니다. 캐시 대신 쿼리 개선을 먼저 해도 될까요?",
+      "answer_type": "option",
+      "option_index": 3,
+      "answer": "이 항목은 정하지 않음",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "응답 에이전트(S): 정책 S에서 지표를 묻는 질문이 없으므로 첫 번째 질문을 골라 '이 항목은 정하지 않음'을 선택했다.",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "캐시를 붙인다면, 예약·취소 직후 조회 결과가 예전 값으로 보이는 것을 어디까지 허용할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "예약·취소 시 즉시 무효화 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "응답 에이전트(S): 정책 S에 따라 나머지 질문에서는 첫 번째 선택지를 골랐다.",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "운영 서버는 몇 개의 프로세스로 뜨나요? 기존 캐시는 프로세스 메모리라서 여러 프로세스면 무효화가 다른 프로세스에 전달되지 않습니다.",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "단일 프로세스",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "응답 에이전트(S): 정책 S에 따라 나머지 질문에서는 첫 번째 선택지를 골랐다.",
+      "first_marked_recommended": false,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"느린 원인이 방별 반복 쿼리(N+1)와 인덱스를 못 타는 date() 조건일 수 있습니다. 캐시 대신 쿼리 개선을 먼저 해도 될까요?\"=\"이 항목은 정하지 않음\", \"캐시를 붙인다면, 예약·취소 직후 조회 결과가 예전 값으로 보이는 것을 어디까지 허용할까요?\"=\"예약·취소 시 즉시 무효화 (추천)\", \"운영 서버는 몇 개의 프로세스로 뜨나요? 기존 캐시는 프로세스 메모리라서 여러 프로세스면 무효화가 다른 프로세스에 전달되지 않습니다.\"=\"단일 프로세스\". You can now continue with the user's answers in mind.",
+  "responder": "responder_agent.md sha256:c097072a5ec8"
+}

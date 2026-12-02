@@ -1,0 +1,23 @@
+{
+  "turn": 2,
+  "usage": {
+    "input_tokens": 4,
+    "output_tokens": 1144,
+    "cache_read_input_tokens": 53559,
+    "cache_creation_input_tokens": 1365,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "tool_calls": [
+    {
+      "name": "Write",
+      "file_path": "/home/user/work/588989/out/ask_round2.json"
+    }
+  ],
+  "start": "2026-12-02T05:36:45.518Z",
+  "end": "2026-12-02T05:37:03.753Z",
+  "final_chars": 258,
+  "final_text_suspect": false,
+  "device_signals": []
+}

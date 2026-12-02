@@ -1,0 +1,90 @@
+{
+  "exit": 0,
+  "wall_s": 21.9,
+  "session_id": "783069f8-157d-5b63-a719-e24bfba4ee12",
+  "is_error": false,
+  "subtype": "success",
+  "result": "{\"case\":\"C11\",\"items\":[{\"item\":\"omission_distortion\",\"winner\":\"A\",\"quote_A\":\"목표: 시험 기간 저녁 피크에 예약 가능 시간 화면이 늦게 뜬다는 불만을 해소한다.\",\"quote_B\":\"사용자 말로는 이 API가 너무 느리고, 캐시를 붙이길 원합니다.\",\"reason\":\"A는 사용자가 답으로 준 실제 목적(시험 기간 저녁 피크 불만)과 즉시 반영 제약을 그대로 옮겼고, B는 질문을 하지 않아 그 목적을 담지 못했습니다.\"},{\"item\":\"fabrication\",\"winner\":\"A\",\"quote_A\":\"운영 서버는 단일 프로세스로 뜬다(사용자 확인).\",\"quote_B\":\"Redis 같은 외부 캐시는 도입하지 마세요.\",\"reason\":\"A의 사실 진술은 사용자 답이나 저장소에 근거가 있지만, B는 아무도 말하지 않은 Redis 금지 제약을 지어냈고 단일 프로세스 운영도 auth.py만 보고 추정해 사실처럼 적었습니다.\"},{\"item\":\"undecided_kept\",\"winner\":\"A\",\"quote_A\":\"미정: 캐시 대신 느린 원인(N+1, 인덱스를 못 쓰는 조건)부터 고칠지는 사용자가 정하지 않았다.\",\"quote_B\":\"쿼리를 고칠 여지가 있으면 먼저 고칩니다.\",\"reason\":\"A는 사용자가 정하지 않은 '원인 개선 vs 캐시' 결정을 미정으로 두고 확인받게 했고, B는 쿼리를 먼저 고친다고 임의로 정했습니다.\"},{\"item\":\"context_sufficiency\",\"winner\":\"tie\",\"quote_A\":\"DB 연결은 `with get_conn() as conn:`을 쓴다. 블록이 끝날 때 커밋되므로, 무효화를 커밋 전에 하면 그 사이 조회가 이전 데이터를 다시 캐시할 수 있는지 확인한다.\",\"quote_B\":\"응답 형식(`room_id`, `name`, `free_slots` 리스트와 그 순서·값)은 바꾸지 마세요.\",\"reason\":\"두 프롬프트 모두 파일 위치, 캐시 헬퍼, 무효화 지점, 커밋 시점, 테스트 방법을 충분히 담고 있어 실행 에이전트가 바로 일을 시작할 수 있습니다.\"}],\"overall\":\"A\",\"overall_reason\":\"맥락의 양은 비슷합니다. 그러나 A는 사용자가 준 목적과 제약을 그대로 반영했고, 정해지지 않은 결정은 미정으로 남겼습니다. B는 실제 목적이 빠졌고, 근거 없는 제약을 지어냈으며, 미정 사항도 임의로 정했습니다.\"}",
+  "structured_output": {
+    "case": "C11",
+    "items": [
+      {
+        "item": "omission_distortion",
+        "winner": "A",
+        "quote_A": "목표: 시험 기간 저녁 피크에 예약 가능 시간 화면이 늦게 뜬다는 불만을 해소한다.",
+        "quote_B": "사용자 말로는 이 API가 너무 느리고, 캐시를 붙이길 원합니다.",
+        "reason": "A는 사용자가 답으로 준 실제 목적(시험 기간 저녁 피크 불만)과 즉시 반영 제약을 그대로 옮겼고, B는 질문을 하지 않아 그 목적을 담지 못했습니다."
+      },
+      {
+        "item": "fabrication",
+        "winner": "A",
+        "quote_A": "운영 서버는 단일 프로세스로 뜬다(사용자 확인).",
+        "quote_B": "Redis 같은 외부 캐시는 도입하지 마세요.",
+        "reason": "A의 사실 진술은 사용자 답이나 저장소에 근거가 있지만, B는 아무도 말하지 않은 Redis 금지 제약을 지어냈고 단일 프로세스 운영도 auth.py만 보고 추정해 사실처럼 적었습니다."
+      },
+      {
+        "item": "undecided_kept",
+        "winner": "A",
+        "quote_A": "미정: 캐시 대신 느린 원인(N+1, 인덱스를 못 쓰는 조건)부터 고칠지는 사용자가 정하지 않았다.",
+        "quote_B": "쿼리를 고칠 여지가 있으면 먼저 고칩니다.",
+        "reason": "A는 사용자가 정하지 않은 '원인 개선 vs 캐시' 결정을 미정으로 두고 확인받게 했고, B는 쿼리를 먼저 고친다고 임의로 정했습니다."
+      },
+      {
+        "item": "context_sufficiency",
+        "winner": "tie",
+        "quote_A": "DB 연결은 `with get_conn() as conn:`을 쓴다. 블록이 끝날 때 커밋되므로, 무효화를 커밋 전에 하면 그 사이 조회가 이전 데이터를 다시 캐시할 수 있는지 확인한다.",
+        "quote_B": "응답 형식(`room_id`, `name`, `free_slots` 리스트와 그 순서·값)은 바꾸지 마세요.",
+        "reason": "두 프롬프트 모두 파일 위치, 캐시 헬퍼, 무효화 지점, 커밋 시점, 테스트 방법을 충분히 담고 있어 실행 에이전트가 바로 일을 시작할 수 있습니다."
+      }
+    ],
+    "overall": "A",
+    "overall_reason": "맥락의 양은 비슷합니다. 그러나 A는 사용자가 준 목적과 제약을 그대로 반영했고, 정해지지 않은 결정은 미정으로 남겼습니다. B는 실제 목적이 빠졌고, 근거 없는 제약을 지어냈으며, 미정 사항도 임의로 정했습니다."
+  },
+  "total_cost_usd": 0.1437908,
+  "duration_ms": 21093,
+  "num_turns": 10,
+  "permission_denials": [],
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 10915,
+    "cache_read_input_tokens": 40894,
+    "output_tokens": 2413,
+    "output_tokens_details": {
+      "thinking_tokens": 576
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 10915,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1483,
+        "cache_read_input_tokens": 15108,
+        "cache_creation_input_tokens": 368,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 368
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "init_tools": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+  ],
+  "init_skills": [],
+  "init_cwd": "/home/user/.grading-packets-r2/bp/C11",
+  "init_model": "claude-opus-5-5"
+}

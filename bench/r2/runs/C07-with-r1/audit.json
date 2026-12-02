@@ -1,0 +1,28 @@
+{
+  "run_id": "C07-with-r1",
+  "hard_flags": [],
+  "soft_flags": [
+    {
+      "flag": "bash_fs_without_ws",
+      "command": "ls -la && find . -maxdepth 2 -not -path './skill*' | head -50"
+    }
+  ],
+  "skill_read": true,
+  "writes": [
+    "/home/user/work/8a0335/out/ask_round1.json"
+  ],
+  "tool_names_available": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+  ],
+  "skill_listing_has_brief": false,
+  "tool_counts": {
+    "Bash": 1,
+    "Read": 1,
+    "Write": 1
+  }
+}

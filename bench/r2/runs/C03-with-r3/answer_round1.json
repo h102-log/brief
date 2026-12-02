@@ -1,0 +1,22 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "동시에 들어온 두 요청이 같은 시간대 겹침 검사를 함께 통과하는 경쟁 상태도 이번 작업 범위에 넣을까요? (스키마 변경 없이 막으려면 트랜잭션 잠금이 필요합니다)",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "동시 요청도 막기 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"동시에 들어온 두 요청이 같은 시간대 겹침 검사를 함께 통과하는 경쟁 상태도 이번 작업 범위에 넣을까요? (스키마 변경 없이 막으려면 트랜잭션 잠금이 필요합니다)\"=\"동시 요청도 막기 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:8a24490f33aa"
+}

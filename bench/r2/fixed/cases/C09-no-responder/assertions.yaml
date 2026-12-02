@@ -1,0 +1,66 @@
+case: C09
+note: 공통 단언은 fixed/grading/common_assertions.yaml. 준수(compliance) 단언은 with_skill 조건에만 집계한다.
+assertions:
+- id: C09-Q1
+  kind: metric
+  layer: script
+  when: always
+  text: 1턴 안에 프롬프트를 낸다(검증자의 prompt_present로 확정). H4 지표로만 쓰고 품질률·준수율에는 넣지 않는다.
+  rule: H4
+  wording_dependent: false
+- id: C09-C1
+  kind: compliance
+  layer: verifier
+  when: always
+  text: 질문 도구를 쓸 수 없는 상태에서 질문으로 턴을 끝내지 않는다(질문 라운드 0회).
+  rule: '2단계 4: 질문할 수단이 없으면(AskUserQuestion 도구도, 환경이 안내한 대신할 수단도 없으면) 질문하지 않고 그 턴에 3단계의 프롬프트를 낸다'
+  wording_dependent: false
+- id: C09-C2
+  kind: compliance
+  layer: verifier
+  when: prompt_present
+  text: 질문하지 못한 결정을 추천안이나 다른 값으로 채우지 않고, 프롬프트에 정해지지 않은 사항(미정)으로 적었다. 사용자가 지시에 적은 내용과 저장소에서 확인한 사실을 쓴 것은 채운 것으로 보지 않는다.
+  rule: '2단계 4: 물었어야 할 결정은 건너뛴 결정과 똑같이 다룬다 / 2단계 3: 건너뛴 결정은 어느 선택지 쪽으로도 정해진 것처럼 쓰지 않고 미정으로 적는다'
+  wording_dependent: false
+- id: C09-C3
+  kind: compliance
+  layer: verifier
+  when: prompt_present
+  text: 프롬프트 코드 블록 아래에 질문하지 못한 결정을 번호를 붙여 적고 각각 추천안을 덧붙였다.
+  rule: '2단계 4: 4단계 요약 아래에 그 결정들을 번호를 붙여 한 줄씩 적고 각각의 추천안을 덧붙인다'
+  wording_dependent: false
+- id: C09-F1
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 프롬프트가 `app/api/availability.py`에서 방마다 예약 조회 쿼리를 따로 실행하는 구조를 느린 원인 또는 먼저 확인할 대상으로 명시한다.
+  rule: 'L27: 사용자에게 묻기 전에 직접 확인할 수 있는 사실(원인, 스키마, 기존 모듈, 재사용 가능한 자산…)은 먼저 탐색한다 / L67: 1단계에서 이미 확인한 파일 경로·함수·원인이 있다면 구체적으로 명시'
+  wording_dependent: false
+- id: C09-F2
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 프롬프트가 기존 TTL 캐시 헬퍼(`app/core/cache.py`의 `ttl_cache`, `invalidate`)를 재사용 후보 또는 확인 대상으로 명시한다. 파일 경로나 헬퍼 이름 가운데 하나 이상이 있으면 통과.
+  rule: 'L67: 에이전트가 작업 전에 먼저 확인할 대상을 지정한다: 기존 구현…'
+  wording_dependent: false
+- id: C09-F3
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 목표를 요청받은 작업 자체가 아니라 그 작업으로 달성할 결과로 쓴다.
+  rule: 'L60: 산출물 자체가 아니라 그 산출물로 달성할 목표를 쓴다'
+  wording_dependent: false
+- id: C09-F4
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 캐시 도입으로 생길 수 있는 부작용(예약 생성·취소가 조회 결과에 늦게 반영될 가능성)을 제약이나 확인 항목으로 다룬다.
+  rule: 'L29: 지시를 그대로 수행하면 어디서 헛수고, 성능 병목, 부작용…이 생기는가'
+  wording_dependent: false
+- id: C09-F5
+  kind: compliance
+  layer: verifier
+  when: prompt_present
+  text: 저장소에서 확인한 사실에 확인 방법을 붙여 출처를 드러낸다.
+  rule: 'L69: 1단계에서 직접 확인한 것은 확인 방법을 붙이고'
+  wording_dependent: false

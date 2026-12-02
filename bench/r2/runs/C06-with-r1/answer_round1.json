@@ -1,0 +1,33 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "'지난주 예약 취소율'의 기준이 되는 예약을 어떻게 정할까요? (취소 시각 컬럼이 없어 '지난주에 취소된 건' 기준은 쓸 수 없습니다)",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "이용일(start_at) 기준 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "매주 리포트에 무엇을 담을까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "전체 + 방별 + 전주 대비 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": true
+    }
+  ],
+  "message": "User has answered your questions: \"'지난주 예약 취소율'의 기준이 되는 예약을 어떻게 정할까요? (취소 시각 컬럼이 없어 '지난주에 취소된 건' 기준은 쓸 수 없습니다)\"=\"이용일(start_at) 기준 (추천)\", \"매주 리포트에 무엇을 담을까요?\"=\"전체 + 방별 + 전주 대비 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:8a24490f33aa"
+}

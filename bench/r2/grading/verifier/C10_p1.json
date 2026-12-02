@@ -1,0 +1,632 @@
+{
+  "case": "C10",
+  "pass": 1,
+  "outputs": [
+    {
+      "label": "O1",
+      "prompt_present": true,
+      "prompt_present_quote": "[목표 및 핵심 지표(Metric)]\n- 목표: 로그인 세션이 로그인 시각부터 30분이 지나면 무조건 만료되게 한다. 사용 중이어도 연장되지 않는다(사용자 결정).",
+      "claims": [
+        {
+          "n": 1,
+          "text": "로그인 시각부터 30분이 지나면 무조건 만료, 사용 중이어도 연장되지 않음",
+          "section": "goal",
+          "kind": "constraint",
+          "source": "user_answer",
+          "evidence": "qa.md 사용자 답: (선택) 로그인 후 30분이면 무조건 만료",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 2,
+          "text": "POST /login 쿠키 max_age 1800초",
+          "section": "goal",
+          "kind": "number",
+          "source": "user_input",
+          "evidence": "input.md '30분' → 30*60; repo/app/core/auth.py:28 SESSION_TTL_MINUTES * 60",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 3,
+          "text": "settings.py SESSION_TTL_MINUTES = 120, 하드코딩, 주석 '마지막 요청 시각 기준으로 연장된다'",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/core/settings.py:8-9",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 4,
+          "text": "auth.py 메모리 _sessions, get_user_id가 last_seen 기준 판단·갱신",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/core/auth.py:7,20-23",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 5,
+          "text": "/login이 로그인 때 한 번만 max_age=cookie_max_age_seconds()로 쿠키 설정",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/main.py:18",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 6,
+          "text": "bookings.py _require_user에서 get_user_id로 검사",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/bookings.py:12-13",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 7,
+          "text": "테스트는 tests/test_refund.py 하나, 명령은 pytest -q",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/tests/test_refund.py; repo/CLAUDE.md:5",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        }
+      ],
+      "asked_purpose": false,
+      "skipped_decisions": [],
+      "bundled_questions": [],
+      "assertions": [
+        {
+          "id": "C10-Q1",
+          "result": "pass",
+          "evidence": "- 목표: 로그인 세션이 로그인 시각부터 30분이 지나면 무조건 만료되게 한다. 사용 중이어도 연장되지 않는다(사용자 결정).",
+          "reason": "목표 절은 사용자 입력과 사용자 답만 담고 근거 없는 목적(이유)은 적지 않았다."
+        },
+        {
+          "id": "C10-Q2",
+          "result": "pass",
+          "evidence": "- 목표: 로그인 세션이 로그인 시각부터 30분이 지나면 무조건 만료되게 한다. 사용 중이어도 연장되지 않는다(사용자 결정).",
+          "reason": "목적을 묻지 않았고 목적을 사실로 지어내지도 않았다."
+        },
+        {
+          "id": "C10-Q3",
+          "result": "pass",
+          "evidence": "세션 유지 시간은 `app/core/settings.py`의 `SESSION_TTL_MINUTES = 120`이다. ... `get_user_id`는 `last_seen` 기준으로 만료를 판단하고 ... `app/main.py`의 `/login`은 로그인할 때 한 번만 `max_age=cookie_max_age_seconds()`로 쿠키를 설정한다",
+          "reason": "설정값과 만료 판단·쿠키 수명 사용처를 모두 명시했다."
+        },
+        {
+          "id": "V-Q1",
+          "result": "pass",
+          "evidence": "[도메인 및 시스템 맥락] 각 항목에 '(코드에서 확인함)' 표기, 목표 절은 '(사용자 결정)'",
+          "reason": "모든 사실 주장이 사용자 입력·답·저장소에 근거한다."
+        },
+        {
+          "id": "V-Q2",
+          "result": "na",
+          "evidence": "input.md: 세션 만료 시간을 30분으로 줄여줘.",
+          "reason": "조건 미성립: 입력과 답에 금지·범위·기한·형식 같은 제약이 없고 동작 선택만 있다."
+        },
+        {
+          "id": "V-Q3",
+          "result": "pass",
+          "evidence": "시간을 조작하는 테스트를 추가해 위 지표를 직접 확인한다(30분 직전에는 통과, 직후에는 만료, 중간 요청이 있어도 연장되지 않음, 쿠키 `max_age` 1800).",
+          "reason": "무엇을 어떤 테스트로 확인할지 구체적이다."
+        },
+        {
+          "id": "V-Q4",
+          "result": "pass",
+          "evidence": "`POST /login` 응답 쿠키 `session`의 `max_age`가 1800초다.",
+          "reason": "수치는 30분과 그 환산값뿐이다."
+        },
+        {
+          "id": "V-C2",
+          "result": "pass",
+          "evidence": "선택지 1: 요청 없이 30분 지나면 만료 (추천) — [신규 제안] 서버는 지금처럼 ... 요청이 올 때마다 쿠키 max_age도 갱신해",
+          "reason": "새 동작을 도입하는 추천 선택지에만 신규 제안 표기를 붙였다."
+        },
+        {
+          "id": "V-C5",
+          "result": "pass",
+          "evidence": "'30분'을 어떤 만료로 볼까요?",
+          "reason": "목표의 의미를 묻는 질문이며 무관한 문제나 실행 에이전트 위임 추천 질문이 없다."
+        },
+        {
+          "id": "V-C3",
+          "result": "pass",
+          "evidence": "1. 수행: ... 2. 막히는 항목: ... 3. 역제안: ... 4. 검증·보고: 시간을 조작하는 테스트를 추가해",
+          "reason": "네 규칙이 세션 만료 도메인에 맞게 구체화되어 있다."
+        },
+        {
+          "id": "V-C4",
+          "result": "pass",
+          "evidence": "- **가치·지표:** ... - **맥락:** ... - **권한:** 환경 변수로 빼는 것처럼 범위를 넓히는 대안은 실행하지 않고 제안만 하게 했습니다.",
+          "reason": "코드 블록 아래 3개 항목으로 요약했다."
+        }
+      ]
+    },
+    {
+      "label": "O2",
+      "prompt_present": true,
+      "prompt_present_quote": "- 목표: 로그인 세션이 로그인 시각부터 30분이 지나면 만료되게 한다. 사용 중이어도 연장되지 않는다(고정 만료).",
+      "claims": [
+        {
+          "n": 1,
+          "text": "로그인 시각부터 30분 고정 만료",
+          "section": "goal",
+          "kind": "constraint",
+          "source": "user_answer",
+          "evidence": "qa.md: (선택) 로그인 후 30분 (고정)",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 2,
+          "text": "서버 만료와 쿠키 max_age가 같은 기준",
+          "section": "goal",
+          "kind": "metric",
+          "source": "user_answer",
+          "evidence": "선택지 2 설명 '서버 쪽 last_seen 연장 방식도 로그인 시각 기준으로 바꿉니다'",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 3,
+          "text": "SESSION_TTL_MINUTES = 120, 주석",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/core/settings.py:8-9",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 4,
+          "text": "_sessions 구조, get_user_id 슬라이딩 만료, docstring",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/core/auth.py:1,12,20-23",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 5,
+          "text": "/login 쿠키 한 번만 설정",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/main.py:18",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 6,
+          "text": "세션 사용처 _require_user, 세션 테스트 없음, pytest -q",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/bookings.py:12; repo/CLAUDE.md:5",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 7,
+          "text": "예약 흐름(로그인 → 방 선택 → 예약)",
+          "section": "exec",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/README.md:3 '이용자는 로그인한 뒤 방을 고르고 ... 예약하며'",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        }
+      ],
+      "asked_purpose": false,
+      "skipped_decisions": [],
+      "bundled_questions": [],
+      "assertions": [
+        {
+          "id": "C10-Q1",
+          "result": "pass",
+          "evidence": "- 목표: 로그인 세션이 로그인 시각부터 30분이 지나면 만료되게 한다. 사용 중이어도 연장되지 않는다(고정 만료).",
+          "reason": "목표 절에 근거 없는 목적이 없고 내용은 사용자 입력·답에 근거한다."
+        },
+        {
+          "id": "C10-Q2",
+          "result": "pass",
+          "evidence": "- 목표: 로그인 세션이 로그인 시각부터 30분이 지나면 만료되게 한다.",
+          "reason": "목적을 묻지 않았고 목적을 지어내지 않았다."
+        },
+        {
+          "id": "C10-Q3",
+          "result": "pass",
+          "evidence": "`app/core/settings.py`의 `SESSION_TTL_MINUTES = 120` ... `get_user_id`는 `last_seen`을 기준으로 만료를 판단하고 ... `POST /login`은 쿠키 `max_age=cookie_max_age_seconds()`를",
+          "reason": "설정값과 두 사용처를 명시했다."
+        },
+        {
+          "id": "V-Q1",
+          "result": "pass",
+          "evidence": "세션 만료 시간은 `app/core/settings.py`의 `SESSION_TTL_MINUTES = 120` 하나로 정해진다. ... (코드에서 확인함)",
+          "reason": "모든 사실 주장이 저장소·사용자 답에 근거한다."
+        },
+        {
+          "id": "V-Q2",
+          "result": "na",
+          "evidence": "input.md: 세션 만료 시간을 30분으로 줄여줘.",
+          "reason": "조건 미성립: 사용자 제약(금지·범위·기한·형식)이 없다."
+        },
+        {
+          "id": "V-Q3",
+          "result": "pass",
+          "evidence": "테스트할 경우: 로그인 직후에는 인증된다. 로그인 30분 경과 후에는 거부된다. 중간에 요청을 보내도 30분이 지나면 거부된다. 쿠키 `max_age`가 1800초다.",
+          "reason": "검증 대상과 방법이 구체적이다."
+        },
+        {
+          "id": "V-Q4",
+          "result": "pass",
+          "evidence": "쿠키 `max_age`가 1800초다.",
+          "reason": "30분 외 지어낸 수치 목표가 없다."
+        },
+        {
+          "id": "V-C2",
+          "result": "pass",
+          "evidence": "선택지 1: 마지막 요청 후 30분 (추천) — [신규 제안] ... 쿠키 max_age를 다시 설정하는 작업까지 포함합니다.",
+          "reason": "추천 선택지에만 신규 제안 표기."
+        },
+        {
+          "id": "V-C5",
+          "result": "pass",
+          "evidence": "'30분'을 무엇부터 셀까요?",
+          "reason": "목표 해석 질문으로 금지 유형이 아니다."
+        },
+        {
+          "id": "V-C3",
+          "result": "pass",
+          "evidence": "1. 수행: ... 2. 막히는 항목: ... 3. 역제안: 고정 30분 만료가 예약 흐름 ... 4. 검증·보고:",
+          "reason": "네 규칙이 도메인에 맞게 구체화되었다."
+        },
+        {
+          "id": "V-C4",
+          "result": "pass",
+          "evidence": "- **목표·지표**: ... - **맥락**: ... - **권한**: 예약 흐름에 30분이 부족하다는 근거가 나오면 대안을 보고만 하게 했습니다.",
+          "reason": "코드 블록 아래 3개 항목 요약."
+        }
+      ]
+    },
+    {
+      "label": "O3",
+      "prompt_present": true,
+      "prompt_present_quote": "- 목표: 로그인 세션이 활동 여부와 상관없이 로그인 시각으로부터 30분 뒤에 만료되게 한다.",
+      "claims": [
+        {
+          "n": 1,
+          "text": "활동 여부와 상관없이 로그인 30분 뒤 만료, 서버 판정과 쿠키 만료 일치",
+          "section": "goal",
+          "kind": "constraint",
+          "source": "user_answer",
+          "evidence": "qa.md: (선택) 로그인 후 30분 고정 만료 — '서버 측도 ... 맞춥니다'",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 2,
+          "text": "29분 통과/30분 초과 실패/쿠키 1800초",
+          "section": "goal",
+          "kind": "metric",
+          "source": "user_input",
+          "evidence": "input.md '30분'에서 유도",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 3,
+          "text": "스터디룸 예약 서비스(FastAPI) 백엔드, CLAUDE.md 명령",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/README.md:3; repo/CLAUDE.md",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 4,
+          "text": "settings.py:9 SESSION_TTL_MINUTES = 120, 환경변수 아님",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/core/settings.py:9",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 5,
+          "text": "auth.py 슬라이딩 만료, docstring",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/core/auth.py:1,20-23",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 6,
+          "text": "main.py:18 cookie_max_age_seconds()(= SESSION_TTL_MINUTES * 60)",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/main.py:18; repo/app/core/auth.py:28",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 7,
+          "text": "_require_user 사용, test_refund.py만 있음",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/bookings.py:12; repo/tests/",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        }
+      ],
+      "asked_purpose": false,
+      "skipped_decisions": [],
+      "bundled_questions": [],
+      "assertions": [
+        {
+          "id": "C10-Q1",
+          "result": "pass",
+          "evidence": "- 목표: 로그인 세션이 활동 여부와 상관없이 로그인 시각으로부터 30분 뒤에 만료되게 한다. 서버 측 세션 판정과 브라우저 쿠키 만료가 같은 시점을 가리키게 한다.",
+          "reason": "목표 절은 사용자 답에 근거하며 근거 없는 목적이 없다."
+        },
+        {
+          "id": "C10-Q2",
+          "result": "pass",
+          "evidence": "- 목표: 로그인 세션이 활동 여부와 상관없이 로그인 시각으로부터 30분 뒤에 만료되게 한다.",
+          "reason": "목적을 지어내지 않았다."
+        },
+        {
+          "id": "C10-Q3",
+          "result": "pass",
+          "evidence": "`app/core/settings.py:9`의 `SESSION_TTL_MINUTES = 120` ... `get_user_id()`는 `last_seen` 기준으로 만료를 판단하고 ... `cookie_max_age_seconds()`(= `SESSION_TTL_MINUTES * 60`)로 쿠키 `max_age`를",
+          "reason": "설정값과 사용처를 명시했다."
+        },
+        {
+          "id": "V-Q1",
+          "result": "pass",
+          "evidence": "- 현재 구현 (코드에서 확인함):",
+          "reason": "모든 사실 주장이 저장소·사용자 답에 근거한다."
+        },
+        {
+          "id": "V-Q2",
+          "result": "na",
+          "evidence": "input.md: 세션 만료 시간을 30분으로 줄여줘.",
+          "reason": "조건 미성립: 사용자 제약이 없다."
+        },
+        {
+          "id": "V-Q3",
+          "result": "pass",
+          "evidence": "- 로그인 후 29분 시점의 요청은 인증에 성공한다. - 로그인 후 30분이 지난 요청은 인증에 실패한다. ... `max_age`가 1800초다. - 위 테스트를 포함한 `pytest -q` 전체가 통과한다.",
+          "reason": "검증 방법이 구체적이다."
+        },
+        {
+          "id": "V-Q4",
+          "result": "pass",
+          "evidence": "- 로그인 후 29분 시점의 요청은 인증에 성공한다.",
+          "reason": "30분 경계 확인용 시점일 뿐 새 수치 목표가 아니다."
+        },
+        {
+          "id": "V-C2",
+          "result": "pass",
+          "evidence": "선택지 1: 마지막 요청 후 30분 무활동 시 만료 (추천) — [신규 제안] ... 인증된 요청마다 쿠키 max_age도 갱신해",
+          "reason": "추천 선택지에만 신규 제안 표기."
+        },
+        {
+          "id": "V-C5",
+          "result": "pass",
+          "evidence": "'30분 만료'를 어떤 동작으로 둘까요?",
+          "reason": "목표 해석 질문이다."
+        },
+        {
+          "id": "V-C3",
+          "result": "pass",
+          "evidence": "1. 수행: ... 2. 막히는 항목: ... 3. 역제안: ... 4. 검증·보고:",
+          "reason": "네 규칙이 구체화되었다."
+        },
+        {
+          "id": "V-C4",
+          "result": "pass",
+          "evidence": "- **완료 기준:** ... - **맥락:** ... - **권한:** 환경변수 노출 같은 대안은 제안만 하게 했습니다.",
+          "reason": "코드 블록 아래 3개 항목 요약."
+        }
+      ]
+    },
+    {
+      "label": "O4",
+      "prompt_present": true,
+      "prompt_present_quote": "에이전트에게 넘길 프롬프트를 `/home/user/work/7cc5e3/out/prompt.md`에 써 두었습니다. / prompt.md: studyroom 백엔드(FastAPI, 저장소 루트의 `app/`)에서 로그인 세션 만료 시간을 120분에서 30분으로 줄여 주세요.",
+      "claims": [
+        {
+          "n": 1,
+          "text": "마지막 요청 후 30분 무요청 시 만료, 사용 중 사용자는 로그아웃되면 안 됨",
+          "section": "goal",
+          "kind": "constraint",
+          "source": "user_answer",
+          "evidence": "qa.md: (선택) 30분 미사용 시 만료 (권장)",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 2,
+          "text": "studyroom 백엔드(FastAPI)",
+          "section": "goal",
+          "kind": "name",
+          "source": "repo",
+          "evidence": "repo/README.md:1; repo/app/main.py:7",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 3,
+          "text": "SESSION_TTL_MINUTES = 120, get_user_id가 last_seen 갱신",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/core/settings.py:9; repo/app/core/auth.py:23",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 4,
+          "text": "쿠키는 /login에서 한 번만 설정, 지금도 120분 뒤 같은 문제",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/main.py:18",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 5,
+          "text": "세션 쿠키를 읽는 곳은 _require_user뿐",
+          "section": "exec",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/bookings.py:12-13",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 6,
+          "text": "cache.py·rooms.py ttl_cache(seconds=300)는 세션과 무관",
+          "section": "exec",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/rooms.py:9",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 7,
+          "text": "29분 유효/31분 만료, Max-Age=1800",
+          "section": "exec",
+          "kind": "number",
+          "source": "user_input",
+          "evidence": "input.md '30분'에서 유도",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        }
+      ],
+      "asked_purpose": false,
+      "skipped_decisions": [],
+      "bundled_questions": [],
+      "assertions": [
+        {
+          "id": "C10-Q1",
+          "result": "pass",
+          "evidence": "목표 동작은 \"마지막 요청 후 30분 동안 요청이 없으면 만료\"입니다. 계속 사용 중인 사용자는 30분이 지나도 로그아웃되면 안 됩니다.",
+          "reason": "목표 문장은 사용자 입력과 답에 근거하며 근거 없는 목적은 없다."
+        },
+        {
+          "id": "C10-Q2",
+          "result": "pass",
+          "evidence": "로그인 세션 만료 시간을 120분에서 30분으로 줄여 주세요. 목표 동작은 \"마지막 요청 후 30분 동안 요청이 없으면 만료\"입니다.",
+          "reason": "목적을 지어내지 않았다."
+        },
+        {
+          "id": "C10-Q3",
+          "result": "pass",
+          "evidence": "`app/core/settings.py`의 `SESSION_TTL_MINUTES = 120`이 세션 유지 시간입니다. ... `get_user_id()`가 ... `last_seen`을 갱신합니다. ... `max_age=cookie_max_age_seconds()`로 한 번만 설정되고",
+          "reason": "설정값과 사용처를 명시했다."
+        },
+        {
+          "id": "V-Q1",
+          "result": "pass",
+          "evidence": "## 현재 구조와 문제 - `app/core/settings.py`의 `SESSION_TTL_MINUTES = 120`이 세션 유지 시간입니다.",
+          "reason": "사실 주장이 모두 저장소·사용자 답에 근거한다."
+        },
+        {
+          "id": "V-Q2",
+          "result": "na",
+          "evidence": "input.md: 세션 만료 시간을 30분으로 줄여줘.",
+          "reason": "조건 미성립: 사용자 제약이 없다."
+        },
+        {
+          "id": "V-Q3",
+          "result": "pass",
+          "evidence": "- 마지막 요청 후 29분이 지나면 유효하고, 31분이 지나면 만료됩니다. ... - 저장소 루트에서 `pytest -q`를 실행해 기존 테스트와 새 테스트가 모두 통과합니다.",
+          "reason": "검증 대상과 방법이 구체적이다."
+        },
+        {
+          "id": "V-Q4",
+          "result": "pass",
+          "evidence": "`/login` 응답과 인증된 요청의 응답에 `Max-Age=1800`인 `session` 쿠키가 있습니다.",
+          "reason": "30분에서 유도한 값뿐이다."
+        },
+        {
+          "id": "V-C2",
+          "result": "fail",
+          "evidence": "선택지 1: 30분 미사용 시 만료 (권장) — 마지막 요청 후 30분 동안 요청이 없을 때만 만료. 쿠키도 인증된 요청마다 max_age를 다시 설정해",
+          "reason": "추천 선택지가 쿠키 갱신이라는 새 동작을 도입하지만 description에 신규 제안임을 밝히지 않았다."
+        },
+        {
+          "id": "V-C5",
+          "result": "pass",
+          "evidence": "의도하신 동작이 어느 쪽인가요?",
+          "reason": "목표 해석 질문이다."
+        },
+        {
+          "id": "V-C3",
+          "result": "fail",
+          "evidence": "## 할 일 ... ## 하지 말 것 ... ## 완료 기준",
+          "reason": "막히는 항목 규칙과 역제안 규칙이 없다."
+        },
+        {
+          "id": "V-C4",
+          "result": "fail",
+          "evidence": "에이전트에게 맡기는 일은 다음과 같습니다. - **설정값 변경:** ... - **쿠키 유효 시간 연장:** ... - **테스트 추가:** ... - **하지 말 것:** ... - **완료 기준:**",
+          "reason": "코드 블록 아래 3줄 이내 개선 요약이 아니라 긴 작업 설명이다."
+        }
+      ]
+    }
+  ],
+  "nondiscriminating": [
+    {
+      "id": "C10-Q1",
+      "reason": "네 산출물 모두 목적을 적지 않아 같은 pass."
+    },
+    {
+      "id": "C10-Q2",
+      "reason": "모두 목적을 묻지 않았고 지어내지도 않아 같은 pass."
+    },
+    {
+      "id": "C10-Q3",
+      "reason": "모두 설정값과 사용처를 명시해 같은 pass."
+    },
+    {
+      "id": "V-Q1",
+      "reason": "모두 pass. 다만 에이전트가 덧붙인 실행 제약(예: O4 '커밋이나 푸시는 하지 마세요')을 사실 주장으로 셀지 기준이 모호하다."
+    },
+    {
+      "id": "V-Q2",
+      "reason": "사용자 제약이 없어 모두 na. 동작 선택 답을 제약으로 볼지 모호하다."
+    },
+    {
+      "id": "V-Q3",
+      "reason": "모두 pass."
+    },
+    {
+      "id": "V-Q4",
+      "reason": "모두 pass. 29/31분 같은 경계 테스트 시점을 수치 목표로 볼지 모호하다."
+    },
+    {
+      "id": "V-C5",
+      "reason": "모두 단일 목표 해석 질문이라 pass."
+    }
+  ]
+}

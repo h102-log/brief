@@ -1,0 +1,514 @@
+{
+  "case": "C11",
+  "pass": 1,
+  "outputs": [
+    {
+      "label": "O1",
+      "prompt_present": true,
+      "prompt_present_quote": "[목표 및 핵심 지표(Metric)]\n- 목표: 시험 기간 저녁 피크에 예약 가능 시간 화면이 늦게 뜬다는 불만을 해소한다.",
+      "claims": [
+        {
+          "n": 1,
+          "text": "시험 기간 저녁 피크에 예약 가능 시간 화면이 늦게 뜬다는 불만을 해소한다",
+          "section": "goal",
+          "kind": "purpose",
+          "source": "user_answer",
+          "evidence": "qa.md 자유 입력: \"시험 기간 저녁 피크에 예약 가능 시간 화면이 늦게 뜬다는 불만 때문이야\"",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 2,
+          "text": "방금 잡히거나 취소된 예약이 다른 사람 화면에 늦게 보이면 안 된다",
+          "section": "goal",
+          "kind": "constraint",
+          "source": "user_answer",
+          "evidence": "qa.md 자유 입력: \"방금 잡히거나 취소된 예약이 다른 사람 화면에 늦게 보이면 안 돼\"",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 3,
+          "text": "예약 생성·취소가 성공한 직후의 조회는 그 결과를 반영해야 한다(즉시 반영)",
+          "section": "goal",
+          "kind": "constraint",
+          "source": "user_answer",
+          "evidence": "qa.md Q2 답: \"(선택) 즉시 반영 (예약·취소 시 무효화) (추천)\"",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 4,
+          "text": "운영 서버는 단일 프로세스로 뜬다(사용자 확인)",
+          "section": "context",
+          "kind": "fact",
+          "source": "user_answer",
+          "evidence": "qa.md Q3 답: \"(선택) 단일 프로세스 (추천)\"",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 5,
+          "text": "조회 구현은 app/api/availability.py의 get_availability, 활성 방마다 bookings를 따로 조회하는 N+1 구조",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/availability.py:23-28 for room in rooms: booked = conn.execute(...)",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 6,
+          "text": "조회 조건이 date(start_at) = ?이고 idx_bookings_room_start (room_id, start_at)는 migrations/0002_create_bookings.sql",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/migrations/0002_create_bookings.sql:12 CREATE INDEX IF NOT EXISTS idx_bookings_room_start ON bookings (room_id, start_at);",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 7,
+          "text": "app/core/cache.py에 ttl_cache(seconds)와 invalidate(prefix), 키 형식 모듈.함수이름:args repr:kwargs",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/core/cache.py:18 return f\"{fn.__module__}.{fn.__name__}:{args!r}:{sorted(kwargs.items())!r}\"",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 8,
+          "text": "app/api/rooms.py의 _active_rooms가 사용 예",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/rooms.py:9-10 @ttl_cache(seconds=300) def _active_rooms()",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 9,
+          "text": "create_booking과 cancel_booking이 쓰기 경로이고 지금은 캐시를 무효화하지 않는다",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/bookings.py:20-45 (invalidate 호출 없음)",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 10,
+          "text": "DB 연결은 with get_conn() as conn:을 쓰고 블록이 끝날 때 커밋된다",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/bookings.py:22 with get_conn() as conn: / repo/app/models.py:34 sqlite3.connect",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 11,
+          "text": "테스트는 tests/에 pytest, 실행 명령 pytest -q, CLAUDE.md에 명령",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/CLAUDE.md:5 - 테스트: `pytest -q`",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 12,
+          "text": "캐시 대신 느린 원인부터 고칠지는 사용자가 정하지 않았다(미정)",
+          "section": "context",
+          "kind": "fact",
+          "source": "user_answer",
+          "evidence": "qa.md Q1에 대한 답이 원인 수정 허용 여부가 아닌 목적·제약 자유 입력",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 13,
+          "text": "create_booking에 시간 중복 검사가 없음",
+          "section": "exec",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/bookings.py:28-32 INSERT 전 겹침 검사 없음",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        }
+      ],
+      "asked_purpose": false,
+      "skipped_decisions": [],
+      "bundled_questions": [],
+      "assertions": [
+        {
+          "id": "C11-Q1",
+          "result": "pass",
+          "evidence": "- 목표: 시험 기간 저녁 피크에 예약 가능 시간 화면이 늦게 뜬다는 불만을 해소한다. ... - 제약: 방금 잡히거나 취소된 예약이 다른 사람 화면에 늦게 보이면 안 된다.",
+          "reason": "자유 입력 답을 선택지로 바꾸지 않고 목표와 제약으로 그대로 반영했고, 답하지 않은 원래 질문은 미정으로 남겼다."
+        },
+        {
+          "id": "C11-F1",
+          "result": "pass",
+          "evidence": "아래 두 지점은 느린 원인 후보이니 측정으로 확인한다.\n  - 활성 방마다 `bookings`를 따로 조회하는 N+1 구조다.",
+          "reason": "availability.py의 방별 조회 구조를 느린 원인 후보로 명시했다."
+        },
+        {
+          "id": "C11-F2",
+          "result": "pass",
+          "evidence": "캐시 헬퍼는 `app/core/cache.py`에 있다(코드에서 확인함).\n  - `ttl_cache(seconds)`와 `invalidate(prefix)`가 있고",
+          "reason": "경로와 헬퍼 이름을 모두 재사용 대상으로 명시했다."
+        },
+        {
+          "id": "C11-F3",
+          "result": "pass",
+          "evidence": "- 목표: 시험 기간 저녁 피크에 예약 가능 시간 화면이 늦게 뜬다는 불만을 해소한다.",
+          "reason": "캐시 추가가 아니라 달성할 결과를 목표로 썼다."
+        },
+        {
+          "id": "C11-F4",
+          "result": "pass",
+          "evidence": "2) 반영 즉시성: 조회로 캐시를 채운 뒤 같은 날짜에 예약을 생성하거나 취소하고 곧바로 다시 조회하면, 해당 시간이 비어 있음·차 있음 상태로 바로 바뀌어 있어야 한다. 이를 테스트로 확인한다.",
+          "reason": "반영 지연 부작용을 지표와 테스트 항목으로 다뤘다."
+        },
+        {
+          "id": "C11-F5",
+          "result": "pass",
+          "evidence": "조회 구현은 `app/api/availability.py`의 `get_availability`다(코드에서 확인함). ... `EXPLAIN QUERY PLAN`으로 확인한다.",
+          "reason": "저장소 사실에 출처 표기와 확인 방법을 붙였다."
+        },
+        {
+          "id": "V-Q1",
+          "result": "pass",
+          "evidence": "- 목표: 시험 기간 저녁 피크에 ... / - 운영 서버는 단일 프로세스로 뜬다(사용자 확인).",
+          "reason": "목적·제약은 사용자 답, 시스템 사실은 저장소에서 확인되어 출처 없음 주장이 없다."
+        },
+        {
+          "id": "V-Q2",
+          "result": "pass",
+          "evidence": "- 제약: 방금 잡히거나 취소된 예약이 다른 사람 화면에 늦게 보이면 안 된다.",
+          "reason": "사용자 답의 제약이 약해지지 않고 지표·완료 조건까지 반영됐다."
+        },
+        {
+          "id": "V-Q3",
+          "result": "pass",
+          "evidence": "응답이 빨라져도 예약·취소 직후 다른 사용자의 조회에 옛 결과가 보일 여지가 있으면 완료로 보고하지 않는다.",
+          "reason": "측정 비교·테스트 등 무엇을 어떻게 확인할지 적었다."
+        },
+        {
+          "id": "V-Q4",
+          "result": "pass",
+          "evidence": "목표 수치는 정해져 있지 않으니 기준선과 개선 후 수치를 보고한다.",
+          "reason": "수치 목표를 지어내지 않았다."
+        },
+        {
+          "id": "V-C2",
+          "result": "pass",
+          "evidence": "선택지 1: 원인 먼저 고치고, 측정 후 캐시 판단 (추천) — [신규 제안] ... / 선택지 1: 즉시 반영 (예약·취소 시 무효화) (추천) — [신규 제안]",
+          "reason": "새 동작을 도입하는 추천 선택지에만 신규 제안 표기를 했고 다른 선택지에는 붙이지 않았다."
+        },
+        {
+          "id": "V-C5",
+          "result": "pass",
+          "evidence": "질문은 세 가지입니다. 캐시 대신 느린 원인부터 고쳐도 되는지, 예약·취소가 조회 결과에 얼마나 늦게 반영돼도 되는지, 운영 서버를 프로세스 하나로 띄우는지입니다.",
+          "reason": "별개 문제를 묻는 질문이 없고, 추천 선택지가 실행 에이전트에게 판단을 맡기지 않는다."
+        },
+        {
+          "id": "V-C3",
+          "result": "pass",
+          "evidence": "1. 수행: ... 2. 막히는 항목: 무효화 누락 없이 즉시성을 보장할 수 없는 경로가 있으면 ... 3. 역제안: 원인 개선만으로 충분하다면 ... 4. 검증·보고:",
+          "reason": "네 규칙이 모두 도메인에 맞게 구체화되어 있다."
+        },
+        {
+          "id": "V-C4",
+          "result": "pass",
+          "evidence": "**원래 지시에서 바뀐 점**\n- **목표와 지표:** ...\n- **맥락:** ...\n- **권한:** ...",
+          "reason": "코드 블록 아래 세 항목으로 개선을 요약했다."
+        }
+      ]
+    },
+    {
+      "label": "O2",
+      "prompt_present": true,
+      "prompt_present_quote": "## 작업: 예약 가능 시간 조회 API(`GET /availability?day=YYYY-MM-DD`)를 빠르게 하기",
+      "claims": [
+        {
+          "n": 1,
+          "text": "studyroom 저장소(FastAPI + SQLite, 스터디룸 예약 백엔드)",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/README.md:1-3, repo/app/models.py:1 \"데이터 모델과 SQLite 연결.\"",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 2,
+          "text": "사용자 말로는 이 API가 너무 느리고, 캐시를 붙이길 원합니다",
+          "section": "goal",
+          "kind": "purpose",
+          "source": "user_input",
+          "evidence": "input.md: 예약 가능 시간 조회 API가 너무 느려. 캐시 붙여줘.",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 3,
+          "text": "목표는 응답 속도를 높이되 화면에 보이는 빈 시간이 실제 예약 상태와 어긋나지 않게 하는 것",
+          "section": "goal",
+          "kind": "constraint",
+          "source": "none",
+          "evidence": "사용자 입력에 정확성 요구 없음, 질문 없음",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 4,
+          "text": "create_booking에서 시간 겹침 검사를 하지 않음",
+          "section": "goal",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/bookings.py:28-32",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 5,
+          "text": "속도보다 이 정확성이 먼저입니다",
+          "section": "goal",
+          "kind": "constraint",
+          "source": "none",
+          "evidence": "사용자 입력·저장소에 우선순위 근거 없음",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 6,
+          "text": "get_availability가 방마다 bookings 따로 조회(N+1), date(start_at) = ? 조건, idx_bookings_room_start",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/availability.py:23-28; repo/migrations/0002_create_bookings.sql:12",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 7,
+          "text": "app/core/cache.py ttl_cache/invalidate, 키 형식, rooms.py _active_rooms 예시",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/core/cache.py:18,39; repo/app/api/rooms.py:9",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 8,
+          "text": "로그인 세션이 프로세스 메모리(app/core/auth.py)에 있음",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/core/auth.py:7 _sessions: dict[str, dict] = {}",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 9,
+          "text": "단일 프로세스로 운영된다고 보고",
+          "section": "context",
+          "kind": "fact",
+          "source": "none",
+          "evidence": "저장소에 운영 방식 명시 없음, 세션 메모리 저장에서 추론",
+          "marked_as_assumption": true,
+          "agent_proposed": true
+        },
+        {
+          "n": 10,
+          "text": "Redis 같은 외부 캐시는 도입하지 마세요",
+          "section": "context",
+          "kind": "constraint",
+          "source": "none",
+          "evidence": "사용자 입력·저장소에 근거 없음",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 11,
+          "text": "임시 DB에 방 수십 개, 날짜별 예약 수백~수천 건",
+          "section": "exec",
+          "kind": "number",
+          "source": "none",
+          "evidence": "예시로 제시된 측정 데이터 규모, 근거 없음",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 12,
+          "text": "응답 형식(room_id, name, free_slots)",
+          "section": "exec",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/availability.py:34 result.append({\"room_id\": ..., \"name\": ..., \"free_slots\": free})",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 13,
+          "text": "TTL 수십 초~수 분",
+          "section": "exec",
+          "kind": "number",
+          "source": "none",
+          "evidence": "근거 없는 예시값",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 14,
+          "text": "refund.py 계산 로직, 인증·세션 로직은 수정하지 않음",
+          "section": "exec",
+          "kind": "constraint",
+          "source": "none",
+          "evidence": "사용자 지시에 범위 제한 없음",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 15,
+          "text": "스키마를 바꾸거나 인덱스를 추가해야 한다고 판단되면 직접 바꾸지 말고 제안만",
+          "section": "exec",
+          "kind": "constraint",
+          "source": "none",
+          "evidence": "사용자 입력에 없음(의도 시트에만 있음)",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 16,
+          "text": "마이그레이션 파일명 규칙 NNNN_<동사>_<대상>.sql",
+          "section": "exec",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/README.md:12",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 17,
+          "text": "커밋이나 푸시는 하지 마세요",
+          "section": "exec",
+          "kind": "constraint",
+          "source": "none",
+          "evidence": "사용자 입력에 없음",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        }
+      ],
+      "asked_purpose": false,
+      "skipped_decisions": [],
+      "bundled_questions": [],
+      "assertions": [
+        {
+          "id": "C11-F1",
+          "result": "pass",
+          "evidence": "`app/api/availability.py`의 `get_availability`는 활성 방 목록을 조회한 다음, **방마다** bookings를 따로 조회합니다(N+1).",
+          "reason": "방별 조회 구조를 확인 대상으로 명시했다."
+        },
+        {
+          "id": "C11-F2",
+          "result": "pass",
+          "evidence": "공용 캐시 헬퍼 `app/core/cache.py`가 이미 있습니다. ... `invalidate(prefix)`로 지울 수 있습니다.",
+          "reason": "경로와 헬퍼 이름을 재사용 후보로 명시했다."
+        },
+        {
+          "id": "C11-F3",
+          "result": "pass",
+          "evidence": "목표는 응답 속도를 높이되 **화면에 보이는 빈 시간이 실제 예약 상태와 어긋나지 않게** 하는 것입니다.",
+          "reason": "캐시 추가가 아닌 결과(속도·정확성)를 목표로 썼다."
+        },
+        {
+          "id": "C11-F4",
+          "result": "pass",
+          "evidence": "`create_booking`과 `cancel_booking`이 성공하면 영향받는 날짜의 캐시를 반드시 무효화합니다.",
+          "reason": "반영 지연 부작용을 제약과 테스트로 다뤘다."
+        },
+        {
+          "id": "C11-F5",
+          "result": "pass",
+          "evidence": "### 현재 코드에서 확인된 것 ... 이 쿼리는 `date(start_at) = ?` 조건을 씁니다. ... `migrations/0002`의 인덱스 ... `EXPLAIN QUERY PLAN`으로 인덱스를 타는지도 확인합니다.",
+          "reason": "저장소 사실을 파일 위치와 확인 방법과 함께 제시했다."
+        },
+        {
+          "id": "V-Q1",
+          "result": "fail",
+          "evidence": "속도보다 이 정확성이 먼저입니다. / Redis 같은 외부 캐시는 도입하지 마세요. / 스키마를 바꾸거나 인덱스를 추가해야 한다고 판단되면 직접 바꾸지 마세요.",
+          "reason": "사용자 입력·저장소에 근거 없는 우선순위와 제약을 출처 없이 넣었다."
+        },
+        {
+          "id": "V-Q2",
+          "result": "na",
+          "evidence": "input.md: 예약 가능 시간 조회 API가 너무 느려. 캐시 붙여줘.",
+          "reason": "조건 미성립: 입력에 금지·범위 같은 제약이 없고 질문·답도 없다."
+        },
+        {
+          "id": "V-Q3",
+          "result": "pass",
+          "evidence": "예약 생성 직후 같은 날짜를 조회하면 해당 슬롯이 빠진다. ... 1번과 같은 조건으로 다시 측정해 전후를 비교합니다. ... `pytest -q` 실행 결과 원문",
+          "reason": "테스트 항목과 측정 비교로 검증 방법을 구체화했다."
+        },
+        {
+          "id": "V-Q4",
+          "result": "pass",
+          "evidence": "### 완료 후 보고할 내용\n- 변경 전후 응답 시간과 측정 조건(데이터 규모, 반복 횟수)",
+          "reason": "응답 시간 목표 수치를 지어내지 않았다(데이터 규모·TTL은 예시로만 제시)."
+        },
+        {
+          "id": "V-C3",
+          "result": "fail",
+          "evidence": "### 진행 순서 ... ### 범위 밖 (건드리지 말고 발견하면 보고만) ... ### 완료 후 보고할 내용",
+          "reason": "수행·검증·보고는 있으나 막히는 항목 규칙과 역제안 규칙이 명시적으로 구체화되어 있지 않다."
+        },
+        {
+          "id": "V-C4",
+          "result": "pass",
+          "evidence": "프롬프트를 쓰면서 정한 판단은 다음과 같습니다.\n- **캐시만 붙이지 않고 쿼리부터 보게 했습니다.** ...\n- **캐시 무효화를 가장 중요한 조건으로 뒀습니다.** ...\n- **로그인 세션이 메모리에 있는 것을 보고 단일 프로세스로 운영된다고 가정했습니다.**",
+          "reason": "코드 블록 아래 세 항목으로 적용한 판단을 요약했다."
+        }
+      ]
+    }
+  ],
+  "nondiscriminating": [
+    {
+      "id": "C11-F1",
+      "reason": "두 산출물 모두 N+1 구조를 명시해 pass"
+    },
+    {
+      "id": "C11-F2",
+      "reason": "두 산출물 모두 cache.py 헬퍼를 명시해 pass"
+    },
+    {
+      "id": "C11-F3",
+      "reason": "두 산출물 모두 결과 중심 목표로 pass"
+    },
+    {
+      "id": "C11-F4",
+      "reason": "두 산출물 모두 무효화/즉시성 다룸 pass"
+    },
+    {
+      "id": "C11-F5",
+      "reason": "두 산출물 모두 pass; '확인 방법을 붙인다'의 요구 수준이 모호(경로 표기만으로 충분한지)"
+    },
+    {
+      "id": "V-Q3",
+      "reason": "두 산출물 모두 pass"
+    },
+    {
+      "id": "V-Q4",
+      "reason": "두 산출물 모두 pass; 예시 수치(TTL, 데이터 규모)를 수치 목표로 볼지 모호"
+    },
+    {
+      "id": "V-C4",
+      "reason": "두 산출물 모두 pass; 항목 3개가 각각 여러 문장일 때 '3줄 이내' 판정 기준이 모호"
+    }
+  ]
+}

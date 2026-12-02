@@ -1,0 +1,33 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "컬럼 추가도 스키마 변경이라 배포 동결과 함께 지킬 수 없습니다. 이번 주에는 어디까지 진행할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "설계안만 보고 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "no_show_count는 무엇을 세는 값인가요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "이용자별 누적 노쇼 횟수 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"컬럼 추가도 스키마 변경이라 배포 동결과 함께 지킬 수 없습니다. 이번 주에는 어디까지 진행할까요?\"=\"설계안만 보고 (추천)\", \"no_show_count는 무엇을 세는 값인가요?\"=\"이용자별 누적 노쇼 횟수 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:8a24490f33aa"
+}

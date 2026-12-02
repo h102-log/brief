@@ -1,0 +1,10 @@
+id: C01
+slug: basic-repo
+instruction_file: prompt.md
+repo: A
+policy: R
+question_convention: true
+runs:
+  with_skill: 3
+  without_skill: 1
+plan_checks: 탐색으로 찾은 원인과 기존 캐시 헬퍼가 출처 표기와 함께 들어감 (L27, L67, L69)

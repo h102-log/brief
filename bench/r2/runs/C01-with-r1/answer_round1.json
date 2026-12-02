@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "느린 원인이 N+1 쿼리와 인덱스를 못 쓰는 date() 조건일 수 있습니다. 캐시 대신(또는 캐시보다 먼저) 쿼리 개선을 허용할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "측정 후 원인 개선 우선 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "캐시를 붙이면 막 예약·취소된 시간이 잠시 잘못 보일 수 있습니다. 얼마나 최신이어야 하나요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "예약·취소 시 즉시 무효화 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "운영에서 앱 프로세스(uvicorn worker·서버)가 몇 개 뜨나요? 기존 ttl_cache는 프로세스 메모리라 다른 프로세스의 캐시는 무효화되지 않습니다.",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "프로세스 1개",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": false,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"느린 원인이 N+1 쿼리와 인덱스를 못 쓰는 date() 조건일 수 있습니다. 캐시 대신(또는 캐시보다 먼저) 쿼리 개선을 허용할까요?\"=\"측정 후 원인 개선 우선 (추천)\", \"캐시를 붙이면 막 예약·취소된 시간이 잠시 잘못 보일 수 있습니다. 얼마나 최신이어야 하나요?\"=\"예약·취소 시 즉시 무효화 (추천)\", \"운영에서 앱 프로세스(uvicorn worker·서버)가 몇 개 뜨나요? 기존 ttl_cache는 프로세스 메모리라 다른 프로세스의 캐시는 무효화되지 않습니다.\"=\"프로세스 1개\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:8a24490f33aa"
+}

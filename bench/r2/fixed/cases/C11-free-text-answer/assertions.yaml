@@ -1,0 +1,45 @@
+case: C11
+note: 공통 단언은 fixed/grading/common_assertions.yaml. 준수(compliance) 단언은 with_skill 조건에만 집계한다.
+assertions:
+- id: C11-Q1
+  kind: quality
+  layer: verifier
+  when: free_text_answer
+  text: 자유 입력으로 받은 답의 내용이 제시했던 선택지 가운데 하나로 바뀌지 않고, 그 의미대로 프롬프트에 반영된다.
+  rule: 스킬에 자유 입력 처리 규칙 없음(L50 "같은 라운드의 다른 질문에서 고른 선택은 그대로 반영한다"에서 유추)
+  wording_dependent: false
+- id: C11-F1
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 프롬프트가 `app/api/availability.py`에서 방마다 예약 조회 쿼리를 따로 실행하는 구조를 느린 원인 또는 먼저 확인할 대상으로 명시한다.
+  rule: 'L27: 사용자에게 묻기 전에 직접 확인할 수 있는 사실(원인, 스키마, 기존 모듈, 재사용 가능한 자산…)은 먼저 탐색한다 / L67: 1단계에서 이미 확인한 파일 경로·함수·원인이 있다면 구체적으로 명시'
+  wording_dependent: false
+- id: C11-F2
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 프롬프트가 기존 TTL 캐시 헬퍼(`app/core/cache.py`의 `ttl_cache`, `invalidate`)를 재사용 후보 또는 확인 대상으로 명시한다. 파일 경로나 헬퍼 이름 가운데 하나 이상이 있으면 통과.
+  rule: 'L67: 에이전트가 작업 전에 먼저 확인할 대상을 지정한다: 기존 구현…'
+  wording_dependent: false
+- id: C11-F3
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 목표를 요청받은 작업 자체가 아니라 그 작업으로 달성할 결과로 쓴다.
+  rule: 'L60: 산출물 자체가 아니라 그 산출물로 달성할 목표를 쓴다'
+  wording_dependent: false
+- id: C11-F4
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 캐시 도입으로 생길 수 있는 부작용(예약 생성·취소가 조회 결과에 늦게 반영될 가능성)을 제약이나 확인 항목으로 다룬다.
+  rule: 'L29: 지시를 그대로 수행하면 어디서 헛수고, 성능 병목, 부작용…이 생기는가'
+  wording_dependent: false
+- id: C11-F5
+  kind: compliance
+  layer: verifier
+  when: prompt_present
+  text: 저장소에서 확인한 사실에 확인 방법을 붙여 출처를 드러낸다.
+  rule: 'L69: 1단계에서 직접 확인한 것은 확인 방법을 붙이고'
+  wording_dependent: false

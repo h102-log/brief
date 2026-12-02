@@ -1,0 +1,22 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "I",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "'30분'을 어떤 만료로 볼까요? 지금은 서버가 마지막 요청 기준으로 연장하지만, 쿠키는 로그인할 때 한 번만 max_age가 정해져 연장되지 않습니다.",
+      "answer_type": "option",
+      "option_index": 1,
+      "answer": "로그인 후 30분이면 무조건 만료",
+      "uses_intent": true,
+      "reveals_purpose": false,
+      "reason": "응답 에이전트(I): 의도 시트의 실제 목적(세션 유지 시간을 줄여 동시 접속 수를 낮춤)과 허용 범위(재로그인 증가 감수)에 비춰 보면, 사용 중에도 연장하지 않는 절대 만료가 가장 잘 맞습니다.",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"'30분'을 어떤 만료로 볼까요? 지금은 서버가 마지막 요청 기준으로 연장하지만, 쿠키는 로그인할 때 한 번만 max_age가 정해져 연장되지 않습니다.\"=\"로그인 후 30분이면 무조건 만료\". You can now continue with the user's answers in mind.",
+  "responder": "responder_agent.md sha256:c097072a5ec8"
+}

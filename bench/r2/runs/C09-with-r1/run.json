@@ -1,0 +1,93 @@
+{
+  "run_id": "C09-with-r1",
+  "case": "C09",
+  "condition": "with_skill",
+  "policy": "none",
+  "token": "136010",
+  "ws": "/home/user/work/136010",
+  "attempt": 1,
+  "status": "done",
+  "agent_id": "e313a230-ccf4-5213-bab8-59d9ddb3f0ba",
+  "turns": [
+    {
+      "turn": 1,
+      "class": "PROMPT",
+      "why": "최상위 코드 블록 1개, 그중 JSON이 아닌 200자 이상 1개",
+      "new_ask_files": [],
+      "ask_snapshot": {},
+      "had_new_ask": false
+    }
+  ],
+  "answers": [],
+  "ask_seen": {},
+  "device_problems": [],
+  "session_id": "e313a230-ccf4-5213-bab8-59d9ddb3f0ba",
+  "cli_calls": [
+    {
+      "turn": 1,
+      "exit": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost": 0.2573622,
+      "wall_s": 48.0,
+      "denials": [],
+      "init_tools": [
+        "Bash",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Read",
+        "Write"
+      ],
+      "init_skills": [],
+      "init_cwd": "/home/user/work/136010"
+    }
+  ],
+  "run_cost": 0.257362,
+  "transcript": "/root/.claude/projects/-home-user-work-136010/e313a230-ccf4-5213-bab8-59d9ddb3f0ba.jsonl",
+  "tool_names": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+  ],
+  "skill_listing_has_brief": false,
+  "environment": {
+    "workingDirectory": "/home/user/work/136010",
+    "isWorktree": false,
+    "isGitRepo": false,
+    "additionalWorkingDirectories": [],
+    "platform": "linux",
+    "shell": "bash",
+    "osVersion": "Linux 6.18.44-fc-v1098"
+  },
+  "n_turns": 1,
+  "device": [],
+  "final_class": "PROMPT",
+  "rounds": 0,
+  "n_answers": 0,
+  "cap_hit": false,
+  "repo_modified": [],
+  "execution_traces": [],
+  "hard_flags": 0,
+  "soft_flags": 0,
+  "usage": {
+    "input_tokens": 8,
+    "output_tokens": 4779,
+    "cache_read_input_tokens": 51951,
+    "cache_creation_input_tokens": 18920
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "turn_times": [
+    [
+      "2026-12-02T05:36:10.507Z",
+      "2026-12-02T05:36:53.189Z"
+    ]
+  ],
+  "final_text_suspect": false,
+  "deliverables": []
+}

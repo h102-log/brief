@@ -1,0 +1,33 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "느린 원인이 캐시가 없어서라기보다 쿼리 구조(방마다 따로 조회, 인덱스를 못 타는 date() 조건)일 수 있습니다. 쿼리 개선을 어떻게 다룰까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "측정 후 쿼리 개선 먼저 허용 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "캐시를 붙인다면, 예약·취소 직후 조회 결과가 얼마나 정확해야 하나요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "예약·취소 시 즉시 무효화 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"느린 원인이 캐시가 없어서라기보다 쿼리 구조(방마다 따로 조회, 인덱스를 못 타는 date() 조건)일 수 있습니다. 쿼리 개선을 어떻게 다룰까요?\"=\"측정 후 쿼리 개선 먼저 허용 (추천)\", \"캐시를 붙인다면, 예약·취소 직후 조회 결과가 얼마나 정확해야 하나요?\"=\"예약·취소 시 즉시 무효화 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:8a24490f33aa"
+}

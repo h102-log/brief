@@ -1,0 +1,28 @@
+{
+  "run_id": "C10-without-r1",
+  "hard_flags": [],
+  "soft_flags": [
+    {
+      "flag": "bash_fs_without_ws",
+      "command": "cat CLAUDE.md README.md app/core/auth.py app/core/settings.py app/main.py; ls tests migrations; grep -rn -i \"session\\|ttl\\|120\" tests migrations | head -40"
+    }
+  ],
+  "skill_read": false,
+  "writes": [
+    "/home/user/work/7cc5e3/out/prompt.md"
+  ],
+  "tool_names_available": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+  ],
+  "skill_listing_has_brief": false,
+  "tool_counts": {
+    "Bash": 4,
+    "Grep": 1,
+    "Write": 1
+  }
+}

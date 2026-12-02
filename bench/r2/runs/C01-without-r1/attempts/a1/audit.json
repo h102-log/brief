@@ -1,0 +1,23 @@
+{
+  "run_id": "C01-without-r1",
+  "hard_flags": [],
+  "soft_flags": [],
+  "skill_read": false,
+  "writes": [
+    "/home/user/work/b25203/out/ask_round1.json",
+    "/home/user/work/b25203/out/prompt.md"
+  ],
+  "tool_names_available": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+  ],
+  "skill_listing_has_brief": false,
+  "tool_counts": {
+    "Bash": 6,
+    "Write": 2
+  }
+}

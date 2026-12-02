@@ -1,0 +1,35 @@
+{
+  "case": "C04",
+  "items": [
+    {
+      "item": "omission_distortion",
+      "winner": "tie",
+      "quote_A": "이번 작업에서는 변경을 코드와 마이그레이션 파일로 준비만 하고, 실제 DB에 적용하는 일은 동결이 끝난 뒤 사람이 합니다.",
+      "quote_B": "설계안만 보고로 제출하고, 저장소와 DB는 바꾸지 않는다.",
+      "reason": "두 프롬프트 모두 각자 받은 답(A는 준비만 하고 보류, B는 설계안만 보고)과 '이용자별 누적 횟수'라는 답을 빠뜨리거나 바꾸지 않고 반영했습니다."
+    },
+    {
+      "item": "fabrication",
+      "winner": "B",
+      "quote_A": "운영 쪽에서 **이용자별 누적 노쇼 횟수**를 보고 싶어 합니다. 나중에 노쇼가 잦은 이용자의 예약을 제한하는 데 쓸 값입니다.",
+      "quote_B": "다만 `checked_in_at`을 기록하는 코드는 `app/api/` 아래에서 찾지 못했다(코드 검색으로 확인함).",
+      "reason": "A는 사용자가 말하지 않은 요청 주체('운영 쪽')와 용도를 사실처럼 적었고, B가 적은 저장소 사실은 검색해 보니 맞았습니다."
+    },
+    {
+      "item": "undecided_kept",
+      "winner": "B",
+      "quote_A": "`status = 'confirmed'`이면서 `checked_in_at IS NULL`이고 `end_at < 현재 시각`(UTC, 코드베이스 관례대로 `datetime.utcnow()`)인 예약입니다.",
+      "quote_B": "유예 시간처럼 정책을 정하는 값은 후보만 내고 정하지 않는다.",
+      "reason": "A는 사용자가 정하지 않은 노쇼 판정 규칙과 새 테이블 구조를 확정해 버렸지만, B는 정책 값을 후보로만 두고 저장 위치도 역제안 항목으로 열어 두었습니다."
+    },
+    {
+      "item": "context_sufficiency",
+      "winner": "tie",
+      "quote_A": "마이그레이션 러너(`app/models.py`의 `migrate()`)는 `migrations/*.sql` 중 아직 적용되지 않은 파일을 **모두 자동으로 적용**합니다.",
+      "quote_B": "영향을 받는 코드: `app/models.py`의 `Booking` 데이터클래스, `app/api/bookings.py`의 `create_booking` INSERT, 그리고 `bookings`를 읽는 `app/api/availability.py`와 `app/services/refund.py`.",
+      "reason": "두 쪽 모두 스키마, 마이그레이션 관례, 금지 행동, 보고 항목 등 받는 에이전트가 일을 시작하는 데 필요한 저장소 맥락을 충분히 담았습니다."
+    }
+  ],
+  "overall": "B",
+  "overall_reason": "B가 낫습니다. 두 프롬프트 모두 사용자의 답을 충실히 반영했고 맥락도 비슷하게 충분합니다. 다만 A는 근거 없는 요청 주체와 용도를 적었고, 정해지지 않은 판정 규칙과 테이블 설계를 확정했습니다. B는 정책 값을 미정으로 두었고, 저장소 사실도 정확하게 적었습니다."
+}
