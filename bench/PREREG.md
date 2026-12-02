@@ -33,3 +33,21 @@
 - C09가 대표하는 상황(도구 없음 / 응답자 없음), 실행 에이전트 타입과 도구 목록, 이어 가기 형식: 3단계 사전 점검 결과로 `runs/precheck.json`에 기록한다.
 - 실행 에이전트 정의 사본: `runs/bench-runner.md`.
 - 6단계 사람 검토 결과: `grading/human.json`.
+
+## 장치 수정 1 — 실행기를 claude -p로 (2026-12-02, 3단계 사전 점검 중, 사용자 결정)
+
+계획서가 허용한 "실행 장치만 고치고 케이스와 단언은 그대로 둔다"에 따른 수정이다. 케이스·의도 시트·단언·응답 정책·판정 규칙·채점 규칙은 바꾸지 않았다.
+
+사전 점검에서 본 것:
+- 전용 실행 타입(`bench-runner`)은 세션 중에 불러올 수 없었다("Agent type 'bench-runner' not found").
+- 일반 하위 에이전트에는 `AskUserQuestion`이 없고, `skill_listing`에 시험 대상 `anthropic-skills:brief`가 보이며(미적용 조건 오염), `SendUserFile` 등 사용자 대상 도구가 있다. 최종 보고는 `SubagentHandback` 도구로, 이어 간 메시지는 "The coordinator sent a message while you were working" 시스템 메시지로 감싸여 전달된다.
+- `claude -p`는 인증되어 동작하고, 작업 디렉터리를 런 작업공간으로 둘 수 있으며, `--disable-slash-commands`로 스킬 목록이 비고, `--tools`로 도구를 제한할 수 있고, `--resume`으로 같은 세션(같은 기록 파일)을 이어 간다. `AskUserQuestion`은 없다.
+
+바꾼 것:
+- 실행 런: `claude -p --session-id <uuid5(seed:run_id:attempt)> --model opus --output-format stream-json --verbose --disable-slash-commands --tools Bash,Read,Write,Edit,Glob,Grep --permission-mode acceptEdits "<요청문>"`, 작업 디렉터리 = 런 작업공간, 표준 입력 없음. 응답은 같은 옵션에 `--resume <session-id>`로 보낸다. 응답 메시지는 실제 사용자 메시지로 들어간다.
+- 분류 에이전트·응답 에이전트(S·I): Workflow 대신 같은 모델의 `claude -p`를 도구 없이(`--tools ""`) 고정 지시문(`protocol/turn_classification.md`의 분류 에이전트 지시문, `protocol/responder_agent.md`)과 스키마(`protocol/classifier_schema.json`, `responder_schema.json`)로 돌린다. 실패하면 한 번 더 시도한다.
+- 도구: `tools/run_cli.py`(새 실행기), `tools/benchlib.py`(기록 탐색 범위를 `/root/.claude/projects` 전체로, `<session-id>.jsonl` 형식 포함).
+- C09가 대표하는 상황은 "도구 없음"이다(실행기에 `AskUserQuestion`이 없음).
+- 고정 문서에서 "서브에이전트", "SendMessage", `bench-runner`, "Workflow로 돌리는 응답·분류 에이전트"를 가리키는 부분은 이 수정으로 대체된다. 감사 규칙(금지 도구·경로·내용)은 그대로 적용한다.
+- 비용은 각 호출의 결과 이벤트(`total_cost_usd`)로 런별·보조 호출별로 기록한다.
+- 해시 목록 갱신: 루트 `8ef61b73c83e565f46538c12f3b658228b7ab4eb71b7dc8f170a79fb4a63ec9c` → `549e27723c42d36a98c98f9458f4508a780739ca6e41bcf0e7e7c3b617568adc`. 바뀐 파일은 `tools/benchlib.py`, 새 파일 `tools/run_cli.py`뿐이다(`git diff`로 확인). fixed·fixtures·PLAN.md는 그대로다.

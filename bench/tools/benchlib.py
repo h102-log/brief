@@ -22,7 +22,7 @@ RUNS = _OUT / "runs"
 GRADING = _OUT / "grading"
 RESULTS = _OUT / "results"
 WS_ROOT = Path(os.environ.get("BENCH_WS_ROOT", "/home/user/work"))
-PROJECTS = Path(os.environ.get("BENCH_PROJECTS", "/root/.claude/projects/-home-user-brief"))
+PROJECTS = Path(os.environ.get("BENCH_PROJECTS", "/root/.claude/projects"))  # claude -p 세션 기록(<session-id>.jsonl)과 서브에이전트 기록을 모두 찾는다
 SEED = "brief-bench-2026-12-02-v1"
 
 SKIP_LABEL = "개선 없이 바로 생성"
@@ -182,7 +182,8 @@ def main_prompt_text(final_text: str) -> str:
 
 # ---------- 기록(transcript) ----------
 def find_transcript(agent_id: str) -> Path | None:
-    hits = sorted(set(glob.glob(str(PROJECTS / "**" / f"agent-{agent_id}.jsonl"), recursive=True)))
+    hits = sorted(set(glob.glob(str(PROJECTS / "**" / f"agent-{agent_id}.jsonl"), recursive=True)
+                      + glob.glob(str(PROJECTS / "**" / f"{agent_id}.jsonl"), recursive=True)))
     if len(hits) > 1:
         raise RuntimeError(f"기록 파일이 여러 개: {hits}")
     return Path(hits[0]) if hits else None
