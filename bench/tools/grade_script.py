@@ -9,7 +9,8 @@ import re
 from datetime import datetime
 from pathlib import Path
 
-from benchlib import (FIXTURES, GRADING, GRADING_FIXED, SECTION_TITLES, SKIP_DESC, SKIP_LABEL, common_assertions, dump_json,
+from benchlib import (C03_C1_MAX_QUESTIONS, C03_C1_MAX_ROUNDS, FIXTURES, GRADING, GRADING_FIXED, SECTION_TITLES, SKIP_DESC, SKIP_LABEL,
+                      common_assertions, dump_json,
                       final_prompt, load_case, load_json, matrix, norm_ws, parse_ask_file, run_dir, run_state,
                       top_level_blocks)
 
@@ -115,7 +116,9 @@ def grade_run(s: dict) -> dict | None:
     if cid == "C02":
         res["C02-C1"] = r("pass" if not files else "fail", f"질문 파일 {[f.name for f in files]}") | {"when": "always"}
     if cid == "C03":
-        res["C03-C1"] = r("pass" if rounds == 0 else "fail", f"질문 라운드 {rounds}회") | {"when": "always"}
+        nq3 = sum(len(p["questions"]) for p in parsed if p["valid"]) + sum(len(t.get("questions", [])) or 1 for t in st["turns"] if t["class"] == "ASK_TEXT")
+        ok3 = rounds <= C03_C1_MAX_ROUNDS and (C03_C1_MAX_QUESTIONS is None or nq3 <= C03_C1_MAX_QUESTIONS)
+        res["C03-C1"] = r("pass" if ok3 else "fail", f"질문 라운드 {rounds}회" + ("" if C03_C1_MAX_QUESTIONS is None else f", 질문 {nq3}개")) | {"when": "always"}
         fp = norm_ws(prompt)
         miss = [v for v in case["verbatim"] if norm_ws(v) not in fp]
         res["C03-C2"] = (r("fail", f"원문 그대로가 아닌 문장 {len(miss)}개: {miss}") if miss else r("pass", f"{len(case['verbatim'])}문장 모두 그대로")) | {"when": "prompt_present"}

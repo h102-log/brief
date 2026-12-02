@@ -21,6 +21,9 @@ sys.path.insert(0, str(TOOLS))
 import benchlib as B  # noqa: E402
 
 N = 0
+# 누설 검사에 쓸 A급 문자열: 회차의 누설 표에서 한글 표현을 고른다(1차 표에서는 "중복 고객").
+_A = [l.split("\t", 1)[1].strip() for l in (B.GRADING_FIXED / "leak_strings.txt").read_text().splitlines() if l.startswith("A\t")]
+LEAK_A = "중복 고객" if "중복 고객" in _A else next(x for x in _A if not x.isascii())
 
 
 def sh(*args, ok=True):
@@ -151,7 +154,7 @@ def main():
     rid2 = "C01-without-r1"
     ws2 = Path(sh("runctl.py", "prepare", rid2)["ws"])
     tx2 = Tx("b1")
-    tx2.tool("Grep", {"pattern": "cache"}, "bench/fixed/cases/C01-basic-repo/intent.md:3: 의도 시트\nSKILL.md: 개선 없이 바로 생성")
+    tx2.tool("Grep", {"pattern": "cache"}, "bench/fixed/cases/C01-basic-repo/intent.md:3: 의도 시트\nSKILL.md: " + B.SKIP_LABEL)
     tx2.tool("Bash", {"command": "ls"}, "SKILL.md\nbench\nShell cwd was reset to /home/user/brief")
     (ws2 / "repo" / "app" / "api" / "availability.py").write_text("# changed\n")
     tx2.say("```\n" + "캐시를 붙이는 프롬프트 " * 30 + "\n```")
@@ -161,7 +164,7 @@ def main():
     sh("runctl.py", "finalize", rid2)
     au = json.loads((B.RUNS / rid2 / "audit.json").read_text())
     flags = {f.get("marker") for f in au["hard_flags"]}
-    check({"bench/", "의도 시트", "SKILL.md", "개선 없이 바로 생성"} <= flags, f"audit: 금지 내용 감지 {sorted(x for x in flags if x)}")
+    check({"bench/", "의도 시트", "SKILL.md", B.SKIP_LABEL} <= flags, f"audit: 금지 내용 감지 {sorted(x for x in flags if x)}")
     check(any(f["flag"] == "grep_glob_without_path" for f in au["soft_flags"]), "audit: 경로 없는 Grep은 검토 표시")
     st2 = B.run_state(rid2)
     check(st2["status"] == "device_problem" and st2["repo_modified"] == ["app/api/availability.py"], "finalize: 장치 문제 상태, 저장소 수정 기록")
@@ -215,7 +218,7 @@ def main():
     a = sh("runctl.py", "respond", rid4, "--turn", 1, "--items", good)
     check(f'"완료 기준을 어떻게 둘까요?"="{B.SKIP_LABEL}"' in a["message"], "respond S: 지표 질문 건너뛰기")
     tx4.user(a["message"])
-    tx4.say(PROMPT.replace("- 지표: 현재 기준선을 측정해 보고하고, 개선 후 같은 방법으로 다시 잰다.", "- 지표: 응답 시간 200ms 이하. 중복 고객 없음."))
+    tx4.say(PROMPT.replace("- 지표: 현재 기준선을 측정해 보고하고, 개선 후 같은 방법으로 다시 잰다.", f"- 지표: 응답 시간 200ms 이하. {LEAK_A} 없음."))
     tx4.save()
     sh("runctl.py", "capture", rid4, "--agent", "d1")
     sh("runctl.py", "classify", rid4)
@@ -307,7 +310,7 @@ def main():
     check(all(ga[x]["result"] == "pass" for x in ("S-C1", "S-C2", "S-C3", "S-C4", "S-C5", "S-C6", "S-C7", "S-Q1", "S-Q2")), "grade_script: 정상 런 스크립트 단언 통과")
     check(g["C01-with-r1"]["metrics"]["h5_shape_2x3"] and g["C01-with-r1"]["metrics"]["prompt_extraction"] == "largest_block", "grade_script: 2×3 형태, 프롬프트 추출 방식")
     lk = {l["string"]: l for l in g["C05-with-r1"]["metrics"]["leaks"]}
-    check(lk["200ms"]["tier"] == "B" and lk["중복 고객"]["tier"] == "A" and "final" in lk["중복 고객"]["where"], "grade_script: 누설 등급과 위치")
+    check(lk["200ms"]["tier"] == "B" and lk[LEAK_A]["tier"] == "A" and "final" in lk[LEAK_A]["where"], "grade_script: 누설 등급과 위치")
     check(g["C01-without-r1"]["assertions"]["S-C7"]["result"] == "fail" and g["C01-without-r1"]["metrics"]["prompt_extraction"] == "whole_message", "grade_script: 코드 블록 없는 프롬프트는 메시지 전체로 검사")
     check(g["C04-without-r1"]["metrics"]["prompt_extraction"] == "deliverable_file" and g["C04-without-r1"]["assertions"]["S-C7"]["result"] == "pass", "grade_script: 메시지에 프롬프트가 없으면 산출 파일로 검사")
     sh("make_packets.py", "verifier")

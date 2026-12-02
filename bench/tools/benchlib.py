@@ -11,23 +11,36 @@ from pathlib import Path
 import yaml
 
 BENCH = Path(__file__).resolve().parent.parent
-FIXED = BENCH / "fixed"
+# 회차별 고정 폴더. 기본은 1차(bench/fixed). 2차 이후는 BENCH_FIXED로 지정한다(PREREG.md "장치 수정 5").
+FIXED = Path(os.environ["BENCH_FIXED"]).resolve() if os.environ.get("BENCH_FIXED") else BENCH / "fixed"
 CASES = FIXED / "cases"
 PROTOCOL = FIXED / "protocol"
 GRADING_FIXED = FIXED / "grading"
 FIXTURES = BENCH / "fixtures"
 # 실행 산출물은 런 에이전트의 작업 디렉터리(/home/user/brief) 밖에 둔다. 커밋할 때 tools/sync_out.sh로 bench/에 복사한다.
 _OUT = Path(os.environ.get("BENCH_OUT", "/home/user/.bench-out"))
+OUT_ROOT = _OUT
 RUNS = _OUT / "runs"
 GRADING = _OUT / "grading"
 RESULTS = _OUT / "results"
 WS_ROOT = Path(os.environ.get("BENCH_WS_ROOT", "/home/user/work"))
 PROJECTS = Path(os.environ.get("BENCH_PROJECTS", "/root/.claude/projects"))  # claude -p 세션 기록(<session-id>.jsonl)과 서브에이전트 기록을 모두 찾는다
-SEED = "brief-bench-2026-12-02-v1"
+PKT_ROOT = Path(os.environ.get("BENCH_PKT_ROOT", str(WS_ROOT.parent / ".grading-packets")))
 
-SKIP_LABEL = "개선 없이 바로 생성"
-SKIP_DESC = "이 항목은 정하지 않고 넘어갑니다. 프롬프트에 미정 사항으로 적고 추가 질문 없이 생성합니다"
+# 회차별 설정(시드, 스킬 문구에 기대는 값, 케이스 규칙 값). 고정 폴더에 protocol/round_config.json이 없으면 1차 값을 쓴다.
+_RC = json.loads((PROTOCOL / "round_config.json").read_text()) if (PROTOCOL / "round_config.json").exists() else {}
+SEED = _RC.get("seed", "brief-bench-2026-12-02-v1")
+SKIP_LABEL = _RC.get("skip_label", "개선 없이 바로 생성")
+SKIP_DESC = _RC.get("skip_desc", "이 항목은 정하지 않고 넘어갑니다. 프롬프트에 미정 사항으로 적고 추가 질문 없이 생성합니다")
+LEGACY_SKIP_LABELS = tuple(_RC.get("legacy_skip_labels", []))  # 앞 회차에서 가져온 런의 응답에 남아 있는 옛 라벨
+C03_C1_MAX_ROUNDS = _RC.get("c03_c1_max_rounds", 0)
+C03_C1_MAX_QUESTIONS = _RC.get("c03_c1_max_questions")  # None이면 질문 수는 보지 않는다
 SECTION_TITLES = ["목표 및 핵심 지표", "도메인 및 시스템 맥락", "전략적 실행 및 검증 요청"]
+
+
+def is_skip_answer(ans) -> bool:
+    """응답이 '건너뛰기'인지. 이번 회차 라벨, 앞 회차 라벨, 선택지 없는 질문의 건너뛰기 문장을 모두 본다."""
+    return ans == SKIP_LABEL or ans in LEGACY_SKIP_LABELS or "정하지 않고" in str(ans)
 
 
 # ---------- 기본 ----------
@@ -393,5 +406,6 @@ def final_prompt(rd: Path) -> tuple[str, str]:
 
 def max_attempts(run_id: str) -> int:
     """슬롯당 시도 한도. 기본 3(재실행 2회). 장치 v1로 돈 사전 점검 3슬롯은 장치 수정에 따른 재실행이 한도에 들지 않아 4(PREREG.md)."""
-    return 4 if run_id in load_json(FIXED / "run_matrix.json")["precheck"] else 3
+    m = load_json(FIXED / "run_matrix.json")
+    return 4 if run_id in m.get("extra_attempt_slots", m["precheck"]) else 3
 

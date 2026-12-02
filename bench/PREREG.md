@@ -84,3 +84,23 @@
 
 `tools/aggregate.py`가 C02 런에서 프롬프트가 없을 때 when=prompt_present인 단언을 해당 없음으로 바꾸지 않고, 스크립트가 계산한 실패를 그대로 두었다. 그 결과 C02-with-r1의 S-C6·S-C7이 준수 실패로 집계됐다. 고정 규칙(`when_definitions.md`, `verdict_rules.md` "지표 정의")은 두 가지다. 프롬프트가 없으면 when=prompt_present 단언은 해당 없음이고, 실패로 세는 것은 C02를 뺀 케이스의 품질 단언뿐이다. 코드를 이 규칙에 맞게 고쳤다. 판정 기준은 바꾸지 않았다. 자체 시험은 48개 모두 통과했다.
 - 해시 목록 갱신: 루트 `8bcb73ce6f18efe7cdd4b5d09c6f4230ed19f0d48fa98a2f3c658ff5859dc667` → `c34e1be732ee4464de541c4dc183236deceb939ccd975f2e84fa8d5819c06cfe`(바뀐 파일은 `tools/aggregate.py`뿐).
+
+## 장치 수정 5 — 도구를 회차별로 바꿔 끼울 수 있게 함 (2026-12-02, 1차 결과 보고 뒤)
+
+1차 결과를 받은 뒤 스킬을 고쳐 다시 돌리는 2차 회귀(`bench/r2/PREREG.md`)를 준비하면서 도구를 고쳤다. 1차의 케이스·단언·판정 기준·결과는 바꾸지 않았다.
+
+- `tools/benchlib.py`: 고정 폴더를 `BENCH_FIXED`로, 패킷 폴더를 `BENCH_PKT_ROOT`로 지정할 수 있다(기본값은 1차와 같음). 시드, 건너뛰기 라벨과 설명, 앞 회차 라벨, C03-C1 값은 고정 폴더에 `protocol/round_config.json`이 있으면 거기서 읽고, 없으면 1차 값을 쓴다. 건너뛰기 답 판별을 `is_skip_answer`로 모았다. 시도 한도 4를 줄 슬롯은 실행 행렬의 `extra_attempt_slots`가 있으면 그것을, 없으면 `precheck`를 쓴다.
+- `tools/runctl.py`: 금지 경로에 지정한 산출 폴더와 패킷 폴더를 더하고, 금지 내용의 스킬 문구가 회차의 라벨을 따르게 했다.
+- `tools/make_matrix.py`: 사전 점검 목록, 웨이브 크기, 앞 회차 슬롯 재사용을 `round_config.json`의 `matrix`로 정한다. 설정이 없으면 1차와 같은 36슬롯을 만든다.
+- `tools/grade_script.py`: `C03-C1`의 허용 값(질문 라운드 수, 질문 수)을 회차 설정에서 읽는다. 1차 값은 "라운드 0회"다.
+- `tools/make_packets.py`, `tools/aggregate.py`: 위 공용 값을 쓰도록 바꿨다.
+- `tools/make_manifest.sh`, `tools/verify_fixed.sh`, `tools/sync_out.sh`: 고정 폴더와 받을 폴더를 인자로 받는다(기본값은 1차와 같음).
+- `tools/selftest.py`: 라벨과 누설 문자열을 회차 설정에서 가져온다.
+- `tools/fix_checks.py`(새 파일): 2차 판정 기준을 계산한다.
+
+1차 결과가 바뀌지 않았다는 확인:
+
+- 고친 도구로 1차 산출물을 다시 채점·집계하면 `grading/script.json`, `results/benchmark.json`, `results/benchmark.md`가 커밋된 파일과 바이트까지 같다.
+- 1차 고정 폴더로 `make_matrix.py`를 다시 돌리면 `run_matrix.json`, `grading/blind_assignment.json`이 바이트까지 같다.
+- 자체 시험은 1차 설정과 2차 설정 모두 48개 통과했다.
+- 해시 목록 갱신: 루트 `c34e1be732ee4464de541c4dc183236deceb939ccd975f2e84fa8d5819c06cfe` → `165ae9d98eeee924e1c2e923da08b000ca48d95148f303bee72255b4d9294e73`. 바뀐 항목은 `tools/` 아래 10개 파일과 새 파일 1개뿐이고, fixed·fixtures·PLAN.md는 그대로다.

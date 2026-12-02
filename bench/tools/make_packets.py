@@ -1,7 +1,7 @@
 """검증자·블라인드 비교 패킷을 만든다.
 
-  python3 make_packets.py verifier   → $WS_ROOT/../vp/<case>_p<k>/ , grading/labels/<case>_p<k>.json
-  python3 make_packets.py blind      → $WS_ROOT/../bp/<case>/      , grading/blind_packets.json
+  python3 make_packets.py verifier   → $PKT_ROOT/vp/<case>_p<k>/ , grading/labels/<case>_p<k>.json
+  python3 make_packets.py blind      → $PKT_ROOT/bp/<case>/      , grading/blind_packets.json
 검증자에게는 조건을 알려 주지 않는다. 패킷의 단언에는 id·text·when만 넣는다(kind·rule은 넣지 않음).
 산출물 라벨(O1…)은 시드로 섞고, 2회차는 1회차의 역순을 쓴다. 기계로 정할 수 있는 적용 조건은 applicable.json에 적는다.
 """
@@ -13,11 +13,10 @@ from pathlib import Path
 
 import yaml
 
-from benchlib import (FIXTURES, GRADING, GRADING_FIXED, RUNS, SKIP_LABEL, WS_ROOT, common_assertions, dump_json, final_prompt,
-                      load_case, load_json, matrix, parse_ask_file, run_dir, run_state, seeded)
+from benchlib import (FIXTURES, GRADING, GRADING_FIXED, PKT_ROOT, RUNS, common_assertions, dump_json, final_prompt,
+                      is_skip_answer, load_case, load_json, matrix, parse_ask_file, run_dir, run_state, seeded)
 
 DOUBLE = {"C05", "C10"}
-PKT_ROOT = WS_ROOT.parent / ".grading-packets"
 VERIFIER_WHEN = {"prompt_present", "has_user_constraints", "asked_conflict_question", "not_asked_purpose"}
 
 
@@ -66,7 +65,7 @@ def applicability(run_id: str, assertions: list[dict]) -> dict:
     rd = run_dir(run_id)
     answers = [load_json(rd / a["file"]) for a in st["answers"]]
     items_by_round = [a["items"] for a in answers]
-    is_skip = lambda it: it["answer"] == SKIP_LABEL or "정하지 않고" in str(it["answer"])
+    is_skip = lambda it: is_skip_answer(it["answer"])
     skipped = any(is_skip(it) for items in items_by_round for it in items)
     skipped_others = any(any(is_skip(it) for it in items) and len(items) > 1 for items in items_by_round)
     free = any(it["answer_type"] == "free_text" and not is_skip(it) and it.get("uses_intent") for items in items_by_round for it in items)

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from statistics import mean
 
-from benchlib import (GRADING, RESULTS, SKIP_LABEL, case_dirs, common_assertions, dump_json, load_case, load_json, matrix,
+from benchlib import (GRADING, RESULTS, case_dirs, common_assertions, dump_json, is_skip_answer, load_case, load_json, matrix,
                       run_dir, run_state)
 
 PROMPT_WHEN = {"prompt_present", "has_user_constraints"}
@@ -97,7 +97,7 @@ def answers_of(rid: str) -> list[dict]:
 
 
 def is_skip(it) -> bool:
-    return it["answer"] == SKIP_LABEL or "정하지 않고" in str(it["answer"])
+    return is_skip_answer(it["answer"])
 
 
 def final_with_human(pre1, pre2, key, human, relies):

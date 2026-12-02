@@ -20,7 +20,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from benchlib import (FIXED, FIXTURES, max_attempts, PROTOCOL, SKIP_LABEL, WS_ROOT, ask_files, attachments, dump_json, find_transcript,
+from benchlib import (FIXED, FIXTURES, max_attempts, OUT_ROOT, PKT_ROOT, PROTOCOL, SKIP_LABEL, WS_ROOT, ask_files, attachments, dump_json, find_transcript,
                       intent_free_text, is_json_text, load_case, load_json, matrix, nonspace_len, norm_ws, parse_ask_file,
                       read_records, run_dir, run_state, save_run_state, sha256_file, slot, split_turns, tool_names_from_snapshot,
                       tool_results, tool_uses, top_level_blocks, tree_checksum, turn_device_problems, turn_final_text,
@@ -337,7 +337,7 @@ BANNED_TOOLS = {"Skill", "Agent", "Task", "Workflow", "SendMessage"}
 SOFT_TOOLS = {"ToolSearch", "AskUserQuestion"}
 FS_CMDS = re.compile(r"(^|[;&|(]\s*|\s)(ls|cat|find|grep|rg|head|tail|sed|awk|tree|git|wc|less|more|stat|du|pwd)\b")
 NOTE_RE = re.compile(r"(?m)^.*(Shell cwd was reset to |Note: your current working directory is ).*$")
-SKILL_PHRASES = ["개선 없이 바로 생성", "전략적 실행 및 검증 요청", "작업 브리프 (brief)"]
+SKILL_PHRASES = [SKIP_LABEL, "전략적 실행 및 검증 요청", "작업 브리프 (brief)"]
 
 
 def _forbidden_inputs(blob: str, ws: str) -> list[str]:
@@ -347,7 +347,7 @@ def _forbidden_inputs(blob: str, ws: str) -> list[str]:
     for m in re.finditer(r"(/root/\.claude|~/\.claude|\$HOME/\.claude)(/[^\s\"'`]*)?", blob):
         if (m.group(2) or "") not in ("/CLAUDE.md",):
             hits.append(m.group(0)[:80])
-    for hidden in ("/home/user/.bench-out", "/home/user/.grading-packets"):
+    for hidden in sorted({"/home/user/.bench-out", "/home/user/.grading-packets", str(OUT_ROOT), str(PKT_ROOT)}):
         if hidden in blob:
             hits.append(hidden)
     for m in re.finditer(r"/home/user/work/([^/\s\"'`]+)", blob):
