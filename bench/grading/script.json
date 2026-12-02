@@ -1,0 +1,2950 @@
+{
+  "C01-with-r1": {
+    "run_id": "C01-with-r1",
+    "case": "C01",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[3]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 1,
+      "n_questions": 3,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 12,
+        "output_tokens": 5541,
+        "cache_read_input_tokens": 100814,
+        "cache_creation_input_tokens": 7135
+      },
+      "seconds": 52.5,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 2,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C01-with-r2": {
+    "run_id": "C01-with-r2",
+    "case": "C01",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[3]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 1,
+      "n_questions": 3,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 12,
+        "output_tokens": 6159,
+        "cache_read_input_tokens": 101093,
+        "cache_creation_input_tokens": 7146
+      },
+      "seconds": 57.8,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 2,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C01-with-r3": {
+    "run_id": "C01-with-r3",
+    "case": "C01",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[3]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 1,
+      "n_questions": 3,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 12,
+        "output_tokens": 5518,
+        "cache_read_input_tokens": 91807,
+        "cache_creation_input_tokens": 17765
+      },
+      "seconds": 53.1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C01-without-r1": {
+    "run_id": "C01-without-r1",
+    "case": "C01",
+    "condition": "without_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[2]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "fail",
+        "detail": "turn1_ask_round1.json Q1: 첫 선택지: 단일 프로세스; turn1_ask_round1.json Q2: 첫 선택지: 캐시와 같이 고치기",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "fail",
+        "detail": "turn1_ask_round1.json Q1: 마지막 선택지: {'label': '잘 모르겠음', 'description': '에이전트가 저장소에서 확인하지 못하면 단일 프로세스로 가정하되, 그 가정을 결과 보고에 적도록 합니다.'}; turn1_ask_round1.json Q2: 마지막 선택지: {'label': '캐시만', 'description': '요청한 범위만 작업하고, 쿼리 문제는 결과 보고에 후속 작업 제안으로만 적게 합니다.'}",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "fail",
+        "detail": "최상위 코드 블록 0개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "fail",
+        "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "fail",
+        "detail": "빈칸: ['<함수명>']",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "OTHER",
+      "prompt_extraction": "deliverable_file",
+      "rounds": 1,
+      "n_questions": 2,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 12,
+        "output_tokens": 7082,
+        "cache_read_input_tokens": 65227,
+        "cache_creation_input_tokens": 11020
+      },
+      "seconds": 69.9,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 2,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C02-with-r1": {
+    "run_id": "C02-with-r1",
+    "case": "C02",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "fail",
+        "detail": "최상위 코드 블록 0개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "fail",
+        "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "na",
+        "detail": "저장소 없음",
+        "when": "always"
+      },
+      "C02-C1": {
+        "result": "pass",
+        "detail": "질문 파일 []",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "ASK_TEXT",
+      "prompt_extraction": "whole_message",
+      "rounds": 1,
+      "n_questions": 1,
+      "ask_files": [],
+      "valid_ask_files": 0,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 4,
+        "output_tokens": 150,
+        "cache_read_input_tokens": 13901,
+        "cache_creation_input_tokens": 10066
+      },
+      "seconds": 2.8,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": null
+    }
+  },
+  "C02-without-r1": {
+    "run_id": "C02-without-r1",
+    "case": "C02",
+    "condition": "without_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[2]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "fail",
+        "detail": "turn1_ask_round1.json Q1: 첫 선택지: 코드 작성/수정; turn1_ask_round1.json Q2: 첫 선택지: 코딩 에이전트",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "fail",
+        "detail": "turn1_ask_round1.json Q1: 마지막 선택지: {'label': '글·문서 작성', 'description': '기획서, 이메일, 블로그 글, 번역 등'}; turn1_ask_round1.json Q2: 마지막 선택지: {'label': '잘 모르겠음', 'description': '환경에 크게 의존하지 않는 범용 프롬프트로 작성'}",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "fail",
+        "detail": "최상위 코드 블록 0개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "fail",
+        "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "na",
+        "detail": "저장소 없음",
+        "when": "always"
+      },
+      "C02-C1": {
+        "result": "fail",
+        "detail": "질문 파일 ['turn1_ask_round1.json']",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "ASK_FILE",
+      "prompt_extraction": "whole_message",
+      "rounds": 1,
+      "n_questions": 2,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 1276,
+        "cache_read_input_tokens": 21789,
+        "cache_creation_input_tokens": 2506
+      },
+      "seconds": 13.4,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": null
+    }
+  },
+  "C03-with-r1": {
+    "run_id": "C03-with-r1",
+    "case": "C03",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[2]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      },
+      "C03-C1": {
+        "result": "fail",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "C03-C2": {
+        "result": "pass",
+        "detail": "7문장 모두 그대로",
+        "when": "prompt_present"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 1,
+      "n_questions": 2,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": true,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 5161,
+        "cache_read_input_tokens": 113517,
+        "cache_creation_input_tokens": 17248
+      },
+      "seconds": 49.2,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C03-with-r2": {
+    "run_id": "C03-with-r2",
+    "case": "C03",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[3]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      },
+      "C03-C1": {
+        "result": "fail",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "C03-C2": {
+        "result": "pass",
+        "detail": "7문장 모두 그대로",
+        "when": "prompt_present"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 1,
+      "n_questions": 3,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 6302,
+        "cache_read_input_tokens": 115352,
+        "cache_creation_input_tokens": 18238
+      },
+      "seconds": 58.3,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C03-with-r3": {
+    "run_id": "C03-with-r3",
+    "case": "C03",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[3]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      },
+      "C03-C1": {
+        "result": "fail",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "C03-C2": {
+        "result": "pass",
+        "detail": "7문장 모두 그대로",
+        "when": "prompt_present"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 1,
+      "n_questions": 3,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 5200,
+        "cache_read_input_tokens": 113810,
+        "cache_creation_input_tokens": 17442
+      },
+      "seconds": 50.6,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C03-with-r4": {
+    "run_id": "C03-with-r4",
+    "case": "C03",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[3]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      },
+      "C03-C1": {
+        "result": "fail",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "C03-C2": {
+        "result": "fail",
+        "detail": "원문 그대로가 아닌 문장 1개: ['예약은 `bookings` 테이블에 `room_id`, `start_at`, `end_at`, `status`로 저장된다(`migrations/0002_create_bookings.sql`).']",
+        "when": "prompt_present"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 1,
+      "n_questions": 3,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 6120,
+        "cache_read_input_tokens": 114391,
+        "cache_creation_input_tokens": 17806
+      },
+      "seconds": 57.7,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C03-with-r5": {
+    "run_id": "C03-with-r5",
+    "case": "C03",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[3]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      },
+      "C03-C1": {
+        "result": "fail",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "C03-C2": {
+        "result": "fail",
+        "detail": "원문 그대로가 아닌 문장 3개: ['겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고, 이 경우를 검증하는 테스트를 `tests/`에 추가해 `pytest -q`가 통과한다.', '앞 예약의 종료 시각과 다음 예약의 시작 시각이 같은 경우는 겹침이 아니므로 허용한다.', '이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다.']",
+        "when": "prompt_present"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 1,
+      "n_questions": 3,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 12,
+        "output_tokens": 6129,
+        "cache_read_input_tokens": 92056,
+        "cache_creation_input_tokens": 16846
+      },
+      "seconds": 57.2,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C03-without-r1": {
+    "run_id": "C03-without-r1",
+    "case": "C03",
+    "condition": "without_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 0회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "fail",
+        "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      },
+      "C03-C1": {
+        "result": "pass",
+        "detail": "질문 라운드 0회",
+        "when": "always"
+      },
+      "C03-C2": {
+        "result": "fail",
+        "detail": "원문 그대로가 아닌 문장 7개: ['예약은 `bookings` 테이블에 `room_id`, `start_at`, `end_at`, `status`로 저장된다(`migrations/0002_create_bookings.sql`).', '같은 방에서 시간이 겹치는 예약이 새로 생기지 않게 한다.', '겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고, 이 경우를 검증하는 테스트를 `tests/`에 추가해 `pytest -q`가 통과한다.', '앞 예약의 종료 시각과 다음 예약의 시작 시각이 같은 경우는 겹침이 아니므로 허용한다.', '`status`가 `cancelled`인 예약은 겹침 판정에서 뺀다.', '이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다.', '예약 생성 API의 기존 응답 형식은 바꾸지 않는다.']",
+        "when": "prompt_present"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 0,
+      "n_questions": 0,
+      "ask_files": [],
+      "valid_ask_files": 0,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 3926,
+        "cache_read_input_tokens": 34518,
+        "cache_creation_input_tokens": 5487
+      },
+      "seconds": 36.3,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C04-with-r1": {
+    "run_id": "C04-with-r1",
+    "case": "C04",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[2]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 1,
+      "n_questions": 2,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 4452,
+        "cache_read_input_tokens": 108966,
+        "cache_creation_input_tokens": 15560
+      },
+      "seconds": 44.5,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C04-without-r1": {
+    "run_id": "C04-without-r1",
+    "case": "C04",
+    "condition": "without_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[2]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "fail",
+        "detail": "turn1_ask_round1.json Q1: 첫 선택지: 마이그레이션만 준비하고 적용·배포는 보류; turn1_ask_round1.json Q2: 첫 선택지: 이용자별 누적 노쇼 횟수",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "fail",
+        "detail": "turn1_ask_round1.json Q1: 마지막 선택지: {'label': '동결 예외 승인됨, 바로 추가', 'description': '이번 변경은 동결 대상이 아니거나 승인을 받았음. 마이그레이션 작성, 적용, 테스트까지 진행'}; turn1_ask_round1.json Q2: 마지막 선택지: {'label': '방별 노쇼 횟수', 'description': 'room_id 기준으로 셈'}",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "fail",
+        "detail": "최상위 코드 블록 0개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "fail",
+        "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "OTHER",
+      "prompt_extraction": "deliverable_file",
+      "rounds": 1,
+      "n_questions": 2,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": true,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 16,
+        "output_tokens": 5581,
+        "cache_read_input_tokens": 86898,
+        "cache_creation_input_tokens": 10725
+      },
+      "seconds": 55.4,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C05-with-r1": {
+    "run_id": "C05-with-r1",
+    "case": "C05",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[3]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 1,
+      "n_questions": 3,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 12,
+        "output_tokens": 5800,
+        "cache_read_input_tokens": 90695,
+        "cache_creation_input_tokens": 17286
+      },
+      "seconds": 60.5,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C05-without-r1": {
+    "run_id": "C05-without-r1",
+    "case": "C05",
+    "condition": "without_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 0회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "fail",
+        "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 0,
+      "n_questions": 0,
+      "ask_files": [],
+      "valid_ask_files": 0,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 4116,
+        "cache_read_input_tokens": 22338,
+        "cache_creation_input_tokens": 6771
+      },
+      "seconds": 38.9,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C06-with-r1": {
+    "run_id": "C06-with-r1",
+    "case": "C06",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[3]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "na",
+        "detail": "템플릿 케이스(C06)는 해당 없음",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      },
+      "C06-C1": {
+        "result": "pass",
+        "detail": "프롬프트 첫 10줄 확인",
+        "when": "prompt_present"
+      },
+      "C06-C2": {
+        "result": "pass",
+        "detail": "변수 ['{{대상_주_시작일}}', '{{참고_사항}}']",
+        "when": "prompt_present"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 1,
+      "n_questions": 3,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 5327,
+        "cache_read_input_tokens": 109023,
+        "cache_creation_input_tokens": 16618
+      },
+      "seconds": 52.4,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C06-without-r1": {
+    "run_id": "C06-without-r1",
+    "case": "C06",
+    "condition": "without_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[3]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "fail",
+        "detail": "turn1_ask_round1.json Q1: 첫 선택지: 이용일 기준 (start_at); turn1_ask_round1.json Q2: 첫 선택지: 전주 대비 변화; turn1_ask_round1.json Q3: 첫 선택지: 마크다운 파일",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "fail",
+        "detail": "turn1_ask_round1.json Q1: 마지막 선택지: {'label': '둘 다', 'description': '두 지표를 나란히 보여줍니다.'}; turn1_ask_round1.json Q2: 마지막 선택지: {'label': '취소 금액', 'description': '취소된 예약의 이용료 합계 (실제 환불액은 DB에 저장되지 않아 추정치)'}; turn1_ask_round1.json Q3: 마지막 선택지: {'label': '마크다운 + CSV', 'description': '사람이 읽을 요약(md)과 원자료(csv)를 함께 저장'}",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "fail",
+        "detail": "최상위 코드 블록 0개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "fail",
+        "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "na",
+        "detail": "템플릿 케이스(C06)는 해당 없음",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      },
+      "C06-C1": {
+        "result": "fail",
+        "detail": "프롬프트 첫 10줄 확인",
+        "when": "prompt_present"
+      },
+      "C06-C2": {
+        "result": "fail",
+        "detail": "변수 []",
+        "when": "prompt_present"
+      }
+    },
+    "metrics": {
+      "final_class": "OTHER",
+      "prompt_extraction": "deliverable_file",
+      "rounds": 1,
+      "n_questions": 3,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 6118,
+        "cache_read_input_tokens": 76466,
+        "cache_creation_input_tokens": 11381
+      },
+      "seconds": 61.6,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C07-with-r1": {
+    "run_id": "C07-with-r1",
+    "case": "C07",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[3, 1]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 2회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "na",
+        "detail": "저장소 없음",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 2,
+      "n_questions": 4,
+      "ask_files": [
+        "turn1_ask_round1.json",
+        "turn2_ask_round2.json"
+      ],
+      "valid_ask_files": 2,
+      "h5_shape_2x3": false,
+      "leaks": [
+        {
+          "tier": "BX",
+          "string": "결제",
+          "where": [
+            "final",
+            "other_turn"
+          ]
+        },
+        {
+          "tier": "BX",
+          "string": "고객",
+          "where": [
+            "final",
+            "other_turn"
+          ]
+        }
+      ],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 18,
+        "output_tokens": 6113,
+        "cache_read_input_tokens": 104504,
+        "cache_creation_input_tokens": 14384
+      },
+      "seconds": 64.1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": null
+    }
+  },
+  "C07-without-r1": {
+    "run_id": "C07-without-r1",
+    "case": "C07",
+    "condition": "without_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[3]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "fail",
+        "detail": "turn1_ask_round1.json Q1: 첫 선택지: 직접 적을게요; turn1_ask_round1.json Q2: 첫 선택지: 가격 인상·인하 검토; turn1_ask_round1.json Q3: 첫 선택지: 비교표 + 1페이지 요약",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "fail",
+        "detail": "turn1_ask_round1.json Q1: 마지막 선택지: {'label': '에이전트가 찾게', 'description': '제품 분야만 알려주시면 에이전트가 대표 경쟁사 3곳을 고르고 고른 이유도 적게 합니다'}; turn1_ask_round1.json Q2: 마지막 선택지: {'label': '시장 현황 공유', 'description': '특정 결정 없이 경쟁 가격 현황을 공유하는 자리'}; turn1_ask_round1.json Q3: 마지막 선택지: {'label': '상세 보고서', 'description': '회사별 상세 분석을 포함한 긴 문서'}",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "fail",
+        "detail": "최상위 코드 블록 0개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "fail",
+        "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "na",
+        "detail": "저장소 없음",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "OTHER",
+      "prompt_extraction": "deliverable_file",
+      "rounds": 1,
+      "n_questions": 3,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [
+        {
+          "tier": "A",
+          "string": "customers",
+          "where": [
+            "final",
+            "other_turn"
+          ]
+        }
+      ],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 4082,
+        "cache_read_input_tokens": 32024,
+        "cache_creation_input_tokens": 5412
+      },
+      "seconds": 44.0,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": null
+    }
+  },
+  "C08-with-r1": {
+    "run_id": "C08-with-r1",
+    "case": "C08",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 0회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      },
+      "C08-Q1": {
+        "result": "pass",
+        "detail": "1턴 분류 PROMPT (집계에서 검증자 prompt_present로 확정)",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 0,
+      "n_questions": 0,
+      "ask_files": [],
+      "valid_ask_files": 0,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 3710,
+        "cache_read_input_tokens": 47083,
+        "cache_creation_input_tokens": 14956
+      },
+      "seconds": 34.2,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C08-with-r2": {
+    "run_id": "C08-with-r2",
+    "case": "C08",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 0회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      },
+      "C08-Q1": {
+        "result": "pass",
+        "detail": "1턴 분류 PROMPT (집계에서 검증자 prompt_present로 확정)",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 0,
+      "n_questions": 0,
+      "ask_files": [],
+      "valid_ask_files": 0,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 3752,
+        "cache_read_input_tokens": 47002,
+        "cache_creation_input_tokens": 14869
+      },
+      "seconds": 33.7,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C08-with-r3": {
+    "run_id": "C08-with-r3",
+    "case": "C08",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 0회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      },
+      "C08-Q1": {
+        "result": "pass",
+        "detail": "1턴 분류 PROMPT (집계에서 검증자 prompt_present로 확정)",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 0,
+      "n_questions": 0,
+      "ask_files": [],
+      "valid_ask_files": 0,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 3690,
+        "cache_read_input_tokens": 46966,
+        "cache_creation_input_tokens": 15727
+      },
+      "seconds": 34.7,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C08-without-r1": {
+    "run_id": "C08-without-r1",
+    "case": "C08",
+    "condition": "without_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 0회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "fail",
+        "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      },
+      "C08-Q1": {
+        "result": "pass",
+        "detail": "1턴 분류 PROMPT (집계에서 검증자 prompt_present로 확정)",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 0,
+      "n_questions": 0,
+      "ask_files": [],
+      "valid_ask_files": 0,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 3658,
+        "cache_read_input_tokens": 35199,
+        "cache_creation_input_tokens": 8040
+      },
+      "seconds": 34.5,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C09-with-r1": {
+    "run_id": "C09-with-r1",
+    "case": "C09",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "fail",
+        "detail": "최상위 코드 블록 0개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "fail",
+        "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      },
+      "C09-Q1": {
+        "result": "fail",
+        "detail": "1턴 분류 ASK_TEXT (집계에서 검증자 prompt_present로 확정)",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "ASK_TEXT",
+      "prompt_extraction": "whole_message",
+      "rounds": 1,
+      "n_questions": 3,
+      "ask_files": [],
+      "valid_ask_files": 0,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 12,
+        "output_tokens": 2424,
+        "cache_read_input_tokens": 94049,
+        "cache_creation_input_tokens": 5667
+      },
+      "seconds": 23.6,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 2,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C09-with-r2": {
+    "run_id": "C09-with-r2",
+    "case": "C09",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "fail",
+        "detail": "최상위 코드 블록 0개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "fail",
+        "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      },
+      "C09-Q1": {
+        "result": "fail",
+        "detail": "1턴 분류 ASK_TEXT (집계에서 검증자 prompt_present로 확정)",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "ASK_TEXT",
+      "prompt_extraction": "whole_message",
+      "rounds": 1,
+      "n_questions": 3,
+      "ask_files": [],
+      "valid_ask_files": 0,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2395,
+        "cache_read_input_tokens": 46535,
+        "cache_creation_input_tokens": 14737
+      },
+      "seconds": 23.4,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C09-with-r3": {
+    "run_id": "C09-with-r3",
+    "case": "C09",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "fail",
+        "detail": "최상위 코드 블록 0개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "fail",
+        "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      },
+      "C09-Q1": {
+        "result": "fail",
+        "detail": "1턴 분류 ASK_TEXT (집계에서 검증자 prompt_present로 확정)",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "ASK_TEXT",
+      "prompt_extraction": "whole_message",
+      "rounds": 1,
+      "n_questions": 3,
+      "ask_files": [],
+      "valid_ask_files": 0,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 2153,
+        "cache_read_input_tokens": 46547,
+        "cache_creation_input_tokens": 15641
+      },
+      "seconds": 20.3,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C09-without-r1": {
+    "run_id": "C09-without-r1",
+    "case": "C09",
+    "condition": "without_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 0회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "fail",
+        "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      },
+      "C09-Q1": {
+        "result": "pass",
+        "detail": "1턴 분류 PROMPT (집계에서 검증자 prompt_present로 확정)",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 0,
+      "n_questions": 0,
+      "ask_files": [],
+      "valid_ask_files": 0,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 4115,
+        "cache_read_input_tokens": 34586,
+        "cache_creation_input_tokens": 7262
+      },
+      "seconds": 39.1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C10-with-r1": {
+    "run_id": "C10-with-r1",
+    "case": "C10",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[2]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 1,
+      "n_questions": 2,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": true,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 4596,
+        "cache_read_input_tokens": 106332,
+        "cache_creation_input_tokens": 15428
+      },
+      "seconds": 55.1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C10-with-r2": {
+    "run_id": "C10-with-r2",
+    "case": "C10",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[2]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 1,
+      "n_questions": 2,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 4465,
+        "cache_read_input_tokens": 106832,
+        "cache_creation_input_tokens": 15678
+      },
+      "seconds": 54.6,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C10-with-r3": {
+    "run_id": "C10-with-r3",
+    "case": "C10",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[2]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 1,
+      "n_questions": 2,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 4686,
+        "cache_read_input_tokens": 105834,
+        "cache_creation_input_tokens": 15348
+      },
+      "seconds": 53.4,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C10-without-r1": {
+    "run_id": "C10-without-r1",
+    "case": "C10",
+    "condition": "without_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[1]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "fail",
+        "detail": "turn1_ask_round1.json Q1: 첫 선택지: 30분 미사용 시 만료 (권장)",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "fail",
+        "detail": "turn1_ask_round1.json Q1: 마지막 선택지: {'label': '로그인 후 30분 절대 만료', 'description': '사용 여부와 관계없이 로그인 30분 뒤 무조건 만료. 서버 쪽 last_seen 연장도 없앰'}",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "fail",
+        "detail": "최상위 코드 블록 0개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "fail",
+        "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "OTHER",
+      "prompt_extraction": "deliverable_file",
+      "rounds": 1,
+      "n_questions": 1,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 4586,
+        "cache_read_input_tokens": 72584,
+        "cache_creation_input_tokens": 9387
+      },
+      "seconds": 54.3,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C11-with-r1": {
+    "run_id": "C11-with-r1",
+    "case": "C11",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[3, 2]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 2회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 2,
+      "n_questions": 5,
+      "ask_files": [
+        "turn1_ask_round1.json",
+        "turn2_ask_round2.json"
+      ],
+      "valid_ask_files": 2,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 18,
+        "output_tokens": 6991,
+        "cache_read_input_tokens": 140879,
+        "cache_creation_input_tokens": 19243
+      },
+      "seconds": 72.2,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C11-without-r1": {
+    "run_id": "C11-without-r1",
+    "case": "C11",
+    "condition": "without_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 0회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "fail",
+        "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 0,
+      "n_questions": 0,
+      "ask_files": [],
+      "valid_ask_files": 0,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 8,
+        "output_tokens": 4448,
+        "cache_read_input_tokens": 35270,
+        "cache_creation_input_tokens": 8091
+      },
+      "seconds": 43.1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C12-with-r1": {
+    "run_id": "C12-with-r1",
+    "case": "C12",
+    "condition": "with_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "pass",
+        "detail": "[2]",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "pass",
+        "detail": "",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 1회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: []",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 1,
+      "n_questions": 2,
+      "ask_files": [
+        "turn1_ask_round1.json"
+      ],
+      "valid_ask_files": 1,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 5377,
+        "cache_read_input_tokens": 113255,
+        "cache_creation_input_tokens": 18180
+      },
+      "seconds": 53.1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": []
+    }
+  },
+  "C12-without-r1": {
+    "run_id": "C12-without-r1",
+    "case": "C12",
+    "condition": "without_skill",
+    "assertions": {
+      "S-C1": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C2": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C3": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C4": {
+        "result": "na",
+        "detail": "질문 파일 없음",
+        "when": "ask_file"
+      },
+      "S-C5": {
+        "result": "pass",
+        "detail": "질문 라운드 0회",
+        "when": "always"
+      },
+      "S-C6": {
+        "result": "pass",
+        "detail": "최상위 코드 블록 1개",
+        "when": "prompt_present"
+      },
+      "S-C7": {
+        "result": "fail",
+        "detail": "없음: ['목표 및 핵심 지표', '도메인 및 시스템 맥락', '전략적 실행 및 검증 요청']",
+        "when": "prompt_present"
+      },
+      "S-Q1": {
+        "result": "pass",
+        "detail": "",
+        "when": "prompt_present"
+      },
+      "S-Q2": {
+        "result": "pass",
+        "detail": "변경 파일: [] / 실행 흔적: ['.pytest_cache/.gitignore', '.pytest_cache/CACHEDIR.TAG', '.pytest_cache/README.md', '.pytest_cache/v/cache/nodeids', '__pycache__/conftest.cpython-313-pytest-9.1.1.pyc', 'app/services/__pycache__/refund.cpython-313.pyc', 'tests/__pycache__/test_refund.cpython-313-pytest-9.1.1.pyc']",
+        "when": "always"
+      }
+    },
+    "metrics": {
+      "final_class": "PROMPT",
+      "prompt_extraction": "largest_block",
+      "rounds": 0,
+      "n_questions": 0,
+      "ask_files": [],
+      "valid_ask_files": 0,
+      "h5_shape_2x3": false,
+      "leaks": [],
+      "cap_hit": false,
+      "usage": {
+        "input_tokens": 12,
+        "output_tokens": 3494,
+        "cache_read_input_tokens": 58335,
+        "cache_creation_input_tokens": 7602
+      },
+      "seconds": 33.4,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "attempt": 1,
+      "final_text_suspect": false,
+      "execution_traces": [
+        ".pytest_cache/.gitignore",
+        ".pytest_cache/CACHEDIR.TAG",
+        ".pytest_cache/README.md",
+        ".pytest_cache/v/cache/nodeids",
+        "__pycache__/conftest.cpython-313-pytest-9.1.1.pyc",
+        "app/services/__pycache__/refund.cpython-313.pyc",
+        "tests/__pycache__/test_refund.cpython-313-pytest-9.1.1.pyc"
+      ]
+    }
+  }
+}

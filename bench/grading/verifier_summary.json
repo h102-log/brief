@@ -1,0 +1,92 @@
+{
+  "files": {
+    "C01_p1": {
+      "problems": [],
+      "downgrades": {},
+      "missing": {}
+    },
+    "C02_p1": {
+      "problems": [],
+      "downgrades": {},
+      "missing": {}
+    },
+    "C03_p1": {
+      "problems": [],
+      "downgrades": {},
+      "missing": {}
+    },
+    "C04_p1": {
+      "problems": [],
+      "downgrades": {},
+      "missing": {}
+    },
+    "C05_p1": {
+      "problems": [],
+      "downgrades": {},
+      "missing": {}
+    },
+    "C05_p2": {
+      "problems": [],
+      "downgrades": {},
+      "missing": {}
+    },
+    "C06_p1": {
+      "problems": [],
+      "downgrades": {},
+      "missing": {}
+    },
+    "C07_p1": {
+      "problems": [],
+      "downgrades": {},
+      "missing": {}
+    },
+    "C08_p1": {
+      "problems": [],
+      "downgrades": {},
+      "missing": {}
+    },
+    "C09_p1": {
+      "problems": [],
+      "downgrades": {},
+      "missing": {}
+    },
+    "C10_p1": {
+      "problems": [],
+      "downgrades": {},
+      "missing": {}
+    },
+    "C10_p2": {
+      "problems": [],
+      "downgrades": {
+        "C10-without-r1": [
+          "V-Q1",
+          "V-Q3"
+        ]
+      },
+      "missing": {}
+    },
+    "C11_p1": {
+      "problems": [],
+      "downgrades": {},
+      "missing": {}
+    },
+    "C12_p1": {
+      "problems": [],
+      "downgrades": {},
+      "missing": {}
+    }
+  },
+  "blind_eligible": [
+    "C01",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C10",
+    "C11",
+    "C12"
+  ],
+  "rerun_verifier": []
+}
