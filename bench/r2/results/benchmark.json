@@ -772,7 +772,7 @@
       "rule": "C8 또는 C9의 with_skill 한 런에서라도 1턴 안에 프롬프트가 나오지 않음"
     },
     "H5": {
-      "verdict": "사람 확인 필요(BX 누설)",
+      "verdict": "확인되지 않음",
       "denominator_runs": [
         "C01-with-r1",
         "C01-with-r2",

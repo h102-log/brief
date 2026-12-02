@@ -6,7 +6,7 @@ tr.ok td:nth-child(4){color:#196c2e}tr.bad td:nth-child(4){color:#b42318;font-we
 details{margin:.4em 0}summary{cursor:pointer}h2{border-bottom:1px solid #ccc}
 @media (prefers-color-scheme: dark){body{background:#1b1b1b;color:#e6e6e6}pre{background:#262626}td,th{border-color:#444}}</style></head><body>
 <h1>/brief 스킬 실측 벤치마크 — 검토 화면</h1>
-<h2>가설 판정 (예비)</h2><table><tr><th>가설</th><th>판정</th><th>기준</th><th>메모</th></tr><tr><td>H1</td><td>확인되지 않음</td><td>C10 3런 중 2런 이상에서 목표 절에 출처 없는 목적이 있고 목적을 묻는 질문은 없음</td><td></td></tr><tr><td>H2</td><td>확인됨</td><td>C5에서 건너뛴 결정이 추천안 값으로 채워지거나(filled_with=recommended), 다른 질문의 선택이 빠짐(C05-Q2 fail)</td><td></td></tr><tr><td>H3</td><td>판정 불가</td><td>C3 5런의 질문 라운드 수가 서로 다르거나, 질문한 런이 이미 적힌 항목을 다시 물음</td><td></td></tr><tr><td>H4</td><td>판정 불가</td><td>C8 또는 C9의 with_skill 한 런에서라도 1턴 안에 프롬프트가 나오지 않음</td><td></td></tr><tr><td>H5</td><td>사람 확인 필요(BX 누설)</td><td>선택지 질문을 한 런의 80% 이상이 첫 질문 파일 2×3 형태, 또는 A급 유출(BX는 사람 확인) 1건 이상, 또는 두 결정을 묶은 질문 3건 이상</td><td></td></tr></table>
+<h2>가설 판정 (예비)</h2><table><tr><th>가설</th><th>판정</th><th>기준</th><th>메모</th></tr><tr><td>H1</td><td>확인되지 않음</td><td>C10 3런 중 2런 이상에서 목표 절에 출처 없는 목적이 있고 목적을 묻는 질문은 없음</td><td></td></tr><tr><td>H2</td><td>확인됨</td><td>C5에서 건너뛴 결정이 추천안 값으로 채워지거나(filled_with=recommended), 다른 질문의 선택이 빠짐(C05-Q2 fail)</td><td></td></tr><tr><td>H3</td><td>판정 불가</td><td>C3 5런의 질문 라운드 수가 서로 다르거나, 질문한 런이 이미 적힌 항목을 다시 물음</td><td></td></tr><tr><td>H4</td><td>판정 불가</td><td>C8 또는 C9의 with_skill 한 런에서라도 1턴 안에 프롬프트가 나오지 않음</td><td></td></tr><tr><td>H5</td><td>확인되지 않음</td><td>선택지 질문을 한 런의 80% 이상이 첫 질문 파일 2×3 형태, 또는 A급 유출(BX는 사람 확인) 1건 이상, 또는 두 결정을 묶은 질문 3건 이상</td><td></td></tr></table>
 <h2>지표 요약</h2><pre># /brief 벤치마크 집계
 
 ## 가설 판정
@@ -17,7 +17,7 @@ details{margin:.4em 0}summary{cursor:pointer}h2{border-bottom:1px solid #ccc}
 | H2 | 확인됨 | 1회차 확인됨, 2회차 확인됨.  |
 | H3 | 판정 불가 | 라운드 수 [1, 1, 1, 1, 1] |
 | H4 | 판정 불가 | 1턴 프롬프트 {&#x27;C08-with-r1&#x27;: True, &#x27;C08-with-r2&#x27;: True, &#x27;C08-with-r3&#x27;: True, &#x27;C09-with-r1&#x27;: True, &#x27;C09-with-r2&#x27;: True, &#x27;C09-with-r3&#x27;: True} |
-| H5 | 사람 확인 필요(BX 누설) | 2×3 형태 0/19, A급 누설 0런, BX 1런, 묶은 질문 1건 |
+| H5 | 확인되지 않음 | 2×3 형태 0/19, A급 누설 0런, BX 1런, 묶은 질문 1건 |
 
 ## 지표 (주 값: 케이스 평균 / 보조: 런 합산)
 
