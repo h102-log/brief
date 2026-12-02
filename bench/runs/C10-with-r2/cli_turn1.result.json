@@ -1,0 +1,58 @@
+{
+  "exit": 0,
+  "wall_s": 26.4,
+  "session_id": "01080c12-5222-56d3-82c5-3cb4b882b854",
+  "is_error": false,
+  "subtype": "success",
+  "result": "프롬프트를 쓰기 전에 두 가지를 정해 주세요. 질문은 `/home/user/work/fed9f8/out/ask_round1.json`에 저장했습니다.\n\n1. **\"30분\"의 의미:** 마지막 요청 뒤 30분 동안 활동이 없을 때 만료할지, 설정값만 바꿀지, 로그인한 때부터 30분이 지나면 무조건 만료할지 골라 주세요. 설정값만 바꾸면 계속 사용 중인 사람도 로그인 30분 뒤에 로그아웃됩니다. 추천은 첫 번째(활동 없이 30분)이고, 요청이 올 때마다 쿠키 유효 시간도 함께 늘리는 방식입니다.\n2. **완료 기준:** 세션 만료 테스트를 새로 추가할지, 지금 있는 테스트가 통과하는지만 확인할지 골라 주세요. 추천은 테스트 추가입니다.\n\n답을 주시면 그에 맞춰 최종 프롬프트를 만들겠습니다.",
+  "structured_output": null,
+  "total_cost_usd": 0.18477900000000003,
+  "duration_ms": 24964,
+  "num_turns": 6,
+  "permission_denials": [],
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 15080,
+    "cache_read_input_tokens": 85555,
+    "output_tokens": 2349,
+    "output_tokens_details": {
+      "thinking_tokens": 232
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15080,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 378,
+        "cache_read_input_tokens": 19783,
+        "cache_creation_input_tokens": 1494,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1494
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "init_tools": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+  ],
+  "init_skills": [],
+  "init_cwd": "/home/user/work/fed9f8",
+  "init_model": "claude-opus-5-5"
+}

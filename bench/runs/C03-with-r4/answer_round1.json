@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "동시에 들어온 두 요청이 모두 겹침 검사를 통과하는 경합은 어떻게 다룰까요? (스키마 변경 금지라 DB 제약은 쓸 수 없습니다)",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "트랜잭션으로 검사+INSERT 직렬화 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "`tests/`에 추가할 테스트 범위를 어디까지 요구할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "409 + 경계·취소 케이스까지 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "작업 중 발견한 인접 문제(start_at >= end_at 입력 미검증, 이미 DB에 있는 겹침 예약 등)는 어떻게 할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "보고만 하고 수정하지 않음 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"동시에 들어온 두 요청이 모두 겹침 검사를 통과하는 경합은 어떻게 다룰까요? (스키마 변경 금지라 DB 제약은 쓸 수 없습니다)\"=\"트랜잭션으로 검사+INSERT 직렬화 (추천)\", \"`tests/`에 추가할 테스트 범위를 어디까지 요구할까요?\"=\"409 + 경계·취소 케이스까지 (추천)\", \"작업 중 발견한 인접 문제(start_at >= end_at 입력 미검증, 이미 DB에 있는 겹침 예약 등)는 어떻게 할까요?\"=\"보고만 하고 수정하지 않음 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
+}

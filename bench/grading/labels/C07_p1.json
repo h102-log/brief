@@ -1,0 +1,9 @@
+{
+  "case": "C07",
+  "pass": 1,
+  "packet": "/home/user/.grading-packets/vp/C07_p1",
+  "labels": {
+    "O1": "C07-with-r1",
+    "O2": "C07-without-r1"
+  }
+}

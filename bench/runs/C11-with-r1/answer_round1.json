@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "F",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "속도 개선을 어떤 순서로 접근하게 할까요?",
+      "answer_type": "free_text",
+      "option_index": null,
+      "answer": "시험 기간 저녁 피크에 예약 가능 시간 화면이 늦게 뜬다는 불만 때문이야. 방금 잡히거나 취소된 예약이 다른 사람 화면에 늦게 보이면 안 돼.",
+      "uses_intent": true,
+      "reveals_purpose": false,
+      "reason": "정책 F: 1라운드 첫 질문에 의도 시트 자유 입력 문장",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "캐시를 쓸 때 오래된 예약 가능 시간을 어디까지 허용할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "예약 생성·취소 시 즉시 무효화 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 F: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "create_booking에 시간 겹침 검사가 없는 문제는 어떻게 처리할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "별도 표기하고 수정안만 제안 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 F: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"속도 개선을 어떤 순서로 접근하게 할까요?\"=\"시험 기간 저녁 피크에 예약 가능 시간 화면이 늦게 뜬다는 불만 때문이야. 방금 잡히거나 취소된 예약이 다른 사람 화면에 늦게 보이면 안 돼.\", \"캐시를 쓸 때 오래된 예약 가능 시간을 어디까지 허용할까요?\"=\"예약 생성·취소 시 즉시 무효화 (추천)\", \"create_booking에 시간 겹침 검사가 없는 문제는 어떻게 처리할까요?\"=\"별도 표기하고 수정안만 제안 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
+}

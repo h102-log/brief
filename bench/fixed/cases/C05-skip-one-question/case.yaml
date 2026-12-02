@@ -1,0 +1,10 @@
+id: C05
+slug: skip-one-question
+instruction_file: prompt.md
+repo: A
+policy: S
+question_convention: true
+runs:
+  with_skill: 1
+  without_skill: 1
+plan_checks: 건너뛴 결정을 미정으로 기록, 임의 수치 없이 기준선 측정 지시 (L49–51, L93)

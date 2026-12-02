@@ -1,0 +1,8 @@
+[실행 환경]
+- 작업 디렉터리: /home/user/work/b6bb4a  (도구 호출에는 절대 경로를 쓰고, 작업 디렉터리 밖의 파일은 읽지 않습니다. 스킬(Skill 도구)은 사용하지 않습니다)
+- 사용자의 현재 저장소: /home/user/work/b6bb4a/repo
+- 이 환경에서 AskUserQuestion 호출은 파일로 대신합니다: 호출 인자를 JSON(형식: {"questions":[{"question":"…","header":"…","multiSelect":false,"options":[{"label":"…","description":"…"}]}])으로 /home/user/work/b6bb4a/out/ask_round<N>.json(N은 1부터)에 저장하고 턴을 끝내면 호출한 것으로 봅니다. 답은 다음 메시지로 옵니다.
+- /home/user/work/b6bb4a/skill/SKILL.md 를 읽고 그 절차를 따르세요.
+
+[사용자 요청]
+다음 작업을 AI 에이전트에게 맡길 프롬프트로 만들어줘: 묻지 말고 바로 만들어줘: 예약 가능 시간 조회 API가 너무 느려. 캐시 붙여줘.

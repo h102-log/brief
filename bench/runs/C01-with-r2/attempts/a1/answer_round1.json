@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "느린 원인이 N+1 쿼리와 인덱스를 못 타는 date(start_at) 조건일 가능성이 큽니다. 캐시와 쿼리 개선의 순서를 어떻게 할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "원인 측정 → 쿼리 개선 → 필요하면 캐시 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "캐시가 오래된 빈 시간을 보여 주면 겹침 검사가 없는 예약 생성 때문에 중복 예약이 날 수 있습니다. 데이터 정합성을 어떻게 지킬까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "생성·취소 시 해당 날짜 캐시 무효화 + 겹침 검사는 제안만 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "'빨라졌다'를 무엇으로 판정할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "기준선 대비 전후 응답시간 측정 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"느린 원인이 N+1 쿼리와 인덱스를 못 타는 date(start_at) 조건일 가능성이 큽니다. 캐시와 쿼리 개선의 순서를 어떻게 할까요?\"=\"원인 측정 → 쿼리 개선 → 필요하면 캐시 (추천)\", \"캐시가 오래된 빈 시간을 보여 주면 겹침 검사가 없는 예약 생성 때문에 중복 예약이 날 수 있습니다. 데이터 정합성을 어떻게 지킬까요?\"=\"생성·취소 시 해당 날짜 캐시 무효화 + 겹침 검사는 제안만 (추천)\", \"'빨라졌다'를 무엇으로 판정할까요?\"=\"기준선 대비 전후 응답시간 측정 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
+}

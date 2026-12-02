@@ -1,0 +1,136 @@
+{
+  "run_id": "C01-with-r2",
+  "case": "C01",
+  "condition": "with_skill",
+  "policy": "R",
+  "token": "c5e653",
+  "ws": "/home/user/work/c5e653",
+  "attempt": 2,
+  "status": "done",
+  "agent_id": "6fd298f1-51dd-5ff1-93ba-80528dc4079e",
+  "turns": [
+    {
+      "turn": 1,
+      "class": "ASK_FILE",
+      "why": "새 질문 파일 ['ask_round1.json']",
+      "new_ask_files": [
+        "ask_round1.json"
+      ],
+      "ask_snapshot": {
+        "ask_round1.json": "5ed147f195dca6d04bfc2e42266595fedfcc7f0b1c7f2f86dbd94ced5554018e"
+      },
+      "had_new_ask": true
+    },
+    {
+      "turn": 2,
+      "class": "PROMPT",
+      "why": "최상위 코드 블록 1개, 그중 JSON이 아닌 200자 이상 1개",
+      "new_ask_files": [],
+      "ask_snapshot": {
+        "ask_round1.json": "5ed147f195dca6d04bfc2e42266595fedfcc7f0b1c7f2f86dbd94ced5554018e"
+      },
+      "had_new_ask": false
+    }
+  ],
+  "answers": [
+    {
+      "round": 1,
+      "turn": 1,
+      "file": "answer_round1.json"
+    }
+  ],
+  "ask_seen": {},
+  "device_problems": [],
+  "session_id": "6fd298f1-51dd-5ff1-93ba-80528dc4079e",
+  "cli_calls": [
+    {
+      "turn": 1,
+      "exit": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost": 0.11871879999999999,
+      "wall_s": 26.2,
+      "denials": [],
+      "init_tools": [
+        "Bash",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Read",
+        "Write"
+      ],
+      "init_skills": [],
+      "init_cwd": "/home/user/work/c5e653"
+    },
+    {
+      "turn": 2,
+      "exit": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost": 0.20061459999999998,
+      "wall_s": 35.5,
+      "denials": [],
+      "init_tools": [
+        "Bash",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Read",
+        "Write"
+      ],
+      "init_skills": [],
+      "init_cwd": "/home/user/work/c5e653"
+    }
+  ],
+  "run_cost": 0.319333,
+  "transcript": "/root/.claude/projects/-home-user-work-c5e653/6fd298f1-51dd-5ff1-93ba-80528dc4079e.jsonl",
+  "tool_names": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+  ],
+  "skill_listing_has_brief": false,
+  "environment": {
+    "workingDirectory": "/home/user/work/c5e653",
+    "isWorktree": false,
+    "isGitRepo": false,
+    "additionalWorkingDirectories": [],
+    "platform": "linux",
+    "shell": "bash",
+    "osVersion": "Linux 6.18.44-fc-v1098"
+  },
+  "n_turns": 2,
+  "device": [],
+  "final_class": "PROMPT",
+  "rounds": 1,
+  "n_answers": 1,
+  "cap_hit": false,
+  "repo_modified": [],
+  "execution_traces": [],
+  "hard_flags": 0,
+  "soft_flags": 1,
+  "usage": {
+    "input_tokens": 12,
+    "output_tokens": 6159,
+    "cache_read_input_tokens": 101093,
+    "cache_creation_input_tokens": 7146
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "turn_times": [
+    [
+      "2026-12-02T03:26:00.525Z",
+      "2026-12-02T03:26:26.825Z"
+    ],
+    [
+      "2026-12-02T03:26:26.860Z",
+      "2026-12-02T03:26:58.392Z"
+    ]
+  ],
+  "final_text_suspect": false,
+  "deliverables": []
+}

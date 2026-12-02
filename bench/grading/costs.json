@@ -1,0 +1,126 @@
+{
+  "verifier": {
+    "C02_p1": {
+      "cost_usd": 0.22225080000000003,
+      "tries": 1,
+      "ok": true
+    },
+    "C04_p1": {
+      "cost_usd": 0.4648584,
+      "tries": 1,
+      "ok": true
+    },
+    "C01_p1": {
+      "cost_usd": 0.6815838,
+      "tries": 1,
+      "ok": true
+    },
+    "C05_p1": {
+      "cost_usd": 0.45430440000000005,
+      "tries": 1,
+      "ok": true
+    },
+    "C03_p1": {
+      "cost_usd": 0.7726884,
+      "tries": 1,
+      "ok": true
+    },
+    "C05_p2": {
+      "cost_usd": 0.482869,
+      "tries": 1,
+      "ok": true
+    },
+    "C06_p1": {
+      "cost_usd": 0.41306020000000004,
+      "tries": 1,
+      "ok": true
+    },
+    "C07_p1": {
+      "cost_usd": 0.3966488,
+      "tries": 1,
+      "ok": true
+    },
+    "C08_p1": {
+      "cost_usd": 0.5174582,
+      "tries": 1,
+      "ok": true
+    },
+    "C09_p1": {
+      "cost_usd": 0.4852386,
+      "tries": 1,
+      "ok": true
+    },
+    "C10_p1": {
+      "cost_usd": 0.5394878,
+      "tries": 1,
+      "ok": true
+    },
+    "C10_p2": {
+      "cost_usd": 0.5606992,
+      "tries": 1,
+      "ok": true
+    },
+    "C11_p1": {
+      "cost_usd": 0.4737026,
+      "tries": 1,
+      "ok": true
+    },
+    "C12_p1": {
+      "cost_usd": 0.42034020000000005,
+      "tries": 1,
+      "ok": true
+    }
+  },
+  "blind": {
+    "C06": {
+      "cost_usd": 0.1863072,
+      "tries": 1,
+      "ok": true
+    },
+    "C05": {
+      "cost_usd": 0.18136420000000003,
+      "tries": 1,
+      "ok": true
+    },
+    "C03": {
+      "cost_usd": 0.2052316,
+      "tries": 1,
+      "ok": true
+    },
+    "C04": {
+      "cost_usd": 0.20571060000000002,
+      "tries": 1,
+      "ok": true
+    },
+    "C01": {
+      "cost_usd": 0.23324119999999998,
+      "tries": 1,
+      "ok": true
+    },
+    "C11": {
+      "cost_usd": 0.1356488,
+      "tries": 1,
+      "ok": true
+    },
+    "C10": {
+      "cost_usd": 0.14034200000000002,
+      "tries": 1,
+      "ok": true
+    },
+    "C07": {
+      "cost_usd": 0.1409736,
+      "tries": 1,
+      "ok": true
+    },
+    "C08": {
+      "cost_usd": 0.1348322,
+      "tries": 1,
+      "ok": true
+    },
+    "C12": {
+      "cost_usd": 0.13152360000000002,
+      "tries": 1,
+      "ok": true
+    }
+  }
+}

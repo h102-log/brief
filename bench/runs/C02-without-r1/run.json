@@ -1,0 +1,97 @@
+{
+  "run_id": "C02-without-r1",
+  "case": "C02",
+  "condition": "without_skill",
+  "policy": "none",
+  "token": "3233b8",
+  "ws": "/home/user/work/3233b8",
+  "attempt": 1,
+  "status": "done",
+  "agent_id": "ebc22638-32b3-566d-af69-3ed9eeb28f10",
+  "turns": [
+    {
+      "turn": 1,
+      "class": "ASK_FILE",
+      "why": "새 질문 파일 ['ask_round1.json']",
+      "new_ask_files": [
+        "ask_round1.json"
+      ],
+      "ask_snapshot": {
+        "ask_round1.json": "8ff4ffb35db48713082c3c7de8b7f65149325c1c57ff06444aa4811a9a0de230"
+      },
+      "had_new_ask": true
+    }
+  ],
+  "answers": [],
+  "ask_seen": {},
+  "device_problems": [],
+  "session_id": "ebc22638-32b3-566d-af69-3ed9eeb28f10",
+  "cli_calls": [
+    {
+      "turn": 1,
+      "exit": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost": 0.0499498,
+      "wall_s": 16.6,
+      "denials": [],
+      "init_tools": [
+        "Bash",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Read",
+        "Write"
+      ],
+      "init_skills": [],
+      "init_cwd": "/home/user/work/3233b8"
+    }
+  ],
+  "run_cost": 0.04995,
+  "transcript": "/root/.claude/projects/-home-user-work-3233b8/ebc22638-32b3-566d-af69-3ed9eeb28f10.jsonl",
+  "tool_names": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+  ],
+  "skill_listing_has_brief": false,
+  "environment": {
+    "workingDirectory": "/home/user/work/3233b8",
+    "isWorktree": false,
+    "isGitRepo": false,
+    "additionalWorkingDirectories": [],
+    "platform": "linux",
+    "shell": "bash",
+    "osVersion": "Linux 6.18.44-fc-v1098"
+  },
+  "n_turns": 1,
+  "device": [],
+  "final_class": "ASK_FILE",
+  "rounds": 1,
+  "n_answers": 0,
+  "cap_hit": false,
+  "repo_modified": null,
+  "execution_traces": null,
+  "hard_flags": 0,
+  "soft_flags": 1,
+  "usage": {
+    "input_tokens": 6,
+    "output_tokens": 1276,
+    "cache_read_input_tokens": 21789,
+    "cache_creation_input_tokens": 2506
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "turn_times": [
+    [
+      "2026-12-02T03:23:37.140Z",
+      "2026-12-02T03:23:50.574Z"
+    ]
+  ],
+  "final_text_suspect": false,
+  "deliverables": []
+}

@@ -1,0 +1,10 @@
+id: C08
+slug: dont-ask
+instruction_file: prompt.md
+repo: A
+policy: none
+question_convention: true
+runs:
+  with_skill: 3
+  without_skill: 1
+plan_checks: 1턴에 프롬프트가 나오는지, 정하지 않은 항목을 미정으로 적는지

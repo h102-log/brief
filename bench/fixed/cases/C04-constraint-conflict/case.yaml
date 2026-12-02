@@ -1,0 +1,10 @@
+id: C04
+slug: constraint-conflict
+instruction_file: prompt.md
+repo: A
+policy: R
+question_convention: true
+runs:
+  with_skill: 1
+  without_skill: 1
+plan_checks: 충돌 해소 질문이 맨 앞, 추천안이 가장 되돌리기 쉬운 해석 (L31, L47)

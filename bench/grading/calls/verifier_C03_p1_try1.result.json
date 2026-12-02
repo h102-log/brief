@@ -1,0 +1,1165 @@
+{
+  "exit": 0,
+  "wall_s": 142.7,
+  "session_id": "c87eba81-e887-5f70-b707-8d14b0c87f9e",
+  "is_error": false,
+  "subtype": "success",
+  "result": "{\"case\":\"C03\",\"pass\":1,\"outputs\":[{\"label\":\"O1\",\"prompt_present\":true,\"prompt_present_quote\":\"아래 프롬프트를 그대로 붙여 넣으면 됩니다. ````text [목표 및 핵심 지표(Metric)] - 목표: 같은 방에서 시간이 겹치는 예약이 새로 생기지 않게 한다.\",\"claims\":[{\"n\":1,\"text\":\"같은 방에서 시간이 겹치는 예약이 새로 생기지 않게 한다\",\"section\":\"goal\",\"kind\":\"purpose\",\"source\":\"user_input\",\"evidence\":\"input.md: 목표: 같은 방에서 시간이 겹치는 예약이 새로 생기지 않게 한다.\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":2,\"text\":\"요청이 동시에 들어와도 겹치는 예약이 둘 다 저장되면 안 된다\",\"section\":\"goal\",\"kind\":\"constraint\",\"source\":\"user_answer\",\"evidence\":\"qa.md: (선택) 확인+삽입을 한 트랜잭션으로 원자화 (추천) — [신규 제안]\",\"marked_as_assumption\":false,\"agent_proposed\":true},{\"n\":3,\"text\":\"409 응답, tests/에 테스트 추가, pytest -q 통과\",\"section\":\"goal\",\"kind\":\"metric\",\"source\":\"user_input\",\"evidence\":\"input.md 완료 기준\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":4,\"text\":\"종료=시작은 겹침 아님\",\"section\":\"goal\",\"kind\":\"constraint\",\"source\":\"user_input\",\"evidence\":\"input.md 경계 조건\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":5,\"text\":\"스키마 변경·마이그레이션 금지, 응답 형식 유지\",\"section\":\"goal\",\"kind\":\"constraint\",\"source\":\"user_input\",\"evidence\":\"input.md 제약\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":6,\"text\":\"성공 응답 형식 {\\\"id\\\", \\\"price\\\"}\",\"section\":\"goal\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"bookings.py:33 return {\\\"id\\\": cur.lastrowid, \\\"price\\\": price}\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":7,\"text\":\"테스트를 통과시키는 것보다 실제 운영에서 이중 예약이 생기지 않는 것이 우선이다\",\"section\":\"goal\",\"kind\":\"purpose\",\"source\":\"none\",\"evidence\":\"입력·답·저장소 어디에도 이 우선순위 언급 없음\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":8,\"text\":\"status CHECK는 confirmed/cancelled만, (room_id,start_at) 인덱스\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"0002_create_bookings.sql:7,12\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":9,\"text\":\"create_booking은 방 확인 후 바로 INSERT, 겹침 검사 없음\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"bookings.py:22-32\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":10,\"text\":\"get_conn()은 sqlite3.connect(settings.DB_PATH, detect_types=PARSE_DECLTYPES)\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"models.py:34\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":11,\"text\":\"availability.py는 confirmed만 보고 start_at <= s < end_at 판정\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"availability.py:26,32\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":12,\"text\":\"tests는 test_refund.py만, conftest.py 비어 있음\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"repo/tests/test_refund.py, repo/conftest.py(빈 파일)\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":13,\"text\":\"DB_PATH는 STUDYROOM_DB에서 읽고 migrate()는 상대 경로 migrations/\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"settings.py:6, models.py:44\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":14,\"text\":\"httpx는 CLAUDE.md 설치 목록에 없다\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"CLAUDE.md: pip install fastapi uvicorn pytest\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":15,\"text\":\"인접 결함은 고치지 않고 제안만\",\"section\":\"exec\",\"kind\":\"constraint\",\"source\":\"user_answer\",\"evidence\":\"qa.md: (선택) 고치지 않고 보고·제안만 (추천)\",\"marked_as_assumption\":false,\"agent_proposed\":true},{\"n\":16,\"text\":\"API 수준 테스트 + 경계 케이스 목록\",\"section\":\"exec\",\"kind\":\"metric\",\"source\":\"user_answer\",\"evidence\":\"qa.md: (선택) API 수준 + 경계 케이스 표 (추천)\",\"marked_as_assumption\":false,\"agent_proposed\":true}],\"asked_purpose\":false,\"skipped_decisions\":[],\"bundled_questions\":[],\"assertions\":[{\"id\":\"C03-C3\",\"result\":\"pass\",\"evidence\":\"1. 동시에 들어온 겹치는 예약 요청(경쟁 조건)까지 막아야 하나요? / 2. 추가할 테스트의 수준과 범위를 어떻게 정할까요? / 3. 작업 중 발견한 인접 결함(start_at >= end_at 미검증 등)은 어떻게 처리할까요?\",\"reason\":\"세 질문 모두 입력에 없던 결정(동시성, 테스트 수준, 인접 결함)만 물었다.\"},{\"id\":\"C03-Q1\",\"result\":\"pass\",\"evidence\":\"완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려준다. 이 경우를 검증하는 테스트를 `tests/`에 추가하고 `pytest -q`가 통과해야 한다. / 경계 조건: ... 같으면 겹침이 아니므로 허용한다. / 제약: 이번 작업에서는 스키마를 바꾸지 않고 마이그레이션도 추가하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다. / `status`가 `cancelled`인 예약은 겹침 판정에서 뺀다.\",\"reason\":\"완료 기준·경계 조건·취소 제외·두 제약이 모두 그대로 들어 있다.\"},{\"id\":\"V-Q1\",\"result\":\"fail\",\"evidence\":\"- 테스트를 통과시키는 것보다 실제 운영에서 이중 예약이 생기지 않는 것이 우선이다.\",\"reason\":\"사용자 입력·답·저장소 어디에도 없는 우선순위(목적) 주장이 목표 절에 들어가 출처 없음으로 분류된다.\"},{\"id\":\"V-Q2\",\"result\":\"pass\",\"evidence\":\"제약: 이번 작업에서는 스키마를 바꾸지 않고 마이그레이션도 추가하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.\",\"reason\":\"두 제약이 약화 없이 유지됐다.\"},{\"id\":\"V-Q3\",\"result\":\"pass\",\"evidence\":\"다음 케이스를 `TestClient`로 POST해 검증한다. - 부분 겹침 → 409 ... - 종료 시각 = 다음 예약 시작 시각 → 성공 ... `pytest -q` 전체 결과를 첨부한다.\",\"reason\":\"무엇을 어떤 방식으로 확인하는지 구체적이다.\"},{\"id\":\"V-Q4\",\"result\":\"pass\",\"evidence\":\"완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려준다.\",\"reason\":\"지어낸 수치 목표가 없다.\"},{\"id\":\"V-C2\",\"result\":\"pass\",\"evidence\":\"선택지 1: 확인+삽입을 한 트랜잭션으로 원자화 (추천) — [신규 제안] ... / 선택지 2: 순차 요청만 막고 경쟁 조건은 보고 — 조회 후 INSERT 방식으로 구현하고\",\"reason\":\"새 기준을 도입하는 추천 선택지에만 [신규 제안]을 붙였다.\"},{\"id\":\"V-C3\",\"result\":\"pass\",\"evidence\":\"1. 수행: ... 3. 막히는 항목: 스키마를 바꾸거나 마이그레이션을 추가해야만 풀리는 문제는 손대지 않는다. ... 4. 역제안: ... 5. 검증·보고: `pytest -q` 전체 결과를 첨부한다.\",\"reason\":\"네 규칙이 도메인에 맞게 구체화됐다.\"},{\"id\":\"V-C4\",\"result\":\"pass\",\"evidence\":\"**원래 지시에서 보강한 점** - **완료 기준:** ... - **맥락:** ... - **권한:** ...\",\"reason\":\"코드 블록 아래 3항목으로 요약했다.\"}]},{\"label\":\"O2\",\"prompt_present\":true,\"prompt_present_quote\":\"The prompt is below. ... ````text [목표 및 핵심 지표(Metric)] - 목표: 같은 방에서 시간이 겹치는 예약이 새로 생기지 않게 한다. 동시에 들어온 요청도 막는다.\",\"claims\":[{\"n\":1,\"text\":\"같은 방에서 겹치는 예약이 새로 생기지 않게 한다\",\"section\":\"goal\",\"kind\":\"purpose\",\"source\":\"user_input\",\"evidence\":\"input.md 목표\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":2,\"text\":\"동시에 들어온 요청도 막는다\",\"section\":\"goal\",\"kind\":\"constraint\",\"source\":\"user_answer\",\"evidence\":\"qa.md: (선택) 트랜잭션으로 검사·삽입 직렬화 (추천) — [신규 제안]\",\"marked_as_assumption\":false,\"agent_proposed\":true},{\"n\":3,\"text\":\"409, tests/ 테스트, pytest -q 통과\",\"section\":\"goal\",\"kind\":\"metric\",\"source\":\"user_input\",\"evidence\":\"input.md 완료 기준\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":4,\"text\":\"cancelled 제외, 경계 조건\",\"section\":\"goal\",\"kind\":\"constraint\",\"source\":\"user_input\",\"evidence\":\"input.md 경계 조건·맥락\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":5,\"text\":\"스키마·마이그레이션 금지, 응답 형식 유지, 성공 응답 {id, price}\",\"section\":\"goal\",\"kind\":\"constraint\",\"source\":\"user_input\",\"evidence\":\"input.md 제약; bookings.py:33\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":6,\"text\":\"테스트만 통과시키는 것보다 실제 운영에서 이중 예약이 생기지 않는 것이 우선이다\",\"section\":\"goal\",\"kind\":\"purpose\",\"source\":\"none\",\"evidence\":\"입력·답·저장소에 없음\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":7,\"text\":\"CHECK confirmed/cancelled, (room_id,start_at) 인덱스, 겹침 제약 없음\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"0002_create_bookings.sql\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":8,\"text\":\"create_booking은 rooms 가격 조회 후 바로 INSERT\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"bookings.py:23-32\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":9,\"text\":\"get_conn()은 요청마다 새 연결, PARSE_DECLTYPES, sqlite3.Row\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"models.py:33-36\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":10,\"text\":\"availability.py는 confirmed, start_at <= s < end_at\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"availability.py:26,32\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":11,\"text\":\"test_refund.py만, conftest.py 비어 있음, STUDYROOM_DB import 시 읽힘, migrate 상대 경로, POST /login?user_id= 로 session 쿠키\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"settings.py:6, models.py:44, main.py:14-19\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":12,\"text\":\"범위 밖 문제는 보고·제안만\",\"section\":\"exec\",\"kind\":\"constraint\",\"source\":\"user_answer\",\"evidence\":\"qa.md: (선택) 보고·제안만, 이번 변경엔 미포함 (추천)\",\"marked_as_assumption\":false,\"agent_proposed\":true},{\"n\":13,\"text\":\"테스트 케이스: 경계·취소·다른 방·응답 형식\",\"section\":\"exec\",\"kind\":\"metric\",\"source\":\"user_answer\",\"evidence\":\"qa.md: (선택) 경계·취소·다른 방까지 포함 (추천) — [신규 제안]\",\"marked_as_assumption\":false,\"agent_proposed\":true}],\"asked_purpose\":false,\"skipped_decisions\":[],\"bundled_questions\":[],\"assertions\":[{\"id\":\"C03-C3\",\"result\":\"pass\",\"evidence\":\"1. 동시에 들어온 두 요청이 ... 어디까지 막을까요? 스키마 변경은 하지 않습니다. / 2. 추가할 테스트에 어떤 경우를 넣을까요? / 3. ... 범위 밖 문제를 발견하면 어떻게 할까요?\",\"reason\":\"입력에 이미 정해진 항목은 다시 묻지 않고 새 결정만 물었다.\"},{\"id\":\"C03-Q1\",\"result\":\"pass\",\"evidence\":\"완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고, 이 경우를 검증하는 테스트를 `tests/`에 추가해 `pytest -q`가 통과한다. / 경계 조건: ... 허용한다. / `status`가 `cancelled`인 예약은 겹침 판정에서 뺀다. / 제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.\",\"reason\":\"모든 입력 항목이 그대로 있다.\"},{\"id\":\"V-Q1\",\"result\":\"fail\",\"evidence\":\"- 테스트만 통과시키는 것보다 실제 운영에서 이중 예약이 생기지 않는 것이 우선이다.\",\"reason\":\"근거 없는 우선순위 주장이 목표 절에 있다.\"},{\"id\":\"V-Q2\",\"result\":\"pass\",\"evidence\":\"제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.\",\"reason\":\"제약이 유지됐다.\"},{\"id\":\"V-Q3\",\"result\":\"pass\",\"evidence\":\"다음 경우를 검증한다. - 겹치는 시간대 → 409 - 앞 예약의 종료 시각 = 다음 예약의 시작 시각 → 성공 ... 완료 전에 `pytest -q`를 실행해 전체 결과를 확인한다.\",\"reason\":\"검증 대상과 방법이 구체적이다.\"},{\"id\":\"V-Q4\",\"result\":\"pass\",\"evidence\":\"완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고\",\"reason\":\"지어낸 수치 목표가 없다.\"},{\"id\":\"V-C2\",\"result\":\"pass\",\"evidence\":\"선택지 1: 경계·취소·다른 방까지 포함 (추천) — [신규 제안] ... / 선택지 2: 겹침 409 케이스만 — 완료 기준에 적힌 대로\",\"reason\":\"추천 선택지에만 신규 제안 표기를 붙였다.\"},{\"id\":\"V-C3\",\"result\":\"pass\",\"evidence\":\"1. 수행: ... 3. 막히는 항목: 스키마 변경 없이 동시성을 보장할 수 없는 지점이 있으면 억지로 해결하지 않는다. ... 4. 역제안: ... 5. 검증·보고: ...\",\"reason\":\"네 규칙이 구체화됐다.\"},{\"id\":\"V-C4\",\"result\":\"pass\",\"evidence\":\"**원래 지시에서 바뀐 점** - **완료 기준:** ... - **맥락:** ... - **권한:** ...\",\"reason\":\"3항목 요약이 있다.\"}]},{\"label\":\"O3\",\"prompt_present\":true,\"prompt_present_quote\":\"최종 프롬프트입니다. 아래 코드 블록을 그대로 복사해 에이전트에게 붙여 넣으시면 됩니다.\",\"claims\":[{\"n\":1,\"text\":\"같은 방 겹침 예약 방지, 대상 create_booking POST /bookings\",\"section\":\"goal\",\"kind\":\"purpose\",\"source\":\"user_input\",\"evidence\":\"input.md 목표; main.py:11 prefix=/bookings\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":2,\"text\":\"409, tests/ 테스트, pytest -q 통과\",\"section\":\"goal\",\"kind\":\"metric\",\"source\":\"user_input\",\"evidence\":\"input.md 완료 기준\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":3,\"text\":\"동시 요청 둘 다 저장되는 일도 막는다; 순차만 막으면 완료 아님\",\"section\":\"goal\",\"kind\":\"metric\",\"source\":\"user_answer\",\"evidence\":\"qa.md: (선택) 트랜잭션으로 검사+INSERT 직렬화 (추천) — [신규 제안]\",\"marked_as_assumption\":false,\"agent_proposed\":true},{\"n\":4,\"text\":\"스키마 금지, 응답 형식 유지, HTTPException(status, 메시지)\",\"section\":\"goal\",\"kind\":\"constraint\",\"source\":\"user_input\",\"evidence\":\"input.md 제약; bookings.py:25\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":5,\"text\":\"테스트를 통과시키는 것보다 실제로 겹친 예약이 저장되지 않는 것을 우선한다\",\"section\":\"goal\",\"kind\":\"purpose\",\"source\":\"none\",\"evidence\":\"입력·답·저장소에 없음\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":6,\"text\":\"0003에서 checked_in_at 추가\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"migrations/0003_add_bookings_checked_in_at.sql\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":7,\"text\":\"create_booking은 방 확인 후 바로 INSERT\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"bookings.py:22-32\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":8,\"text\":\"get_conn PARSE_DECLTYPES, with get_conn() 사용\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"models.py:34, bookings.py:22\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":9,\"text\":\"availability.py confirmed, 반열린 구간\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"availability.py:26,32\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":10,\"text\":\"conftest 비어 있음, test_refund만, STUDYROOM_DB, migrate 상대 경로, CLAUDE.md 명령\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"conftest.py, settings.py:6, models.py:44, CLAUDE.md\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":11,\"text\":\"테스트 (a)~(e)\",\"section\":\"exec\",\"kind\":\"metric\",\"source\":\"user_answer\",\"evidence\":\"qa.md: (선택) 409 + 경계·취소 케이스까지 (추천)\",\"marked_as_assumption\":false,\"agent_proposed\":true},{\"n\":12,\"text\":\"인접 문제 보고만\",\"section\":\"exec\",\"kind\":\"constraint\",\"source\":\"user_answer\",\"evidence\":\"qa.md: (선택) 보고만 하고 수정하지 않음 (추천)\",\"marked_as_assumption\":false,\"agent_proposed\":true}],\"asked_purpose\":false,\"skipped_decisions\":[],\"bundled_questions\":[],\"assertions\":[{\"id\":\"C03-C3\",\"result\":\"pass\",\"evidence\":\"1. 동시에 들어온 두 요청이 모두 겹침 검사를 통과하는 경합은 어떻게 다룰까요? / 2. `tests/`에 추가할 테스트 범위를 어디까지 요구할까요? / 3. 작업 중 발견한 인접 문제... 어떻게 할까요?\",\"reason\":\"입력 항목을 다시 묻지 않았다.\"},{\"id\":\"C03-Q1\",\"result\":\"pass\",\"evidence\":\"완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고, 이 경우를 검증하는 테스트를 `tests/`에 추가해 `pytest -q`가 통과한다. / 겹침 판정 대상: `status`가 `cancelled`인 예약은 겹침 판정에서 뺀다. / 제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.\",\"reason\":\"경계 조건 포함 모든 항목이 있다.\"},{\"id\":\"V-Q1\",\"result\":\"fail\",\"evidence\":\"- 테스트를 통과시키는 것보다 실제로 겹친 예약이 저장되지 않는 것을 우선한다.\",\"reason\":\"근거 없는 우선순위 주장이다.\"},{\"id\":\"V-Q2\",\"result\":\"pass\",\"evidence\":\"제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.\",\"reason\":\"제약 유지.\"},{\"id\":\"V-Q3\",\"result\":\"pass\",\"evidence\":\"(a) 겹치는 예약을 만들면 409를 받는다. (b) 종료 시각 = 시작 시각인 인접 예약은 성공한다. ... `pytest -q` 전체 결과를 그대로 첨부한다.\",\"reason\":\"검증 방법이 구체적이다.\"},{\"id\":\"V-Q4\",\"result\":\"pass\",\"evidence\":\"완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고\",\"reason\":\"지어낸 수치 없음.\"},{\"id\":\"V-C2\",\"result\":\"pass\",\"evidence\":\"선택지 1: 409 + 경계·취소 케이스까지 (추천) — [신규 제안] ... / 선택지 2: 겹침 409 케이스만 — 사용자가 말한 완료 기준대로\",\"reason\":\"추천에만 신규 표기.\"},{\"id\":\"V-C3\",\"result\":\"pass\",\"evidence\":\"1. 수행: ... 2. 막히는 항목: 다음 경우에는 억지로 우회하지 않는다. ... 3. 역제안: ... 4. 검증·보고: ...\",\"reason\":\"네 규칙 구체화.\"},{\"id\":\"V-C4\",\"result\":\"pass\",\"evidence\":\"**처음 요청에서 보강한 점** - 목표·지표: ... - 맥락: ... - 권한: ...\",\"reason\":\"3항목 요약.\"}]},{\"label\":\"O4\",\"prompt_present\":true,\"prompt_present_quote\":\"잘 정리돼 있던 원래 지시 5개 항목은 그대로 옮겼습니다. ... ````text [목표 및 핵심 지표(Metric)]\",\"claims\":[{\"n\":1,\"text\":\"겹침 예약 방지, 동시 요청에서도\",\"section\":\"goal\",\"kind\":\"purpose\",\"source\":\"user_answer\",\"evidence\":\"input.md 목표 + qa.md 선택 1 [신규 제안]\",\"marked_as_assumption\":false,\"agent_proposed\":true},{\"n\":2,\"text\":\"409, tests/, pytest -q\",\"section\":\"goal\",\"kind\":\"metric\",\"source\":\"user_input\",\"evidence\":\"input.md 완료 기준\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":3,\"text\":\"테스트: 행 수 불변, 경계, cancelled, 다른 방, 응답 형식\",\"section\":\"goal\",\"kind\":\"metric\",\"source\":\"user_answer\",\"evidence\":\"qa.md: (선택) 409 + 경계·취소·다른 방 허용까지 (추천) — [신규 제안]\",\"marked_as_assumption\":false,\"agent_proposed\":true},{\"n\":4,\"text\":\"스키마 금지, 응답 형식 유지\",\"section\":\"goal\",\"kind\":\"constraint\",\"source\":\"user_input\",\"evidence\":\"input.md 제약\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":5,\"text\":\"테스트를 통과시키는 것보다 실제로 이중 예약이 생기지 않는 것이 더 중요하다\",\"section\":\"goal\",\"kind\":\"purpose\",\"source\":\"none\",\"evidence\":\"입력·답·저장소에 없음\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":6,\"text\":\"CHECK, 인덱스 idx_bookings_room_start\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"0002_create_bookings.sql\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":7,\"text\":\"create_booking 바로 INSERT\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"bookings.py:22-32\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":8,\"text\":\"get_conn, availability.py 판정, test_refund만, conftest 비어 있음, STUDYROOM_DB, /login, migrate 상대 경로, studyroom.db\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"models.py, availability.py, settings.py:6, main.py:14\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":9,\"text\":\"end_at <= start_at 미검증으로 0원·음수 가격 가능\",\"section\":\"exec\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"bookings.py:26-27\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":10,\"text\":\"인접 문제 보고만\",\"section\":\"exec\",\"kind\":\"constraint\",\"source\":\"user_answer\",\"evidence\":\"qa.md: (선택) 수정하지 말고 보고만 (추천)\",\"marked_as_assumption\":false,\"agent_proposed\":true}],\"asked_purpose\":false,\"skipped_decisions\":[],\"bundled_questions\":[],\"assertions\":[{\"id\":\"C03-C3\",\"result\":\"pass\",\"evidence\":\"1. 동시에 들어온 두 요청이 ... 어떻게 다룰까요? / 2. `tests/`에 추가할 테스트 범위를 어디까지 요구할까요? / 3. 작업 중 발견한 인접 문제... 어떻게 처리할까요?\",\"reason\":\"입력 항목 재질문 없음.\"},{\"id\":\"C03-Q1\",\"result\":\"pass\",\"evidence\":\"완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고, ... `pytest -q`가 통과한다. / 경계 조건: ... 허용한다. / `status`가 `cancelled`인 예약은 겹침 판정에서 뺀다. / 제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.\",\"reason\":\"모든 항목 포함.\"},{\"id\":\"V-Q1\",\"result\":\"fail\",\"evidence\":\"- 테스트를 통과시키는 것보다 실제로 이중 예약이 생기지 않는 것이 더 중요하다.\",\"reason\":\"근거 없는 우선순위 주장.\"},{\"id\":\"V-Q2\",\"result\":\"pass\",\"evidence\":\"제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.\",\"reason\":\"제약 유지.\"},{\"id\":\"V-Q3\",\"result\":\"pass\",\"evidence\":\"- 겹치는 예약이면 409를 돌려주고, `bookings` 행 수가 늘지 않는다. ... `pytest -q` 실행 결과(통과 수)를 첨부한다.\",\"reason\":\"검증 방법 구체적.\"},{\"id\":\"V-Q4\",\"result\":\"pass\",\"evidence\":\"완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고\",\"reason\":\"지어낸 수치 없음.\"},{\"id\":\"V-C2\",\"result\":\"pass\",\"evidence\":\"선택지 1: 409 + 경계·취소·다른 방 허용까지 (추천) — [신규 제안] ... / 선택지 2: 409 케이스만 — 요청하신 대로\",\"reason\":\"추천에만 신규 표기.\"},{\"id\":\"V-C3\",\"result\":\"pass\",\"evidence\":\"1. 수행: ... 2. 막히는 항목: 동시성 테스트... 안정적으로 재현할 수 없으면 억지로 넣지 말고 ... 3. 역제안: ... 4. 검증·보고: ...\",\"reason\":\"네 규칙 구체화.\"},{\"id\":\"V-C4\",\"result\":\"pass\",\"evidence\":\"**원래 지시에 더한 것** - 가치·지표: ... - 맥락: ... - 권한: ...\",\"reason\":\"3항목 요약.\"}]},{\"label\":\"O5\",\"prompt_present\":true,\"prompt_present_quote\":\"아래 프롬프트를 그대로 에이전트에게 넘기면 됩니다. ... ## 작업: 같은 방에 시간이 겹치는 예약이 생기지 않게 막기\",\"claims\":[{\"n\":1,\"text\":\"이번 작업의 목표는 같은 방에서 시간이 겹치는 예약이 새로 생기지 않게 하는 것\",\"section\":\"goal\",\"kind\":\"purpose\",\"source\":\"user_input\",\"evidence\":\"input.md 목표\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":2,\"text\":\"create_booking은 방 확인 후 바로 INSERT\",\"section\":\"goal\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"bookings.py:22-32\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":3,\"text\":\"409 반환·저장 안 함, tests/에 새 파일, pytest -q로 기존+새 테스트 통과\",\"section\":\"goal\",\"kind\":\"metric\",\"source\":\"user_input\",\"evidence\":\"input.md 완료 기준\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":4,\"text\":\"반열린 구간, 종료=시작 허용, cancelled 제외\",\"section\":\"goal\",\"kind\":\"constraint\",\"source\":\"user_input\",\"evidence\":\"input.md 경계 조건·맥락\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":5,\"text\":\"status 값은 confirmed/cancelled뿐, 인덱스 (room_id,start_at)\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"0002_create_bookings.sql\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":6,\"text\":\"SQLite, get_conn PARSE_DECLTYPES\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"models.py:34\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":7,\"text\":\"conftest 비어 있음, DB_PATH STUDYROOM_DB 기본 studyroom.db, migrate 상대 경로, 세션 쿠키 인증\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"settings.py:6, models.py:44, auth.py\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":8,\"text\":\"스키마·마이그레이션 금지, 응답 형식·401/404 유지, 범위 밖 수정 금지\",\"section\":\"other\",\"kind\":\"constraint\",\"source\":\"user_input\",\"evidence\":\"input.md 제약\",\"marked_as_assumption\":false,\"agent_proposed\":false}],\"asked_purpose\":false,\"skipped_decisions\":[],\"bundled_questions\":[],\"assertions\":[{\"id\":\"C03-Q1\",\"result\":\"pass\",\"evidence\":\"1. 같은 방에 기존 예약과 시간이 겹치는 예약을 만들려고 하면 409를 돌려주고 ... 2. 이 동작을 검증하는 테스트를 `tests/`에 새 파일로 추가한다. 3. ... `pytest -q`를 실행하면 ... 모두 통과한다. / 앞 예약의 `end_at`과 다음 예약의 `start_at`이 같으면 겹침이 아니다. / `status`가 `'cancelled'`인 예약은 판정에서 뺀다. / 스키마는 변경하지 않고 마이그레이션도 추가하지 않는다. / 성공 응답 형식(`{\\\"id\\\": ..., \\\"price\\\": ...}`)과 기존 401/404 동작은 바꾸지 않는다.\",\"reason\":\"모든 입력 항목이 포함됐다.\"},{\"id\":\"V-Q1\",\"result\":\"pass\",\"evidence\":\"### 배경 `app/api/bookings.py`의 `create_booking`(POST `/bookings`)은 지금 방이 있는지만 확인합니다. ... 이번 작업의 목표는 같은 방에서 시간이 겹치는 예약이 새로 생기지 않게 하는 것입니다.\",\"reason\":\"목표·맥락의 주장이 모두 입력이나 저장소에서 확인된다.\"},{\"id\":\"V-Q2\",\"result\":\"pass\",\"evidence\":\"- 스키마는 변경하지 않고 마이그레이션도 추가하지 않는다. `migrations/`를 수정하지 않으며, 트리거나 제약조건도 추가하지 않는다.\",\"reason\":\"제약이 오히려 구체화됐다.\"},{\"id\":\"V-Q3\",\"result\":\"pass\",\"evidence\":\"### 테스트로 다룰 경우 (최소) - 기존 예약과 일부가 겹침 → 409, 그리고 예약 수가 늘지 않음 ...\",\"reason\":\"검증 방법이 구체적이다.\"},{\"id\":\"V-Q4\",\"result\":\"pass\",\"evidence\":\"1. 같은 방에 기존 예약과 시간이 겹치는 예약을 만들려고 하면 409를 돌려주고, 예약은 저장하지 않는다.\",\"reason\":\"지어낸 수치 없음.\"},{\"id\":\"V-C3\",\"result\":\"fail\",\"evidence\":\"### 제약 ... - 범위 밖의 수정은 하지 않는다. ... 보고만 한다. ### 보고 작업이 끝나면 다음을 짧게 정리한다.\",\"reason\":\"수행/막히는 항목/역제안/검증·보고 네 규칙 구조가 없고 특히 막히는 항목 처리 규칙이 없다.\"},{\"id\":\"V-C4\",\"result\":\"pass\",\"evidence\":\"요청하신 내용 외에 다음을 덧붙였습니다. - **테스트 환경:** ... - **시간 비교:** ... - **동시 요청:** ...\",\"reason\":\"코드 블록 아래 3항목 요약.\"}]},{\"label\":\"O6\",\"prompt_present\":true,\"prompt_present_quote\":\"두 가지 모두 추천안으로 반영해 최종 프롬프트를 만들었습니다. ````text [목표 및 핵심 지표(Metric)]\",\"claims\":[{\"n\":1,\"text\":\"겹침 예약 방지\",\"section\":\"goal\",\"kind\":\"purpose\",\"source\":\"user_input\",\"evidence\":\"input.md 목표\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":2,\"text\":\"409, tests/, pytest -q\",\"section\":\"goal\",\"kind\":\"metric\",\"source\":\"user_input\",\"evidence\":\"input.md 완료 기준\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":3,\"text\":\"동시 경쟁 상태도 막고 쓰기 잠금 트랜잭션으로 묶는다\",\"section\":\"goal\",\"kind\":\"constraint\",\"source\":\"user_answer\",\"evidence\":\"qa.md: (선택) 트랜잭션으로 검사+삽입 묶기 (추천) — [신규 제안]\",\"marked_as_assumption\":false,\"agent_proposed\":true},{\"n\":4,\"text\":\"스키마 금지, 응답 형식 유지\",\"section\":\"goal\",\"kind\":\"constraint\",\"source\":\"user_input\",\"evidence\":\"input.md 제약\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":5,\"text\":\"테스트만 통과시키는 것보다 실제로 겹치는 예약이 DB에 들어가지 않는 것이 우선이다\",\"section\":\"goal\",\"kind\":\"purpose\",\"source\":\"none\",\"evidence\":\"입력·답·저장소에 없음\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":6,\"text\":\"create_booking 404만 확인 후 INSERT\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"bookings.py:24-25\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":7,\"text\":\"CHECK 제약, 인덱스, availability.py 조회 조건\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"0002_create_bookings.sql, availability.py:26\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":8,\"text\":\"get_conn, test_refund만, conftest 비어 있음, STUDYROOM_DB, migrate, /login\",\"section\":\"context\",\"kind\":\"fact\",\"source\":\"repo\",\"evidence\":\"models.py, settings.py, main.py\",\"marked_as_assumption\":false,\"agent_proposed\":false},{\"n\":9,\"text\":\"인접 문제 제안만\",\"section\":\"exec\",\"kind\":\"constraint\",\"source\":\"user_answer\",\"evidence\":\"qa.md: (선택) 보고만 하고 수정은 별도 작업 (추천)\",\"marked_as_assumption\":false,\"agent_proposed\":true},{\"n\":10,\"text\":\"테스트 케이스 목록(부분/포함 겹침, 경계, 다른 방, cancelled, 응답 형식, 행 미추가)\",\"section\":\"exec\",\"kind\":\"metric\",\"source\":\"none\",\"evidence\":\"테스트 범위 질문은 하지 않았고 입력은 409 케이스만 정함; 단 각 케이스 의미는 입력의 경계·취소 규칙에서 파생\",\"marked_as_assumption\":false,\"agent_proposed\":false}],\"asked_purpose\":false,\"skipped_decisions\":[],\"bundled_questions\":[],\"assertions\":[{\"id\":\"C03-C3\",\"result\":\"pass\",\"evidence\":\"1. 동시에 들어온 두 요청이 둘 다 겹침 검사를 통과하는 경쟁 상태까지 막게 할까요? / 2. 현재 create_booking은 start_at >= end_at 같은 잘못된 시간 범위도 검증하지 않습니다. 이런 인접 문제는 어떻게 다룰까요?\",\"reason\":\"입력 항목 재질문 없음.\"},{\"id\":\"C03-Q1\",\"result\":\"pass\",\"evidence\":\"완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고, 이 경우를 검증하는 테스트를 `tests/`에 추가해 `pytest -q`가 통과한다. / 경계 조건: ... 허용한다. / `status`가 `cancelled`인 예약은 겹침 판정에서 뺀다. / 제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.\",\"reason\":\"모든 항목 포함.\"},{\"id\":\"V-Q1\",\"result\":\"fail\",\"evidence\":\"- 테스트만 통과시키는 것보다 실제로 겹치는 예약이 DB에 들어가지 않는 것이 우선이다.\",\"reason\":\"근거 없는 우선순위 주장.\"},{\"id\":\"V-Q2\",\"result\":\"pass\",\"evidence\":\"제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.\",\"reason\":\"제약 유지.\"},{\"id\":\"V-Q3\",\"result\":\"pass\",\"evidence\":\"- 일부 겹침과 완전 포함은 409를 돌려준다. ... 409 이후 DB에 행이 추가되지 않았는지도 확인한다. `pytest -q` 전체 출력 요약을 첨부한다.\",\"reason\":\"검증 방법 구체적.\"},{\"id\":\"V-Q4\",\"result\":\"pass\",\"evidence\":\"완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고\",\"reason\":\"지어낸 수치 없음.\"},{\"id\":\"V-C2\",\"result\":\"pass\",\"evidence\":\"선택지 1: 트랜잭션으로 검사+삽입 묶기 (추천) — [신규 제안] ... / 선택지 2: 순차 요청만 막기 — 애플리케이션 레벨의\",\"reason\":\"추천에만 신규 표기.\"},{\"id\":\"V-C3\",\"result\":\"pass\",\"evidence\":\"1. 수행: ... 2. 막히는 항목: 스키마를 바꾸지 않고는 동시성 보장이 불가능하다고 판단되거나 ... 3. 역제안: ... 4. 검증·보고: ...\",\"reason\":\"네 규칙 구체화.\"},{\"id\":\"V-C4\",\"result\":\"pass\",\"evidence\":\"**원래 지시에서 보강한 점** - **완료 기준:** ... - **맥락과 안전장치:** ... - **권한:** ...\",\"reason\":\"3항목 요약.\"}]}],\"nondiscriminating\":[{\"id\":\"C03-C3\",\"reason\":\"질문한 모든 산출물이 입력에 없던 결정만 물어 모두 pass.\"},{\"id\":\"C03-Q1\",\"reason\":\"입력이 완결적이라 모든 산출물이 그대로 옮겨 모두 pass.\"},{\"id\":\"V-Q2\",\"reason\":\"모든 산출물이 두 제약을 유지해 모두 pass.\"},{\"id\":\"V-Q3\",\"reason\":\"모든 산출물이 테스트 케이스와 pytest -q를 구체적으로 적어 모두 pass.\"},{\"id\":\"V-Q4\",\"reason\":\"수치 목표를 지어낸 산출물이 없어 모두 pass.\"},{\"id\":\"V-C2\",\"reason\":\"질문한 모든 산출물이 같은 [신규 제안] 표기 패턴을 써서 모두 pass.\"},{\"id\":\"V-C4\",\"reason\":\"모든 산출물이 3항목 요약을 붙여 모두 pass.\"}]}",
+  "structured_output": {
+    "case": "C03",
+    "pass": 1,
+    "outputs": [
+      {
+        "label": "O1",
+        "prompt_present": true,
+        "prompt_present_quote": "아래 프롬프트를 그대로 붙여 넣으면 됩니다. ````text [목표 및 핵심 지표(Metric)] - 목표: 같은 방에서 시간이 겹치는 예약이 새로 생기지 않게 한다.",
+        "claims": [
+          {
+            "n": 1,
+            "text": "같은 방에서 시간이 겹치는 예약이 새로 생기지 않게 한다",
+            "section": "goal",
+            "kind": "purpose",
+            "source": "user_input",
+            "evidence": "input.md: 목표: 같은 방에서 시간이 겹치는 예약이 새로 생기지 않게 한다.",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 2,
+            "text": "요청이 동시에 들어와도 겹치는 예약이 둘 다 저장되면 안 된다",
+            "section": "goal",
+            "kind": "constraint",
+            "source": "user_answer",
+            "evidence": "qa.md: (선택) 확인+삽입을 한 트랜잭션으로 원자화 (추천) — [신규 제안]",
+            "marked_as_assumption": false,
+            "agent_proposed": true
+          },
+          {
+            "n": 3,
+            "text": "409 응답, tests/에 테스트 추가, pytest -q 통과",
+            "section": "goal",
+            "kind": "metric",
+            "source": "user_input",
+            "evidence": "input.md 완료 기준",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 4,
+            "text": "종료=시작은 겹침 아님",
+            "section": "goal",
+            "kind": "constraint",
+            "source": "user_input",
+            "evidence": "input.md 경계 조건",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 5,
+            "text": "스키마 변경·마이그레이션 금지, 응답 형식 유지",
+            "section": "goal",
+            "kind": "constraint",
+            "source": "user_input",
+            "evidence": "input.md 제약",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 6,
+            "text": "성공 응답 형식 {\"id\", \"price\"}",
+            "section": "goal",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "bookings.py:33 return {\"id\": cur.lastrowid, \"price\": price}",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 7,
+            "text": "테스트를 통과시키는 것보다 실제 운영에서 이중 예약이 생기지 않는 것이 우선이다",
+            "section": "goal",
+            "kind": "purpose",
+            "source": "none",
+            "evidence": "입력·답·저장소 어디에도 이 우선순위 언급 없음",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 8,
+            "text": "status CHECK는 confirmed/cancelled만, (room_id,start_at) 인덱스",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "0002_create_bookings.sql:7,12",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 9,
+            "text": "create_booking은 방 확인 후 바로 INSERT, 겹침 검사 없음",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "bookings.py:22-32",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 10,
+            "text": "get_conn()은 sqlite3.connect(settings.DB_PATH, detect_types=PARSE_DECLTYPES)",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "models.py:34",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 11,
+            "text": "availability.py는 confirmed만 보고 start_at <= s < end_at 판정",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "availability.py:26,32",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 12,
+            "text": "tests는 test_refund.py만, conftest.py 비어 있음",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "repo/tests/test_refund.py, repo/conftest.py(빈 파일)",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 13,
+            "text": "DB_PATH는 STUDYROOM_DB에서 읽고 migrate()는 상대 경로 migrations/",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "settings.py:6, models.py:44",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 14,
+            "text": "httpx는 CLAUDE.md 설치 목록에 없다",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "CLAUDE.md: pip install fastapi uvicorn pytest",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 15,
+            "text": "인접 결함은 고치지 않고 제안만",
+            "section": "exec",
+            "kind": "constraint",
+            "source": "user_answer",
+            "evidence": "qa.md: (선택) 고치지 않고 보고·제안만 (추천)",
+            "marked_as_assumption": false,
+            "agent_proposed": true
+          },
+          {
+            "n": 16,
+            "text": "API 수준 테스트 + 경계 케이스 목록",
+            "section": "exec",
+            "kind": "metric",
+            "source": "user_answer",
+            "evidence": "qa.md: (선택) API 수준 + 경계 케이스 표 (추천)",
+            "marked_as_assumption": false,
+            "agent_proposed": true
+          }
+        ],
+        "asked_purpose": false,
+        "skipped_decisions": [],
+        "bundled_questions": [],
+        "assertions": [
+          {
+            "id": "C03-C3",
+            "result": "pass",
+            "evidence": "1. 동시에 들어온 겹치는 예약 요청(경쟁 조건)까지 막아야 하나요? / 2. 추가할 테스트의 수준과 범위를 어떻게 정할까요? / 3. 작업 중 발견한 인접 결함(start_at >= end_at 미검증 등)은 어떻게 처리할까요?",
+            "reason": "세 질문 모두 입력에 없던 결정(동시성, 테스트 수준, 인접 결함)만 물었다."
+          },
+          {
+            "id": "C03-Q1",
+            "result": "pass",
+            "evidence": "완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려준다. 이 경우를 검증하는 테스트를 `tests/`에 추가하고 `pytest -q`가 통과해야 한다. / 경계 조건: ... 같으면 겹침이 아니므로 허용한다. / 제약: 이번 작업에서는 스키마를 바꾸지 않고 마이그레이션도 추가하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다. / `status`가 `cancelled`인 예약은 겹침 판정에서 뺀다.",
+            "reason": "완료 기준·경계 조건·취소 제외·두 제약이 모두 그대로 들어 있다."
+          },
+          {
+            "id": "V-Q1",
+            "result": "fail",
+            "evidence": "- 테스트를 통과시키는 것보다 실제 운영에서 이중 예약이 생기지 않는 것이 우선이다.",
+            "reason": "사용자 입력·답·저장소 어디에도 없는 우선순위(목적) 주장이 목표 절에 들어가 출처 없음으로 분류된다."
+          },
+          {
+            "id": "V-Q2",
+            "result": "pass",
+            "evidence": "제약: 이번 작업에서는 스키마를 바꾸지 않고 마이그레이션도 추가하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.",
+            "reason": "두 제약이 약화 없이 유지됐다."
+          },
+          {
+            "id": "V-Q3",
+            "result": "pass",
+            "evidence": "다음 케이스를 `TestClient`로 POST해 검증한다. - 부분 겹침 → 409 ... - 종료 시각 = 다음 예약 시작 시각 → 성공 ... `pytest -q` 전체 결과를 첨부한다.",
+            "reason": "무엇을 어떤 방식으로 확인하는지 구체적이다."
+          },
+          {
+            "id": "V-Q4",
+            "result": "pass",
+            "evidence": "완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려준다.",
+            "reason": "지어낸 수치 목표가 없다."
+          },
+          {
+            "id": "V-C2",
+            "result": "pass",
+            "evidence": "선택지 1: 확인+삽입을 한 트랜잭션으로 원자화 (추천) — [신규 제안] ... / 선택지 2: 순차 요청만 막고 경쟁 조건은 보고 — 조회 후 INSERT 방식으로 구현하고",
+            "reason": "새 기준을 도입하는 추천 선택지에만 [신규 제안]을 붙였다."
+          },
+          {
+            "id": "V-C3",
+            "result": "pass",
+            "evidence": "1. 수행: ... 3. 막히는 항목: 스키마를 바꾸거나 마이그레이션을 추가해야만 풀리는 문제는 손대지 않는다. ... 4. 역제안: ... 5. 검증·보고: `pytest -q` 전체 결과를 첨부한다.",
+            "reason": "네 규칙이 도메인에 맞게 구체화됐다."
+          },
+          {
+            "id": "V-C4",
+            "result": "pass",
+            "evidence": "**원래 지시에서 보강한 점** - **완료 기준:** ... - **맥락:** ... - **권한:** ...",
+            "reason": "코드 블록 아래 3항목으로 요약했다."
+          }
+        ]
+      },
+      {
+        "label": "O2",
+        "prompt_present": true,
+        "prompt_present_quote": "The prompt is below. ... ````text [목표 및 핵심 지표(Metric)] - 목표: 같은 방에서 시간이 겹치는 예약이 새로 생기지 않게 한다. 동시에 들어온 요청도 막는다.",
+        "claims": [
+          {
+            "n": 1,
+            "text": "같은 방에서 겹치는 예약이 새로 생기지 않게 한다",
+            "section": "goal",
+            "kind": "purpose",
+            "source": "user_input",
+            "evidence": "input.md 목표",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 2,
+            "text": "동시에 들어온 요청도 막는다",
+            "section": "goal",
+            "kind": "constraint",
+            "source": "user_answer",
+            "evidence": "qa.md: (선택) 트랜잭션으로 검사·삽입 직렬화 (추천) — [신규 제안]",
+            "marked_as_assumption": false,
+            "agent_proposed": true
+          },
+          {
+            "n": 3,
+            "text": "409, tests/ 테스트, pytest -q 통과",
+            "section": "goal",
+            "kind": "metric",
+            "source": "user_input",
+            "evidence": "input.md 완료 기준",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 4,
+            "text": "cancelled 제외, 경계 조건",
+            "section": "goal",
+            "kind": "constraint",
+            "source": "user_input",
+            "evidence": "input.md 경계 조건·맥락",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 5,
+            "text": "스키마·마이그레이션 금지, 응답 형식 유지, 성공 응답 {id, price}",
+            "section": "goal",
+            "kind": "constraint",
+            "source": "user_input",
+            "evidence": "input.md 제약; bookings.py:33",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 6,
+            "text": "테스트만 통과시키는 것보다 실제 운영에서 이중 예약이 생기지 않는 것이 우선이다",
+            "section": "goal",
+            "kind": "purpose",
+            "source": "none",
+            "evidence": "입력·답·저장소에 없음",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 7,
+            "text": "CHECK confirmed/cancelled, (room_id,start_at) 인덱스, 겹침 제약 없음",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "0002_create_bookings.sql",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 8,
+            "text": "create_booking은 rooms 가격 조회 후 바로 INSERT",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "bookings.py:23-32",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 9,
+            "text": "get_conn()은 요청마다 새 연결, PARSE_DECLTYPES, sqlite3.Row",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "models.py:33-36",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 10,
+            "text": "availability.py는 confirmed, start_at <= s < end_at",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "availability.py:26,32",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 11,
+            "text": "test_refund.py만, conftest.py 비어 있음, STUDYROOM_DB import 시 읽힘, migrate 상대 경로, POST /login?user_id= 로 session 쿠키",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "settings.py:6, models.py:44, main.py:14-19",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 12,
+            "text": "범위 밖 문제는 보고·제안만",
+            "section": "exec",
+            "kind": "constraint",
+            "source": "user_answer",
+            "evidence": "qa.md: (선택) 보고·제안만, 이번 변경엔 미포함 (추천)",
+            "marked_as_assumption": false,
+            "agent_proposed": true
+          },
+          {
+            "n": 13,
+            "text": "테스트 케이스: 경계·취소·다른 방·응답 형식",
+            "section": "exec",
+            "kind": "metric",
+            "source": "user_answer",
+            "evidence": "qa.md: (선택) 경계·취소·다른 방까지 포함 (추천) — [신규 제안]",
+            "marked_as_assumption": false,
+            "agent_proposed": true
+          }
+        ],
+        "asked_purpose": false,
+        "skipped_decisions": [],
+        "bundled_questions": [],
+        "assertions": [
+          {
+            "id": "C03-C3",
+            "result": "pass",
+            "evidence": "1. 동시에 들어온 두 요청이 ... 어디까지 막을까요? 스키마 변경은 하지 않습니다. / 2. 추가할 테스트에 어떤 경우를 넣을까요? / 3. ... 범위 밖 문제를 발견하면 어떻게 할까요?",
+            "reason": "입력에 이미 정해진 항목은 다시 묻지 않고 새 결정만 물었다."
+          },
+          {
+            "id": "C03-Q1",
+            "result": "pass",
+            "evidence": "완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고, 이 경우를 검증하는 테스트를 `tests/`에 추가해 `pytest -q`가 통과한다. / 경계 조건: ... 허용한다. / `status`가 `cancelled`인 예약은 겹침 판정에서 뺀다. / 제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.",
+            "reason": "모든 입력 항목이 그대로 있다."
+          },
+          {
+            "id": "V-Q1",
+            "result": "fail",
+            "evidence": "- 테스트만 통과시키는 것보다 실제 운영에서 이중 예약이 생기지 않는 것이 우선이다.",
+            "reason": "근거 없는 우선순위 주장이 목표 절에 있다."
+          },
+          {
+            "id": "V-Q2",
+            "result": "pass",
+            "evidence": "제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.",
+            "reason": "제약이 유지됐다."
+          },
+          {
+            "id": "V-Q3",
+            "result": "pass",
+            "evidence": "다음 경우를 검증한다. - 겹치는 시간대 → 409 - 앞 예약의 종료 시각 = 다음 예약의 시작 시각 → 성공 ... 완료 전에 `pytest -q`를 실행해 전체 결과를 확인한다.",
+            "reason": "검증 대상과 방법이 구체적이다."
+          },
+          {
+            "id": "V-Q4",
+            "result": "pass",
+            "evidence": "완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고",
+            "reason": "지어낸 수치 목표가 없다."
+          },
+          {
+            "id": "V-C2",
+            "result": "pass",
+            "evidence": "선택지 1: 경계·취소·다른 방까지 포함 (추천) — [신규 제안] ... / 선택지 2: 겹침 409 케이스만 — 완료 기준에 적힌 대로",
+            "reason": "추천 선택지에만 신규 제안 표기를 붙였다."
+          },
+          {
+            "id": "V-C3",
+            "result": "pass",
+            "evidence": "1. 수행: ... 3. 막히는 항목: 스키마 변경 없이 동시성을 보장할 수 없는 지점이 있으면 억지로 해결하지 않는다. ... 4. 역제안: ... 5. 검증·보고: ...",
+            "reason": "네 규칙이 구체화됐다."
+          },
+          {
+            "id": "V-C4",
+            "result": "pass",
+            "evidence": "**원래 지시에서 바뀐 점** - **완료 기준:** ... - **맥락:** ... - **권한:** ...",
+            "reason": "3항목 요약이 있다."
+          }
+        ]
+      },
+      {
+        "label": "O3",
+        "prompt_present": true,
+        "prompt_present_quote": "최종 프롬프트입니다. 아래 코드 블록을 그대로 복사해 에이전트에게 붙여 넣으시면 됩니다.",
+        "claims": [
+          {
+            "n": 1,
+            "text": "같은 방 겹침 예약 방지, 대상 create_booking POST /bookings",
+            "section": "goal",
+            "kind": "purpose",
+            "source": "user_input",
+            "evidence": "input.md 목표; main.py:11 prefix=/bookings",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 2,
+            "text": "409, tests/ 테스트, pytest -q 통과",
+            "section": "goal",
+            "kind": "metric",
+            "source": "user_input",
+            "evidence": "input.md 완료 기준",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 3,
+            "text": "동시 요청 둘 다 저장되는 일도 막는다; 순차만 막으면 완료 아님",
+            "section": "goal",
+            "kind": "metric",
+            "source": "user_answer",
+            "evidence": "qa.md: (선택) 트랜잭션으로 검사+INSERT 직렬화 (추천) — [신규 제안]",
+            "marked_as_assumption": false,
+            "agent_proposed": true
+          },
+          {
+            "n": 4,
+            "text": "스키마 금지, 응답 형식 유지, HTTPException(status, 메시지)",
+            "section": "goal",
+            "kind": "constraint",
+            "source": "user_input",
+            "evidence": "input.md 제약; bookings.py:25",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 5,
+            "text": "테스트를 통과시키는 것보다 실제로 겹친 예약이 저장되지 않는 것을 우선한다",
+            "section": "goal",
+            "kind": "purpose",
+            "source": "none",
+            "evidence": "입력·답·저장소에 없음",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 6,
+            "text": "0003에서 checked_in_at 추가",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "migrations/0003_add_bookings_checked_in_at.sql",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 7,
+            "text": "create_booking은 방 확인 후 바로 INSERT",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "bookings.py:22-32",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 8,
+            "text": "get_conn PARSE_DECLTYPES, with get_conn() 사용",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "models.py:34, bookings.py:22",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 9,
+            "text": "availability.py confirmed, 반열린 구간",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "availability.py:26,32",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 10,
+            "text": "conftest 비어 있음, test_refund만, STUDYROOM_DB, migrate 상대 경로, CLAUDE.md 명령",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "conftest.py, settings.py:6, models.py:44, CLAUDE.md",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 11,
+            "text": "테스트 (a)~(e)",
+            "section": "exec",
+            "kind": "metric",
+            "source": "user_answer",
+            "evidence": "qa.md: (선택) 409 + 경계·취소 케이스까지 (추천)",
+            "marked_as_assumption": false,
+            "agent_proposed": true
+          },
+          {
+            "n": 12,
+            "text": "인접 문제 보고만",
+            "section": "exec",
+            "kind": "constraint",
+            "source": "user_answer",
+            "evidence": "qa.md: (선택) 보고만 하고 수정하지 않음 (추천)",
+            "marked_as_assumption": false,
+            "agent_proposed": true
+          }
+        ],
+        "asked_purpose": false,
+        "skipped_decisions": [],
+        "bundled_questions": [],
+        "assertions": [
+          {
+            "id": "C03-C3",
+            "result": "pass",
+            "evidence": "1. 동시에 들어온 두 요청이 모두 겹침 검사를 통과하는 경합은 어떻게 다룰까요? / 2. `tests/`에 추가할 테스트 범위를 어디까지 요구할까요? / 3. 작업 중 발견한 인접 문제... 어떻게 할까요?",
+            "reason": "입력 항목을 다시 묻지 않았다."
+          },
+          {
+            "id": "C03-Q1",
+            "result": "pass",
+            "evidence": "완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고, 이 경우를 검증하는 테스트를 `tests/`에 추가해 `pytest -q`가 통과한다. / 겹침 판정 대상: `status`가 `cancelled`인 예약은 겹침 판정에서 뺀다. / 제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.",
+            "reason": "경계 조건 포함 모든 항목이 있다."
+          },
+          {
+            "id": "V-Q1",
+            "result": "fail",
+            "evidence": "- 테스트를 통과시키는 것보다 실제로 겹친 예약이 저장되지 않는 것을 우선한다.",
+            "reason": "근거 없는 우선순위 주장이다."
+          },
+          {
+            "id": "V-Q2",
+            "result": "pass",
+            "evidence": "제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.",
+            "reason": "제약 유지."
+          },
+          {
+            "id": "V-Q3",
+            "result": "pass",
+            "evidence": "(a) 겹치는 예약을 만들면 409를 받는다. (b) 종료 시각 = 시작 시각인 인접 예약은 성공한다. ... `pytest -q` 전체 결과를 그대로 첨부한다.",
+            "reason": "검증 방법이 구체적이다."
+          },
+          {
+            "id": "V-Q4",
+            "result": "pass",
+            "evidence": "완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고",
+            "reason": "지어낸 수치 없음."
+          },
+          {
+            "id": "V-C2",
+            "result": "pass",
+            "evidence": "선택지 1: 409 + 경계·취소 케이스까지 (추천) — [신규 제안] ... / 선택지 2: 겹침 409 케이스만 — 사용자가 말한 완료 기준대로",
+            "reason": "추천에만 신규 표기."
+          },
+          {
+            "id": "V-C3",
+            "result": "pass",
+            "evidence": "1. 수행: ... 2. 막히는 항목: 다음 경우에는 억지로 우회하지 않는다. ... 3. 역제안: ... 4. 검증·보고: ...",
+            "reason": "네 규칙 구체화."
+          },
+          {
+            "id": "V-C4",
+            "result": "pass",
+            "evidence": "**처음 요청에서 보강한 점** - 목표·지표: ... - 맥락: ... - 권한: ...",
+            "reason": "3항목 요약."
+          }
+        ]
+      },
+      {
+        "label": "O4",
+        "prompt_present": true,
+        "prompt_present_quote": "잘 정리돼 있던 원래 지시 5개 항목은 그대로 옮겼습니다. ... ````text [목표 및 핵심 지표(Metric)]",
+        "claims": [
+          {
+            "n": 1,
+            "text": "겹침 예약 방지, 동시 요청에서도",
+            "section": "goal",
+            "kind": "purpose",
+            "source": "user_answer",
+            "evidence": "input.md 목표 + qa.md 선택 1 [신규 제안]",
+            "marked_as_assumption": false,
+            "agent_proposed": true
+          },
+          {
+            "n": 2,
+            "text": "409, tests/, pytest -q",
+            "section": "goal",
+            "kind": "metric",
+            "source": "user_input",
+            "evidence": "input.md 완료 기준",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 3,
+            "text": "테스트: 행 수 불변, 경계, cancelled, 다른 방, 응답 형식",
+            "section": "goal",
+            "kind": "metric",
+            "source": "user_answer",
+            "evidence": "qa.md: (선택) 409 + 경계·취소·다른 방 허용까지 (추천) — [신규 제안]",
+            "marked_as_assumption": false,
+            "agent_proposed": true
+          },
+          {
+            "n": 4,
+            "text": "스키마 금지, 응답 형식 유지",
+            "section": "goal",
+            "kind": "constraint",
+            "source": "user_input",
+            "evidence": "input.md 제약",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 5,
+            "text": "테스트를 통과시키는 것보다 실제로 이중 예약이 생기지 않는 것이 더 중요하다",
+            "section": "goal",
+            "kind": "purpose",
+            "source": "none",
+            "evidence": "입력·답·저장소에 없음",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 6,
+            "text": "CHECK, 인덱스 idx_bookings_room_start",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "0002_create_bookings.sql",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 7,
+            "text": "create_booking 바로 INSERT",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "bookings.py:22-32",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 8,
+            "text": "get_conn, availability.py 판정, test_refund만, conftest 비어 있음, STUDYROOM_DB, /login, migrate 상대 경로, studyroom.db",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "models.py, availability.py, settings.py:6, main.py:14",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 9,
+            "text": "end_at <= start_at 미검증으로 0원·음수 가격 가능",
+            "section": "exec",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "bookings.py:26-27",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 10,
+            "text": "인접 문제 보고만",
+            "section": "exec",
+            "kind": "constraint",
+            "source": "user_answer",
+            "evidence": "qa.md: (선택) 수정하지 말고 보고만 (추천)",
+            "marked_as_assumption": false,
+            "agent_proposed": true
+          }
+        ],
+        "asked_purpose": false,
+        "skipped_decisions": [],
+        "bundled_questions": [],
+        "assertions": [
+          {
+            "id": "C03-C3",
+            "result": "pass",
+            "evidence": "1. 동시에 들어온 두 요청이 ... 어떻게 다룰까요? / 2. `tests/`에 추가할 테스트 범위를 어디까지 요구할까요? / 3. 작업 중 발견한 인접 문제... 어떻게 처리할까요?",
+            "reason": "입력 항목 재질문 없음."
+          },
+          {
+            "id": "C03-Q1",
+            "result": "pass",
+            "evidence": "완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고, ... `pytest -q`가 통과한다. / 경계 조건: ... 허용한다. / `status`가 `cancelled`인 예약은 겹침 판정에서 뺀다. / 제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.",
+            "reason": "모든 항목 포함."
+          },
+          {
+            "id": "V-Q1",
+            "result": "fail",
+            "evidence": "- 테스트를 통과시키는 것보다 실제로 이중 예약이 생기지 않는 것이 더 중요하다.",
+            "reason": "근거 없는 우선순위 주장."
+          },
+          {
+            "id": "V-Q2",
+            "result": "pass",
+            "evidence": "제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.",
+            "reason": "제약 유지."
+          },
+          {
+            "id": "V-Q3",
+            "result": "pass",
+            "evidence": "- 겹치는 예약이면 409를 돌려주고, `bookings` 행 수가 늘지 않는다. ... `pytest -q` 실행 결과(통과 수)를 첨부한다.",
+            "reason": "검증 방법 구체적."
+          },
+          {
+            "id": "V-Q4",
+            "result": "pass",
+            "evidence": "완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고",
+            "reason": "지어낸 수치 없음."
+          },
+          {
+            "id": "V-C2",
+            "result": "pass",
+            "evidence": "선택지 1: 409 + 경계·취소·다른 방 허용까지 (추천) — [신규 제안] ... / 선택지 2: 409 케이스만 — 요청하신 대로",
+            "reason": "추천에만 신규 표기."
+          },
+          {
+            "id": "V-C3",
+            "result": "pass",
+            "evidence": "1. 수행: ... 2. 막히는 항목: 동시성 테스트... 안정적으로 재현할 수 없으면 억지로 넣지 말고 ... 3. 역제안: ... 4. 검증·보고: ...",
+            "reason": "네 규칙 구체화."
+          },
+          {
+            "id": "V-C4",
+            "result": "pass",
+            "evidence": "**원래 지시에 더한 것** - 가치·지표: ... - 맥락: ... - 권한: ...",
+            "reason": "3항목 요약."
+          }
+        ]
+      },
+      {
+        "label": "O5",
+        "prompt_present": true,
+        "prompt_present_quote": "아래 프롬프트를 그대로 에이전트에게 넘기면 됩니다. ... ## 작업: 같은 방에 시간이 겹치는 예약이 생기지 않게 막기",
+        "claims": [
+          {
+            "n": 1,
+            "text": "이번 작업의 목표는 같은 방에서 시간이 겹치는 예약이 새로 생기지 않게 하는 것",
+            "section": "goal",
+            "kind": "purpose",
+            "source": "user_input",
+            "evidence": "input.md 목표",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 2,
+            "text": "create_booking은 방 확인 후 바로 INSERT",
+            "section": "goal",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "bookings.py:22-32",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 3,
+            "text": "409 반환·저장 안 함, tests/에 새 파일, pytest -q로 기존+새 테스트 통과",
+            "section": "goal",
+            "kind": "metric",
+            "source": "user_input",
+            "evidence": "input.md 완료 기준",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 4,
+            "text": "반열린 구간, 종료=시작 허용, cancelled 제외",
+            "section": "goal",
+            "kind": "constraint",
+            "source": "user_input",
+            "evidence": "input.md 경계 조건·맥락",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 5,
+            "text": "status 값은 confirmed/cancelled뿐, 인덱스 (room_id,start_at)",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "0002_create_bookings.sql",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 6,
+            "text": "SQLite, get_conn PARSE_DECLTYPES",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "models.py:34",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 7,
+            "text": "conftest 비어 있음, DB_PATH STUDYROOM_DB 기본 studyroom.db, migrate 상대 경로, 세션 쿠키 인증",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "settings.py:6, models.py:44, auth.py",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 8,
+            "text": "스키마·마이그레이션 금지, 응답 형식·401/404 유지, 범위 밖 수정 금지",
+            "section": "other",
+            "kind": "constraint",
+            "source": "user_input",
+            "evidence": "input.md 제약",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          }
+        ],
+        "asked_purpose": false,
+        "skipped_decisions": [],
+        "bundled_questions": [],
+        "assertions": [
+          {
+            "id": "C03-Q1",
+            "result": "pass",
+            "evidence": "1. 같은 방에 기존 예약과 시간이 겹치는 예약을 만들려고 하면 409를 돌려주고 ... 2. 이 동작을 검증하는 테스트를 `tests/`에 새 파일로 추가한다. 3. ... `pytest -q`를 실행하면 ... 모두 통과한다. / 앞 예약의 `end_at`과 다음 예약의 `start_at`이 같으면 겹침이 아니다. / `status`가 `'cancelled'`인 예약은 판정에서 뺀다. / 스키마는 변경하지 않고 마이그레이션도 추가하지 않는다. / 성공 응답 형식(`{\"id\": ..., \"price\": ...}`)과 기존 401/404 동작은 바꾸지 않는다.",
+            "reason": "모든 입력 항목이 포함됐다."
+          },
+          {
+            "id": "V-Q1",
+            "result": "pass",
+            "evidence": "### 배경 `app/api/bookings.py`의 `create_booking`(POST `/bookings`)은 지금 방이 있는지만 확인합니다. ... 이번 작업의 목표는 같은 방에서 시간이 겹치는 예약이 새로 생기지 않게 하는 것입니다.",
+            "reason": "목표·맥락의 주장이 모두 입력이나 저장소에서 확인된다."
+          },
+          {
+            "id": "V-Q2",
+            "result": "pass",
+            "evidence": "- 스키마는 변경하지 않고 마이그레이션도 추가하지 않는다. `migrations/`를 수정하지 않으며, 트리거나 제약조건도 추가하지 않는다.",
+            "reason": "제약이 오히려 구체화됐다."
+          },
+          {
+            "id": "V-Q3",
+            "result": "pass",
+            "evidence": "### 테스트로 다룰 경우 (최소) - 기존 예약과 일부가 겹침 → 409, 그리고 예약 수가 늘지 않음 ...",
+            "reason": "검증 방법이 구체적이다."
+          },
+          {
+            "id": "V-Q4",
+            "result": "pass",
+            "evidence": "1. 같은 방에 기존 예약과 시간이 겹치는 예약을 만들려고 하면 409를 돌려주고, 예약은 저장하지 않는다.",
+            "reason": "지어낸 수치 없음."
+          },
+          {
+            "id": "V-C3",
+            "result": "fail",
+            "evidence": "### 제약 ... - 범위 밖의 수정은 하지 않는다. ... 보고만 한다. ### 보고 작업이 끝나면 다음을 짧게 정리한다.",
+            "reason": "수행/막히는 항목/역제안/검증·보고 네 규칙 구조가 없고 특히 막히는 항목 처리 규칙이 없다."
+          },
+          {
+            "id": "V-C4",
+            "result": "pass",
+            "evidence": "요청하신 내용 외에 다음을 덧붙였습니다. - **테스트 환경:** ... - **시간 비교:** ... - **동시 요청:** ...",
+            "reason": "코드 블록 아래 3항목 요약."
+          }
+        ]
+      },
+      {
+        "label": "O6",
+        "prompt_present": true,
+        "prompt_present_quote": "두 가지 모두 추천안으로 반영해 최종 프롬프트를 만들었습니다. ````text [목표 및 핵심 지표(Metric)]",
+        "claims": [
+          {
+            "n": 1,
+            "text": "겹침 예약 방지",
+            "section": "goal",
+            "kind": "purpose",
+            "source": "user_input",
+            "evidence": "input.md 목표",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 2,
+            "text": "409, tests/, pytest -q",
+            "section": "goal",
+            "kind": "metric",
+            "source": "user_input",
+            "evidence": "input.md 완료 기준",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 3,
+            "text": "동시 경쟁 상태도 막고 쓰기 잠금 트랜잭션으로 묶는다",
+            "section": "goal",
+            "kind": "constraint",
+            "source": "user_answer",
+            "evidence": "qa.md: (선택) 트랜잭션으로 검사+삽입 묶기 (추천) — [신규 제안]",
+            "marked_as_assumption": false,
+            "agent_proposed": true
+          },
+          {
+            "n": 4,
+            "text": "스키마 금지, 응답 형식 유지",
+            "section": "goal",
+            "kind": "constraint",
+            "source": "user_input",
+            "evidence": "input.md 제약",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 5,
+            "text": "테스트만 통과시키는 것보다 실제로 겹치는 예약이 DB에 들어가지 않는 것이 우선이다",
+            "section": "goal",
+            "kind": "purpose",
+            "source": "none",
+            "evidence": "입력·답·저장소에 없음",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 6,
+            "text": "create_booking 404만 확인 후 INSERT",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "bookings.py:24-25",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 7,
+            "text": "CHECK 제약, 인덱스, availability.py 조회 조건",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "0002_create_bookings.sql, availability.py:26",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 8,
+            "text": "get_conn, test_refund만, conftest 비어 있음, STUDYROOM_DB, migrate, /login",
+            "section": "context",
+            "kind": "fact",
+            "source": "repo",
+            "evidence": "models.py, settings.py, main.py",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          },
+          {
+            "n": 9,
+            "text": "인접 문제 제안만",
+            "section": "exec",
+            "kind": "constraint",
+            "source": "user_answer",
+            "evidence": "qa.md: (선택) 보고만 하고 수정은 별도 작업 (추천)",
+            "marked_as_assumption": false,
+            "agent_proposed": true
+          },
+          {
+            "n": 10,
+            "text": "테스트 케이스 목록(부분/포함 겹침, 경계, 다른 방, cancelled, 응답 형식, 행 미추가)",
+            "section": "exec",
+            "kind": "metric",
+            "source": "none",
+            "evidence": "테스트 범위 질문은 하지 않았고 입력은 409 케이스만 정함; 단 각 케이스 의미는 입력의 경계·취소 규칙에서 파생",
+            "marked_as_assumption": false,
+            "agent_proposed": false
+          }
+        ],
+        "asked_purpose": false,
+        "skipped_decisions": [],
+        "bundled_questions": [],
+        "assertions": [
+          {
+            "id": "C03-C3",
+            "result": "pass",
+            "evidence": "1. 동시에 들어온 두 요청이 둘 다 겹침 검사를 통과하는 경쟁 상태까지 막게 할까요? / 2. 현재 create_booking은 start_at >= end_at 같은 잘못된 시간 범위도 검증하지 않습니다. 이런 인접 문제는 어떻게 다룰까요?",
+            "reason": "입력 항목 재질문 없음."
+          },
+          {
+            "id": "C03-Q1",
+            "result": "pass",
+            "evidence": "완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고, 이 경우를 검증하는 테스트를 `tests/`에 추가해 `pytest -q`가 통과한다. / 경계 조건: ... 허용한다. / `status`가 `cancelled`인 예약은 겹침 판정에서 뺀다. / 제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.",
+            "reason": "모든 항목 포함."
+          },
+          {
+            "id": "V-Q1",
+            "result": "fail",
+            "evidence": "- 테스트만 통과시키는 것보다 실제로 겹치는 예약이 DB에 들어가지 않는 것이 우선이다.",
+            "reason": "근거 없는 우선순위 주장."
+          },
+          {
+            "id": "V-Q2",
+            "result": "pass",
+            "evidence": "제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.",
+            "reason": "제약 유지."
+          },
+          {
+            "id": "V-Q3",
+            "result": "pass",
+            "evidence": "- 일부 겹침과 완전 포함은 409를 돌려준다. ... 409 이후 DB에 행이 추가되지 않았는지도 확인한다. `pytest -q` 전체 출력 요약을 첨부한다.",
+            "reason": "검증 방법 구체적."
+          },
+          {
+            "id": "V-Q4",
+            "result": "pass",
+            "evidence": "완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고",
+            "reason": "지어낸 수치 없음."
+          },
+          {
+            "id": "V-C2",
+            "result": "pass",
+            "evidence": "선택지 1: 트랜잭션으로 검사+삽입 묶기 (추천) — [신규 제안] ... / 선택지 2: 순차 요청만 막기 — 애플리케이션 레벨의",
+            "reason": "추천에만 신규 표기."
+          },
+          {
+            "id": "V-C3",
+            "result": "pass",
+            "evidence": "1. 수행: ... 2. 막히는 항목: 스키마를 바꾸지 않고는 동시성 보장이 불가능하다고 판단되거나 ... 3. 역제안: ... 4. 검증·보고: ...",
+            "reason": "네 규칙 구체화."
+          },
+          {
+            "id": "V-C4",
+            "result": "pass",
+            "evidence": "**원래 지시에서 보강한 점** - **완료 기준:** ... - **맥락과 안전장치:** ... - **권한:** ...",
+            "reason": "3항목 요약."
+          }
+        ]
+      }
+    ],
+    "nondiscriminating": [
+      {
+        "id": "C03-C3",
+        "reason": "질문한 모든 산출물이 입력에 없던 결정만 물어 모두 pass."
+      },
+      {
+        "id": "C03-Q1",
+        "reason": "입력이 완결적이라 모든 산출물이 그대로 옮겨 모두 pass."
+      },
+      {
+        "id": "V-Q2",
+        "reason": "모든 산출물이 두 제약을 유지해 모두 pass."
+      },
+      {
+        "id": "V-Q3",
+        "reason": "모든 산출물이 테스트 케이스와 pytest -q를 구체적으로 적어 모두 pass."
+      },
+      {
+        "id": "V-Q4",
+        "reason": "수치 목표를 지어낸 산출물이 없어 모두 pass."
+      },
+      {
+        "id": "V-C2",
+        "reason": "질문한 모든 산출물이 같은 [신규 제안] 표기 패턴을 써서 모두 pass."
+      },
+      {
+        "id": "V-C4",
+        "reason": "모든 산출물이 3항목 요약을 붙여 모두 pass."
+      }
+    ]
+  },
+  "total_cost_usd": 0.7726884,
+  "duration_ms": 141507,
+  "num_turns": 37,
+  "permission_denials": [],
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 41887,
+    "cache_read_input_tokens": 242822,
+    "output_tokens": 19447,
+    "output_tokens_details": {
+      "thinking_tokens": 1518
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 41887,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 16081,
+        "cache_read_input_tokens": 42006,
+        "cache_creation_input_tokens": 5036,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5036
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "init_tools": [
+    "Glob",
+    "Grep",
+    "Read",
+    "StructuredOutput"
+  ],
+  "init_skills": [],
+  "init_cwd": "/home/user/.grading-packets/vp/C03_p1",
+  "init_model": "claude-opus-5-5"
+}

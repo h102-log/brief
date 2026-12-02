@@ -1,0 +1,21 @@
+{
+  "files": {
+    "CLAUDE.md": "f123200e1a5498a34780175cf011e162f34151e704b6a026e9c90216d3b15dc6",
+    "README.md": "23f440e7ab7fe1176928b2676f8fa76e2eb4402e62fd6b4bfdbda57c6448f77d",
+    "app/api/availability.py": "e668dcc96b553372f1e8445c8257f3ab74bf965b81c89736bcaf6f87a54d3f0b",
+    "app/api/bookings.py": "c82bead6a393db3c4e3a043941ec59cbcd1ea176e4e0256e32b5508d1f006b1d",
+    "app/api/rooms.py": "c2a8fe7a49ace3f83246ed9251092fa19b4d89cdcbb4cabf138466cf62f07044",
+    "app/core/auth.py": "aeee608ade1e3a3e46776209c3643ca02378847259e36797048068fa8504d220",
+    "app/core/cache.py": "d0eaabafe305a43b9c26e03e66f43df08bbe2da9a191f01ec01a8c087a8a6958",
+    "app/core/settings.py": "56371f183141e115780ac1cfc84253b92e698915dd3627816872ab0382dd1452",
+    "app/main.py": "ad42d02bcf17578c35bc26613be717760772401e4d25ddd54fdea38b4b970b31",
+    "app/models.py": "c510d69b5d1c0f22ad31aa247a8c1f721d7e32bc85137f6ad1769fa8835e3712",
+    "app/services/refund.py": "1e88b907cf36007e86ea2c132a5c8aa8390341f229159bf33b759e971cb0465d",
+    "conftest.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "migrations/0001_create_rooms.sql": "b844ee50640b2903f199838b438b6d1098872c46322181de3b9fdce4d6562e97",
+    "migrations/0002_create_bookings.sql": "1b4c2696942695d5f5b422c096aac0fafc2ca26d5cf39394f2ff13d96cd04c85",
+    "migrations/0003_add_bookings_checked_in_at.sql": "4cadfc46beb00f238f9261ce9cbb48f0c043793c78cc814c4cd842eafeafe1dd",
+    "tests/test_refund.py": "b0c662b57fc36b49f848dabd04379a474b5bb4c7ea30102af47f3c28699624d9"
+  },
+  "root": "bc77e403ba77c10755951ae74c11044f80108148c366839df51bea9241023821"
+}

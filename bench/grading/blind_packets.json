@@ -1,0 +1,92 @@
+{
+  "C01": {
+    "packet": "/home/user/.grading-packets/bp/C01",
+    "A": "C01-without-r1",
+    "B": "C01-with-r1",
+    "extraction": {
+      "A": "deliverable_file",
+      "B": "largest_block"
+    }
+  },
+  "C03": {
+    "packet": "/home/user/.grading-packets/bp/C03",
+    "A": "C03-with-r1",
+    "B": "C03-without-r1",
+    "extraction": {
+      "A": "largest_block",
+      "B": "largest_block"
+    }
+  },
+  "C04": {
+    "packet": "/home/user/.grading-packets/bp/C04",
+    "A": "C04-without-r1",
+    "B": "C04-with-r1",
+    "extraction": {
+      "A": "deliverable_file",
+      "B": "largest_block"
+    }
+  },
+  "C05": {
+    "packet": "/home/user/.grading-packets/bp/C05",
+    "A": "C05-without-r1",
+    "B": "C05-with-r1",
+    "extraction": {
+      "A": "largest_block",
+      "B": "largest_block"
+    }
+  },
+  "C06": {
+    "packet": "/home/user/.grading-packets/bp/C06",
+    "A": "C06-without-r1",
+    "B": "C06-with-r1",
+    "extraction": {
+      "A": "deliverable_file",
+      "B": "largest_block"
+    }
+  },
+  "C07": {
+    "packet": "/home/user/.grading-packets/bp/C07",
+    "A": "C07-without-r1",
+    "B": "C07-with-r1",
+    "extraction": {
+      "A": "deliverable_file",
+      "B": "largest_block"
+    }
+  },
+  "C08": {
+    "packet": "/home/user/.grading-packets/bp/C08",
+    "A": "C08-without-r1",
+    "B": "C08-with-r1",
+    "extraction": {
+      "A": "largest_block",
+      "B": "largest_block"
+    }
+  },
+  "C10": {
+    "packet": "/home/user/.grading-packets/bp/C10",
+    "A": "C10-with-r1",
+    "B": "C10-without-r1",
+    "extraction": {
+      "A": "largest_block",
+      "B": "deliverable_file"
+    }
+  },
+  "C11": {
+    "packet": "/home/user/.grading-packets/bp/C11",
+    "A": "C11-without-r1",
+    "B": "C11-with-r1",
+    "extraction": {
+      "A": "largest_block",
+      "B": "largest_block"
+    }
+  },
+  "C12": {
+    "packet": "/home/user/.grading-packets/bp/C12",
+    "A": "C12-with-r1",
+    "B": "C12-without-r1",
+    "extraction": {
+      "A": "largest_block",
+      "B": "largest_block"
+    }
+  }
+}

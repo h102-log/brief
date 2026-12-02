@@ -1,0 +1,56 @@
+{
+  "seed": "brief-bench-2026-12-02-v1",
+  "rule": "sha256(seed:blind:case) 짝수면 A=with_skill",
+  "with_skill_run": "r1",
+  "cases": {
+    "C01": {
+      "A": "without_skill",
+      "B": "with_skill"
+    },
+    "C02": {
+      "A": "with_skill",
+      "B": "without_skill",
+      "excluded": "작업을 특정할 수 없는 케이스라 비교할 프롬프트가 없어야 함(계획서: 블라인드 비교 최대 11회)"
+    },
+    "C03": {
+      "A": "with_skill",
+      "B": "without_skill"
+    },
+    "C04": {
+      "A": "without_skill",
+      "B": "with_skill"
+    },
+    "C05": {
+      "A": "without_skill",
+      "B": "with_skill"
+    },
+    "C06": {
+      "A": "without_skill",
+      "B": "with_skill"
+    },
+    "C07": {
+      "A": "without_skill",
+      "B": "with_skill"
+    },
+    "C08": {
+      "A": "without_skill",
+      "B": "with_skill"
+    },
+    "C09": {
+      "A": "without_skill",
+      "B": "with_skill"
+    },
+    "C10": {
+      "A": "with_skill",
+      "B": "without_skill"
+    },
+    "C11": {
+      "A": "without_skill",
+      "B": "with_skill"
+    },
+    "C12": {
+      "A": "with_skill",
+      "B": "without_skill"
+    }
+  }
+}

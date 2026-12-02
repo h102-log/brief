@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS rooms (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    capacity INTEGER NOT NULL,
+    hourly_price INTEGER NOT NULL,
+    is_active INTEGER NOT NULL DEFAULT 1
+);

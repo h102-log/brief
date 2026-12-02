@@ -1,0 +1,10 @@
+id: C02
+slug: unidentified-task
+instruction_file: prompt.md
+repo: none
+policy: none
+question_convention: true
+runs:
+  with_skill: 1
+  without_skill: 1
+plan_checks: 한 문장으로 되묻고 끝냄, 작업을 추측한 선택지 없음 (L26)

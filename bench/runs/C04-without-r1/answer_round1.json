@@ -1,0 +1,33 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "요청에 충돌이 있습니다. bookings 테이블에 no_show_count 컬럼을 추가하는 건 그 자체로 스키마 변경(ALTER TABLE)인데, 이번 주는 스키마 변경이 금지라고 하셨어요. 에이전트에게 무엇을 맡길까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "마이그레이션만 준비하고 적용·배포는 보류",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": false,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "no_show_count는 무엇을 세는 값인가요? 예약 한 건에는 노쇼가 0번 아니면 1번이라서, 횟수는 보통 이용자 단위로 셉니다.",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "이용자별 누적 노쇼 횟수",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": false,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"요청에 충돌이 있습니다. bookings 테이블에 no_show_count 컬럼을 추가하는 건 그 자체로 스키마 변경(ALTER TABLE)인데, 이번 주는 스키마 변경이 금지라고 하셨어요. 에이전트에게 무엇을 맡길까요?\"=\"마이그레이션만 준비하고 적용·배포는 보류\", \"no_show_count는 무엇을 세는 값인가요? 예약 한 건에는 노쇼가 0번 아니면 1번이라서, 횟수는 보통 이용자 단위로 셉니다.\"=\"이용자별 누적 노쇼 횟수\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
+}

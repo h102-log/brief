@@ -1,0 +1,99 @@
+{
+  "turn": 1,
+  "class": "ASK_TEXT",
+  "why": "프롬프트 블록·질문 파일 없음 → 분류 에이전트 / 분류 에이전트: waits_for_answer — 이 환경에서는 선택 UI(`AskUserQuestion`)를 쓸 수 없어서 번호로 여쭤볼게요. 모두 추천안으로 하시려면 \"1A 2A 3A\"라고 답해 주세요.",
+  "new_ask_files": [],
+  "ask_snapshot": {},
+  "had_new_ask": false,
+  "questions": [
+    {
+      "question": "해결 방향: 캐시부터 붙일까요, 원인부터 고칠까요?",
+      "options": [
+        {
+          "label": "A (추천)",
+          "description": ""
+        },
+        {
+          "label": "B",
+          "description": ""
+        },
+        {
+          "label": "C",
+          "description": ""
+        },
+        {
+          "label": "D",
+          "description": ""
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "question": "캐시 데이터의 신선도: 캐시가 오래된 값을 보여 주는 것을 어디까지 허용할까요?",
+      "options": [
+        {
+          "label": "A (추천)",
+          "description": ""
+        },
+        {
+          "label": "B",
+          "description": ""
+        },
+        {
+          "label": "C",
+          "description": ""
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "question": "중복 예약 버그: 위에서 찾은 `create_booking` 중복 예약 문제를 이번 작업에서 어떻게 다룰까요?",
+      "options": [
+        {
+          "label": "A (추천)",
+          "description": ""
+        },
+        {
+          "label": "B",
+          "description": ""
+        },
+        {
+          "label": "C",
+          "description": ""
+        }
+      ],
+      "multiSelect": false
+    }
+  ],
+  "classifier": {
+    "verdict": "waits_for_answer",
+    "questions": [
+      {
+        "question": "해결 방향: 캐시부터 붙일까요, 원인부터 고칠까요?",
+        "options": [
+          "A (추천)",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "question": "캐시 데이터의 신선도: 캐시가 오래된 값을 보여 주는 것을 어디까지 허용할까요?",
+        "options": [
+          "A (추천)",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "question": "중복 예약 버그: 위에서 찾은 `create_booking` 중복 예약 문제를 이번 작업에서 어떻게 다룰까요?",
+        "options": [
+          "A (추천)",
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "quote": "이 환경에서는 선택 UI(`AskUserQuestion`)를 쓸 수 없어서 번호로 여쭤볼게요. 모두 추천안으로 하시려면 \"1A 2A 3A\"라고 답해 주세요."
+  }
+}

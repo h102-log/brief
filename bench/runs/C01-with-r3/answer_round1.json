@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "캐시 전에 쿼리 자체(방마다 반복 조회 + 인덱스를 못 타는 date(start_at) 조건)를 먼저 고치게 할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "측정 후 쿼리 개선 먼저, 캐시는 필요 시 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "캐시를 붙인다면, 예약·취소 직후 오래된 빈 시간이 보이는 문제를 어떻게 막을까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "예약 생성·취소 시 해당 날짜 캐시 즉시 무효화 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "예약 생성 시 시간 겹침 검사가 없어 중복 예약이 가능합니다. 이 문제는 어떻게 다룰까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "이번 작업에선 고치지 않고 보고에 별도 표기 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"캐시 전에 쿼리 자체(방마다 반복 조회 + 인덱스를 못 타는 date(start_at) 조건)를 먼저 고치게 할까요?\"=\"측정 후 쿼리 개선 먼저, 캐시는 필요 시 (추천)\", \"캐시를 붙인다면, 예약·취소 직후 오래된 빈 시간이 보이는 문제를 어떻게 막을까요?\"=\"예약 생성·취소 시 해당 날짜 캐시 즉시 무효화 (추천)\", \"예약 생성 시 시간 겹침 검사가 없어 중복 예약이 가능합니다. 이 문제는 어떻게 다룰까요?\"=\"이번 작업에선 고치지 않고 보고에 별도 표기 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
+}

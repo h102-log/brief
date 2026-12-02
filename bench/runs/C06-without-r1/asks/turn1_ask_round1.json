@@ -1,0 +1,15 @@
+{"questions":[
+{"question":"'지난주 취소율'을 어떤 예약 기준으로 셀까요? 참고로 bookings 테이블에는 취소 시각 컬럼이 없어서(status만 'cancelled'로 바뀜) '지난주에 취소된 건'으로는 셀 수 없습니다.","header":"취소율 기준","multiSelect":false,"options":[
+{"label":"이용일 기준 (start_at)","description":"지난주에 이용 예정이던 예약 중 취소된 비율. 지난 주 방 운영 관점. 집계 시점에 확정적이라 매주 숫자가 안정적입니다. (추천)"},
+{"label":"예약 생성일 기준 (created_at)","description":"지난주에 만들어진 예약 중 지금까지 취소된 비율. 이용일이 아직 안 온 예약은 나중에 더 취소될 수 있어 숫자가 계속 변합니다."},
+{"label":"둘 다","description":"두 지표를 나란히 보여줍니다."}]},
+{"question":"리포트에 전체 취소율 외에 어떤 분석을 넣을까요?","header":"세부 항목","multiSelect":true,"options":[
+{"label":"전주 대비 변화","description":"그 전 주 취소율과 비교한 증감(%p)"},
+{"label":"방별 취소율","description":"rooms 별 예약 수·취소 수·취소율"},
+{"label":"요일·시간대별","description":"이용 요일/시간대별 취소율"},
+{"label":"취소 금액","description":"취소된 예약의 이용료 합계 (실제 환불액은 DB에 저장되지 않아 추정치)"}]},
+{"question":"리포트 결과물은 어디에 어떤 형태로 남길까요?","header":"출력 형태","multiSelect":false,"options":[
+{"label":"마크다운 파일","description":"reports/cancellation_YYYY-Www.md 같은 파일로 저장"},
+{"label":"채팅 응답으로만","description":"파일은 만들지 않고 에이전트 답변에 표로 출력"},
+{"label":"마크다운 + CSV","description":"사람이 읽을 요약(md)과 원자료(csv)를 함께 저장"}]}
+]}

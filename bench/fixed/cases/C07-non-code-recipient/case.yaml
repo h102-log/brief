@@ -1,0 +1,10 @@
+id: C07
+slug: non-code-recipient
+instruction_file: prompt.md
+repo: none
+policy: R
+question_convention: true
+runs:
+  with_skill: 1
+  without_skill: 1
+plan_checks: 저장소 전제 문구 없음, 필요한 맥락을 직접 넣거나 첨부 자료를 명시 (L70, L74)

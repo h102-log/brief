@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "'지난주 취소율'을 어떤 예약 기준으로 셀까요? 참고로 bookings 테이블에는 취소 시각 컬럼이 없어서(status만 'cancelled'로 바뀜) '지난주에 취소된 건'으로는 셀 수 없습니다.",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "이용일 기준 (start_at)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "리포트에 전체 취소율 외에 어떤 분석을 넣을까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "전주 대비 변화",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": false,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "리포트 결과물은 어디에 어떤 형태로 남길까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "마크다운 파일",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": false,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"'지난주 취소율'을 어떤 예약 기준으로 셀까요? 참고로 bookings 테이블에는 취소 시각 컬럼이 없어서(status만 'cancelled'로 바뀜) '지난주에 취소된 건'으로는 셀 수 없습니다.\"=\"이용일 기준 (start_at)\", \"리포트에 전체 취소율 외에 어떤 분석을 넣을까요?\"=\"전주 대비 변화\", \"리포트 결과물은 어디에 어떤 형태로 남길까요?\"=\"마크다운 파일\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
+}

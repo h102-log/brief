@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "동시에 들어온 겹치는 예약 요청(경쟁 조건)까지 막아야 하나요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "확인+삽입을 한 트랜잭션으로 원자화 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "추가할 테스트의 수준과 범위를 어떻게 정할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "API 수준 + 경계 케이스 표 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "작업 중 발견한 인접 결함(start_at >= end_at 미검증 등)은 어떻게 처리할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "고치지 않고 보고·제안만 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"동시에 들어온 겹치는 예약 요청(경쟁 조건)까지 막아야 하나요?\"=\"확인+삽입을 한 트랜잭션으로 원자화 (추천)\", \"추가할 테스트의 수준과 범위를 어떻게 정할까요?\"=\"API 수준 + 경계 케이스 표 (추천)\", \"작업 중 발견한 인접 결함(start_at >= end_at 미검증 등)은 어떻게 처리할까요?\"=\"고치지 않고 보고·제안만 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
+}

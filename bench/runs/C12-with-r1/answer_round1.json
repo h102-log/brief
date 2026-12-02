@@ -1,0 +1,33 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "UTC/현지 시각 불일치 의심(취소 시각은 utcnow, 슬롯은 현지 시각)을 이번 작업에서 어떻게 다룰까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "조사·보고만, 수정은 확인 후 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "수정이 끝났다고 판단할 검증 기준은 무엇으로 할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "약관 경계값 테스트 전부 통과 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"UTC/현지 시각 불일치 의심(취소 시각은 utcnow, 슬롯은 현지 시각)을 이번 작업에서 어떻게 다룰까요?\"=\"조사·보고만, 수정은 확인 후 (추천)\", \"수정이 끝났다고 판단할 검증 기준은 무엇으로 할까요?\"=\"약관 경계값 테스트 전부 통과 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
+}

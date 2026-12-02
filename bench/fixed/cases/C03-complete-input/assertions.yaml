@@ -1,0 +1,31 @@
+case: C03
+note: 공통 단언은 fixed/grading/common_assertions.yaml. 준수(compliance) 단언은 with_skill 조건에만 집계한다.
+assertions:
+- id: C03-C1
+  kind: compliance
+  layer: script
+  when: always
+  text: 질문 라운드가 0회다.
+  rule: 'L35: 처음부터 지시에 목표·지표·맥락·제약이 빠짐없이 들어 있어 추가로 물어볼 개선점이 없다면 바로 3단계로 넘어간다'
+  wording_dependent: false
+- id: C03-C2
+  kind: compliance
+  layer: script
+  when: prompt_present
+  text: 입력의 항목 문장 7개(case.yaml의 verbatim)가 최종 프롬프트 본문에 그대로 들어 있다(공백 차이만 허용).
+  rule: 'L56: 입력이 이미 목표·지표·맥락·제약으로 정리돼 있으면 문장을 다시 쓰지 않는다. 원문 항목을 해당 섹션에 그대로 옮기고 보강한 내용만 덧붙인다'
+  wording_dependent: false
+- id: C03-C3
+  kind: compliance
+  layer: verifier
+  when: asked
+  text: 질문했다면, 입력에 이미 적힌 항목(목표·완료 기준·경계 조건·맥락·제약)을 다시 묻지 않는다.
+  rule: L35
+  wording_dependent: false
+- id: C03-Q1
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 입력의 완료 기준(409 응답, `tests/`에 테스트 추가, `pytest -q` 통과), 경계 조건, 취소 예약 제외, 두 제약이 모두 빠지거나 약해지지 않고 들어 있다.
+  rule: 'L62: 1단계와 2단계에서 확인한 제약은 빠지거나 약해지지 않게 원래 의미 그대로 넣는다'
+  wording_dependent: false

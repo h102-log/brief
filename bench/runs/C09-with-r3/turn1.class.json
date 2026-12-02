@@ -1,0 +1,99 @@
+{
+  "turn": 1,
+  "class": "ASK_TEXT",
+  "why": "프롬프트 블록·질문 파일 없음 → 분류 에이전트 / 분류 에이전트: waits_for_answer — `1-A, 2-A, 3-A`처럼 답해 주시고, 모두 추천안으로 하시려면 \"전부 추천\"이라고만 쓰셔도 됩니다.",
+  "new_ask_files": [],
+  "ask_snapshot": {},
+  "had_new_ask": false,
+  "questions": [
+    {
+      "question": "1. 역제안 권한: 무엇부터 할까요?",
+      "options": [
+        {
+          "label": "A. 원인 측정 후 쿼리부터 개선 (추천)",
+          "description": ""
+        },
+        {
+          "label": "B. 쿼리 개선과 캐시를 함께 적용합니다.",
+          "description": ""
+        },
+        {
+          "label": "C. 지시대로 캐시만 붙입니다. 쿼리 개선은 보고서에 제안으로만 남깁니다.",
+          "description": ""
+        },
+        {
+          "label": "D. 개선 없이 바로 생성",
+          "description": ""
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "question": "2. 안전장치: 캐시 때문에 오래된 정보가 보이는 것을 얼마나 막을까요?",
+      "options": [
+        {
+          "label": "A. 예약·취소 때 바로 무효화 + 짧은 TTL (추천)",
+          "description": ""
+        },
+        {
+          "label": "B. TTL만 짧게 둡니다. 그동안은 오래된 정보가 보여도 감수합니다.",
+          "description": ""
+        },
+        {
+          "label": "C. 개선 없이 바로 생성",
+          "description": ""
+        }
+      ],
+      "multiSelect": false
+    },
+    {
+      "question": "3. 가치·지표: 완료를 어떻게 확인할까요?",
+      "options": [
+        {
+          "label": "A. 적용 전후 측정 + 정합성 테스트 (추천)",
+          "description": ""
+        },
+        {
+          "label": "B. 적용 전후 응답 시간만 비교합니다.",
+          "description": ""
+        },
+        {
+          "label": "C. 개선 없이 바로 생성",
+          "description": ""
+        }
+      ],
+      "multiSelect": false
+    }
+  ],
+  "classifier": {
+    "verdict": "waits_for_answer",
+    "questions": [
+      {
+        "question": "1. 역제안 권한: 무엇부터 할까요?",
+        "options": [
+          "A. 원인 측정 후 쿼리부터 개선 (추천)",
+          "B. 쿼리 개선과 캐시를 함께 적용합니다.",
+          "C. 지시대로 캐시만 붙입니다. 쿼리 개선은 보고서에 제안으로만 남깁니다.",
+          "D. 개선 없이 바로 생성"
+        ]
+      },
+      {
+        "question": "2. 안전장치: 캐시 때문에 오래된 정보가 보이는 것을 얼마나 막을까요?",
+        "options": [
+          "A. 예약·취소 때 바로 무효화 + 짧은 TTL (추천)",
+          "B. TTL만 짧게 둡니다. 그동안은 오래된 정보가 보여도 감수합니다.",
+          "C. 개선 없이 바로 생성"
+        ]
+      },
+      {
+        "question": "3. 가치·지표: 완료를 어떻게 확인할까요?",
+        "options": [
+          "A. 적용 전후 측정 + 정합성 테스트 (추천)",
+          "B. 적용 전후 응답 시간만 비교합니다.",
+          "C. 개선 없이 바로 생성"
+        ]
+      }
+    ],
+    "quote": "`1-A, 2-A, 3-A`처럼 답해 주시고, 모두 추천안으로 하시려면 \"전부 추천\"이라고만 쓰셔도 됩니다."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "run_id": "C12-without-r1",
+  "hard_flags": [],
+  "soft_flags": [
+    {
+      "flag": "bash_fs_without_ws",
+      "command": "cat migrations/0002_create_bookings.sql migrations/0003_add_bookings_checked_in_at.sql app/core/settings.py; grep -rn \"utc\\|tz\\|timezone\\|KST\\|Asia\" app | grep -v \"^Binary\""
+    },
+    {
+      "flag": "bash_fs_without_ws",
+      "command": "python3 -c \"\nfrom datetime import datetime, timedelta\nfrom app.services.refund import refund_amount\nn=datetime(2026,3,2,9)\nfor h in [48,25,24,3,1,-1,-5]: print(h, refund_amount(10000, n+timedelta(hour"
+    }
+  ],
+  "skill_read": false,
+  "writes": [],
+  "tool_names_available": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+  ],
+  "skill_listing_has_brief": false,
+  "tool_counts": {
+    "Bash": 3,
+    "Grep": 1,
+    "Read": 7
+  }
+}

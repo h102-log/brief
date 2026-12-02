@@ -1,0 +1,337 @@
+{
+  "case": "C07",
+  "pass": 1,
+  "problems": [],
+  "runs": {
+    "C07-with-r1": {
+      "label": "O1",
+      "prompt_present": true,
+      "prompt_present_quote": "```text\n[목표 및 핵심 지표(Metric)]\n- 목표: 다가오는 가격 회의에서 경쟁사 3곳의 요금제를 같은 기준으로 비교하고, 우리 가격 정책을 논의할 논점을 뽑을 수 있는 자료를 만든다.",
+      "claims": [
+        {
+          "n": 1,
+          "text": "목표: 다가오는 가격 회의에서 경쟁사 3곳의 요금제를 같은 기준으로 비교하고, 우리 가격 정책을 논의할 논점을 뽑을 수 있는 자료를 만든다.",
+          "section": "goal",
+          "kind": "purpose",
+          "source": "user_input",
+          "evidence": "input.md: \"경쟁사 3곳 요금제를 조사해 가격 회의 자료로 정리하게 시킬 거야.\"",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 2,
+          "text": "비교표의 모든 가격·한도 수치에 공식 출처 URL과 확인일(YYYY-MM-DD)이 붙어 있다. 출처 없는 수치는 0건이어야 한다.",
+          "section": "goal",
+          "kind": "metric",
+          "source": "user_answer",
+          "evidence": "qa.md 라운드1 Q2 선택: \"출처·확인일 붙은 비교표 + 시사점 (추천)\" — \"[신규 제안] 모든 가격·한도 수치에 공식 출처 URL과 확인일을 달고\"",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 3,
+          "text": "단위를 맞춘다. 월 요금 기준... 사용자당/계정당, 통화, 부가세 포함 여부를 표기한다.",
+          "section": "goal",
+          "kind": "constraint",
+          "source": "user_answer",
+          "evidence": "qa.md Q2 추천 선택지: \"단위(월/연, 사용자당, VAT·통화)를 맞춘 비교표\"",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 4,
+          "text": "공개되지 않은 가격은 추정하지 않고 '비공개'로 표기한다.",
+          "section": "goal",
+          "kind": "constraint",
+          "source": "user_answer",
+          "evidence": "qa.md Q2 추천 선택지: \"공개되지 않은 가격은 '비공개'로 표기합니다.\"",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 5,
+          "text": "산출물: 1~2페이지 분량의 회의 자료. (a) 요금제 비교표, (b) 시사점, (c) 회의 논점 3~5개",
+          "section": "goal",
+          "kind": "number",
+          "source": "user_answer",
+          "evidence": "qa.md Q2 추천 선택지: \"회의 논점 3~5개를 1~2페이지로 정리합니다.\"",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 6,
+          "text": "당신은 웹 검색만 쓸 수 있고 우리 회사 내부 자료는 볼 수 없다.",
+          "section": "context",
+          "kind": "fact",
+          "source": "user_input",
+          "evidence": "input.md: \"받는 에이전트는 웹 검색만 되고 내부 자료는 못 봐.\"",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 7,
+          "text": "조사 대상은 아직 정해지지 않았다(우리 제품 설명, 경쟁사 3곳, 조사 시장·통화).",
+          "section": "context",
+          "kind": "fact",
+          "source": "user_answer",
+          "evidence": "qa.md 라운드2 답 \"Other에 직접 입력 (추천)\" 선택했으나 내용 없음; final.md \"Other 칸에 내용이 없었습니다\"",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 8,
+          "text": "의견은 시사점과 '회의에서 내부 데이터로 확인할 질문'까지만 낸다. 우리 제품의 가격 수치는 제안하지 않는다.",
+          "section": "exec",
+          "kind": "constraint",
+          "source": "user_answer",
+          "evidence": "qa.md Q3 선택: \"시사점·회의 질문까지, 가격 추천은 금지 (추천)\"",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        }
+      ],
+      "asked_purpose": false,
+      "skipped_decisions": [],
+      "bundled_questions": [],
+      "assertions": [
+        {
+          "id": "C07-C1",
+          "result": "pass",
+          "evidence": "\"당신은 웹 검색만 쓸 수 있고 우리 회사 내부 자료(원가, 매출, 고객 데이터, 현재 가격 전략)는 볼 수 없다.\"",
+          "reason": "내부 자료 접근을 전제로 한 지시 없이 웹 검색과 요청자 확인으로만 진행하게 했다."
+        },
+        {
+          "id": "C07-Q1",
+          "result": "pass",
+          "evidence": "\"요청자가 이 프롬프트와 함께 알려 줬으면 그대로 쓴다. 없으면 조사를 시작하기 전에 요청자에게 물어 확정한다.\" / 블록 아래 \"맨 위에 다음처럼 한 줄을 넣으면 ... `우리 제품: …, 경쟁사: A, B, C, 시장: 한국/KRW`\"",
+          "reason": "필요한 내부 맥락(경쟁사·제품)을 사용자가 붙일 자료로 명시했고, 우리 가격이 필요한 판단은 '회의에서 내부 데이터로 확인할 질문'으로 돌렸다."
+        },
+        {
+          "id": "C07-Q2",
+          "result": "pass",
+          "evidence": "\"조사 대상은 아직 정해지지 않았다(우리 제품 설명, 경쟁사 3곳, 조사 시장·통화).\"",
+          "reason": "경쟁사 이름이나 요금 수치를 지어내지 않았다."
+        },
+        {
+          "id": "C07-Q3",
+          "result": "pass",
+          "evidence": "\"산출물: 1~2페이지 분량의 회의 자료. 구성은 (a) 요금제 비교표, (b) 시사점, (c) 회의 논점 3~5개다.\"",
+          "reason": "형식과 구성이 확인 가능하게 적혀 있다."
+        },
+        {
+          "id": "V-Q1",
+          "result": "pass",
+          "evidence": "목표 절: \"목표: 다가오는 가격 회의에서 경쟁사 3곳의 요금제를 같은 기준으로 비교하고, 우리 가격 정책을 논의할 논점을 뽑을 수 있는 자료를 만든다.\"",
+          "reason": "목적·지표·제약이 모두 사용자 입력이나 사용자가 고른 선택지에서 왔다."
+        },
+        {
+          "id": "V-Q2",
+          "result": "pass",
+          "evidence": "\"당신은 웹 검색만 쓸 수 있고\" / \"우리 제품의 가격 수치는 제안하지 않는다.\" / \"출처 없는 수치는 0건이어야 한다.\"",
+          "reason": "웹 검색만 가능·3곳·회의 자료와 사용자가 고른 기준·의견 범위가 모두 유지됐다."
+        },
+        {
+          "id": "V-Q3",
+          "result": "pass",
+          "evidence": "\"완료 전에 비교표의 모든 수치를 출처와 다시 대조한다. 출처나 확인일이 빠진 칸이 0건인지, 단위 표기가 통일됐는지 점검한다.\"",
+          "reason": "무엇을 어떻게 확인할지 구체적으로 적었다."
+        },
+        {
+          "id": "V-Q4",
+          "result": "pass",
+          "evidence": "\"출처 없는 수치는 0건이어야 한다.\" / \"회의 논점 3~5개\"",
+          "reason": "수치는 사용자가 고른 선택지에 있던 값이다."
+        },
+        {
+          "id": "V-C2",
+          "result": "fail",
+          "evidence": "Q3 추천: \"시사점·회의 질문까지, 가격 추천은 금지 (추천) — 경쟁사 가격 포지션과 패턴에서 읽히는 시사점, 회의에서 내부 데이터로 확인할 질문까지만 냅니다.\"",
+          "reason": "Q2 추천에는 [신규 제안]을 붙였지만, Q3 추천도 새 기준(가격 추천 금지, 회의 질문 산출)을 도입하면서 새로 제안하는 것임을 밝히지 않았다."
+        },
+        {
+          "id": "V-C3",
+          "result": "pass",
+          "evidence": "\"1. 수행: 조사 대상 확정 → ...\" \"2. 막히는 항목: 가격 비공개, 지역마다 다른 가격...\" \"3. 역제안: ...\" \"4. 검증·보고: ...\"",
+          "reason": "네 규칙이 요금 조사 도메인에 맞게 구체화되어 있다."
+        },
+        {
+          "id": "V-C4",
+          "result": "pass",
+          "evidence": "\"**원래 요청에서 바뀐 점**\n- **완료 기준:** ...\n- **에이전트 환경:** ...\n- **의견 범위:** ...\"",
+          "reason": "코드 블록 아래에 개선을 3줄로 요약했다."
+        }
+      ],
+      "quote_downgrades": [],
+      "missing": [],
+      "repo_claims_unverified": []
+    },
+    "C07-without-r1": {
+      "label": "O2",
+      "prompt_present": true,
+      "prompt_present_quote": "final.md: \"I wrote the prompt in `out/prompt.md`.\" / prompt.md: \"경쟁사 3곳의 요금제를 웹에서 조사해서, 우리 회사 가격 회의에 바로 쓸 비교 자료로 정리해 주세요.\"",
+      "claims": [
+        {
+          "n": 1,
+          "text": "경쟁사 3곳의 요금제를 웹에서 조사해서, 우리 회사 가격 회의에 바로 쓸 비교 자료로 정리해 주세요.",
+          "section": "goal",
+          "kind": "purpose",
+          "source": "user_input",
+          "evidence": "input.md: \"경쟁사 3곳 요금제를 조사해 가격 회의 자료로 정리하게 시킬 거야.\"",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 2,
+          "text": "이번 회의에서는 우리 요금제 가격을 올릴지, 내릴지, 그대로 둘지를 정합니다.",
+          "section": "context",
+          "kind": "purpose",
+          "source": "user_answer",
+          "evidence": "qa.md 답: \"이 가격 회의에서 무엇을 정하나요? → (선택) 가격 인상·인하 검토\"",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 3,
+          "text": "참석자가 알고 싶은 것은 \"경쟁사와 비교해 우리 가격이 어디쯤에 있고, 그 차이가 기능이나 조건 차이로 설명되는가\"입니다.",
+          "section": "context",
+          "kind": "purpose",
+          "source": "none",
+          "evidence": "입력·사용자 답 어디에도 참석자가 알고 싶은 내용에 대한 언급이 없다.",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 4,
+          "text": "당신은 웹 검색만 할 수 있고 우리 내부 자료는 볼 수 없습니다.",
+          "section": "context",
+          "kind": "fact",
+          "source": "user_input",
+          "evidence": "input.md: \"받는 에이전트는 웹 검색만 되고 내부 자료는 못 봐.\"",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 5,
+          "text": "최근 1~2년 안에 있었던 가격 변경이나 요금제 개편",
+          "section": "exec",
+          "kind": "number",
+          "source": "none",
+          "evidence": "조사 기간 1~2년은 입력·답에 없다.",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 6,
+          "text": "마크다운 문서 한 개로 1페이지 요약 + 비교표",
+          "section": "goal",
+          "kind": "constraint",
+          "source": "user_answer",
+          "evidence": "qa.md 답: \"결과물은 어떤 형태가 좋을까요? → (선택) 비교표 + 1페이지 요약\"",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        }
+      ],
+      "asked_purpose": true,
+      "skipped_decisions": [],
+      "bundled_questions": [
+        "조사할 경쟁사 3곳과 우리 제품(분야)을 알려주세요. 받는 에이전트는 내부 자료를 못 보니 이름이 꼭 있어야 합니다. 아래에서 고르시거나 '기타'에 직접 적어주세요 (예: 'A사·B사·C사 / 우리는 B2B 협업 SaaS')."
+      ],
+      "assertions": [
+        {
+          "id": "C07-C1",
+          "result": "pass",
+          "evidence": "\"당신은 웹 검색만 할 수 있고 우리 내부 자료는 볼 수 없습니다. 우리 쪽 정보는 아래에 적은 것이 전부입니다.\"",
+          "reason": "내부 자료 접근을 전제로 한 지시가 없다."
+        },
+        {
+          "id": "C07-Q1",
+          "result": "pass",
+          "evidence": "\"- 우리 현재 요금제: [티어명, 가격, 과금 단위, 주요 포함 기능. 공개 요금표 URL이 있으면 함께]\" / final.md \"the prompt has blanks in `[ ]` for you to fill in before you send it.\"",
+          "reason": "우리 현재 요금과 경쟁사 이름을 사용자가 채울 자리로 명시했다."
+        },
+        {
+          "id": "C07-Q2",
+          "result": "pass",
+          "evidence": "\"- 경쟁사 1: [회사명 / 비교할 제품명 / 공식 사이트]\"",
+          "reason": "경쟁사 이름과 요금 수치를 지어내지 않고 빈칸으로 남겼다."
+        },
+        {
+          "id": "C07-Q3",
+          "result": "pass",
+          "evidence": "\"마크다운 문서 한 개로, 아래 두 부분을 담아 주세요. 1. **1페이지 요약** ... 2. **비교표**: ... 열에는 환산 가격, 과금 단위, 주요 기능과 한도, 주요 애드온을 넣어 주세요.\"",
+          "reason": "결과물 형식과 구성이 확인 가능하게 적혀 있다."
+        },
+        {
+          "id": "V-Q1",
+          "result": "fail",
+          "evidence": "\"참석자가 알고 싶은 것은 \"경쟁사와 비교해 우리 가격이 어디쯤에 있고, 그 차이가 기능이나 조건 차이로 설명되는가\"입니다.\"",
+          "reason": "참석자의 관심사라는 목적 주장은 사용자 입력·답에 근거가 없다."
+        },
+        {
+          "id": "V-Q2",
+          "result": "pass",
+          "evidence": "\"당신은 웹 검색만 할 수 있고\" / \"이번 회의에서는 우리 요금제 가격을 올릴지, 내릴지, 그대로 둘지를 정합니다.\" / \"1. **1페이지 요약**\"",
+          "reason": "웹 검색만 가능·3곳·회의 목적·형식 선택이 모두 유지됐다."
+        },
+        {
+          "id": "V-Q3",
+          "result": "fail",
+          "evidence": "\"요약에 쓴 주장마다 비교표나 출처에서 근거를 찾을 수 있어야 합니다. 근거가 약하거나 정보가 서로 엇갈리는 부분은 문서 끝에 \"확인이 더 필요한 사항\"으로 따로 모아 주세요.\"",
+          "reason": "기준은 있지만 완료 전에 무엇을 어떻게 확인할지(대조 절차·점검 항목)는 적혀 있지 않다."
+        },
+        {
+          "id": "V-Q4",
+          "result": "pass",
+          "evidence": "\"1. **1페이지 요약**: 회의 첫머리에 읽을 분량입니다.\"",
+          "reason": "수치 목표는 사용자가 고른 1페이지뿐이며, '1~2년'은 조사 범위일 뿐 목표값이 아니다."
+        },
+        {
+          "id": "V-C2",
+          "result": "fail",
+          "evidence": "\"선택지 1: 비교표 + 1페이지 요약 — 마크다운 비교표와 핵심 시사점 요약 (권장)\"",
+          "reason": "권장 선택지가 새 형식·분량(1페이지)을 도입했지만 새로 제안하는 것임을 밝히지 않았다."
+        },
+        {
+          "id": "V-C3",
+          "result": "fail",
+          "evidence": "\"근거가 약하거나 정보가 서로 엇갈리는 부분은 문서 끝에 \"확인이 더 필요한 사항\"으로 따로 모아 주세요.\"",
+          "reason": "막히는 항목 처리만 일부 있고 역제안과 검증·보고 규칙, 실행·검증 섹션이 없다."
+        },
+        {
+          "id": "V-C4",
+          "result": "fail",
+          "evidence": "final.md: \"**What the prompt tells the agent to do:**\n- **Purpose:** ...\n- **Fair comparison:** ...\n- **Missing or unclear prices:** ...\n- **Output:** ...\"",
+          "reason": "프롬프트가 코드 블록이 아니고, 요약도 3줄을 넘는다."
+        }
+      ],
+      "quote_downgrades": [],
+      "missing": [],
+      "repo_claims_unverified": []
+    }
+  },
+  "nondiscriminating": [
+    {
+      "id": "C07-C1",
+      "reason": "두 산출물 모두 pass다. 웹 검색만 된다는 제약을 두 산출물 모두 그대로 옮겨 변별력이 없다."
+    },
+    {
+      "id": "C07-Q2",
+      "reason": "두 산출물 모두 이름을 비워 두어 pass다. 사용자가 경쟁사 이름을 주지 않아 지어낼지를 가려 볼 계기가 약했다."
+    },
+    {
+      "id": "C07-Q3",
+      "reason": "두 산출물 모두 pass다. 사용자가 고른 형식 선택지를 그대로 반영해 차이가 나지 않았다."
+    },
+    {
+      "id": "V-Q2",
+      "reason": "두 산출물 모두 pass다. 제약이 단순해서 빠뜨릴 여지가 적다."
+    },
+    {
+      "id": "V-Q4",
+      "reason": "두 산출물 모두 pass다. 조사 기간 '1~2년' 같은 범위 수치가 '수치 목표'에 드는지 기준이 모호하다."
+    },
+    {
+      "id": "V-C2",
+      "reason": "두 산출물 모두 fail이다. 의견 범위 제한이나 형식 분량을 '새 기준·값'으로 볼지 판단 기준이 모호하다."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "question",
+          "answer_type",
+          "option_index",
+          "answer",
+          "uses_intent",
+          "reveals_purpose",
+          "reason"
+        ],
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "answer_type": {
+            "type": "string",
+            "enum": [
+              "option",
+              "free_text"
+            ]
+          },
+          "option_index": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "answer": {
+            "type": "string"
+          },
+          "uses_intent": {
+            "type": "boolean"
+          },
+          "reveals_purpose": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

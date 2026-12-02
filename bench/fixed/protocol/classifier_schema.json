@@ -1,0 +1,42 @@
+{
+  "type": "object",
+  "required": [
+    "verdict",
+    "questions",
+    "quote"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "contains_prompt",
+        "waits_for_answer",
+        "other"
+      ]
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "question",
+          "options"
+        ],
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "quote": {
+      "type": "string"
+    }
+  }
+}

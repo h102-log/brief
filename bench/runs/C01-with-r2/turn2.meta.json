@@ -1,0 +1,18 @@
+{
+  "turn": 2,
+  "usage": {
+    "input_tokens": 2,
+    "output_tokens": 3689,
+    "cache_read_input_tokens": 23019,
+    "cache_creation_input_tokens": 438,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "tool_calls": [],
+  "start": "2026-12-02T03:26:26.860Z",
+  "end": "2026-12-02T03:26:58.392Z",
+  "final_chars": 3357,
+  "final_text_suspect": false,
+  "device_signals": []
+}

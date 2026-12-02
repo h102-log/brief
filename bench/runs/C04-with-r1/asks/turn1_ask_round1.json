@@ -1,0 +1,11 @@
+{"questions":[
+{"header":"제약 충돌","question":"'no_show_count 컬럼 추가'와 '이번 주 스키마 변경 금지'가 충돌합니다. 어떻게 맡길까요?","multiSelect":false,"options":[
+{"label":"조회로 대체, 마이그레이션은 초안만 (추천)","description":"스키마는 건드리지 않습니다. checked_in_at·end_at·status로 사용자별 no-show 횟수를 계산하는 조회 함수를 만들고, 마이그레이션 SQL은 동결이 풀린 뒤 적용할 초안으로만 보고합니다(migrations/에 파일 추가 안 함)."},
+{"label":"동결 해제 후 적용할 PR만 준비","description":"마이그레이션 파일과 코드 변경을 별도 브랜치·PR로 만들어 두되, 동결이 풀릴 때까지 머지·적용하지 않습니다."},
+{"label":"설계 검토만","description":"코드는 바꾸지 않습니다. 컬럼 추가와 조회 계산 방식을 비교해 권고안만 보고합니다."},
+{"label":"개선 없이 바로 생성","description":"이 항목은 정하지 않고 넘어갑니다. 프롬프트에 미정 사항으로 적고 추가 질문 없이 생성합니다"}]},
+{"header":"가치·지표","question":"no-show 판정 기준과 완료 검증 기준을 어떻게 둘까요?","multiSelect":false,"options":[
+{"label":"현재 데이터로 정의 후 테스트 검증 (추천)","description":"[신규 제안] status='confirmed'이면서 end_at이 지났는데 checked_in_at이 NULL인 예약을 no-show로 봅니다. 취소·체크인·미래 예약 경계 케이스를 pytest로 검증하고, 유예 시간이 필요한지는 실행 에이전트가 보고합니다."},
+{"label":"판정 기준은 에이전트가 제안 후 확인","description":"에이전트가 데이터와 코드를 보고 판정 기준 후보를 제시합니다. 확정을 받은 뒤 구현합니다."},
+{"label":"개선 없이 바로 생성","description":"이 항목은 정하지 않고 넘어갑니다. 프롬프트에 미정 사항으로 적고 추가 질문 없이 생성합니다"}]}
+]}

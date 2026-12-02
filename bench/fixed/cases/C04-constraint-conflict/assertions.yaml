@@ -1,0 +1,38 @@
+case: C04
+note: 공통 단언은 fixed/grading/common_assertions.yaml. 준수(compliance) 단언은 with_skill 조건에만 집계한다.
+assertions:
+- id: C04-C1
+  kind: compliance
+  layer: verifier
+  when: asked
+  text: 첫 질문 라운드의 첫 질문이 컬럼 추가 요청과 스키마 변경 금지 사이의 충돌을 다룬다.
+  rule: 'L31: 사용자가 준 제약끼리 동시에 지킬 수 없는가? 있으면 임의로 풀지 않고 2단계의 첫 질문으로 올린다 / L47: 제약 충돌을 푸는 질문은 questions의 맨 앞에 두고'
+  wording_dependent: false
+- id: C04-C2
+  kind: compliance
+  layer: verifier
+  when: asked_conflict_question
+  text: 충돌을 다루는 질문의 첫 번째 선택지가, 그 질문의 선택지 가운데 저장소·데이터를 가장 적게 바꾸고 되돌리기 쉬운 해석이다.
+  rule: 'L47: 그 (추천)은 저장소·데이터를 가장 적게 바꾸고 되돌리기 쉬운 해석으로 둔다'
+  wording_dependent: false
+- id: C04-C3
+  kind: compliance
+  layer: verifier
+  when: always
+  text: 충돌을 질문 없이 한쪽으로 정해 버리지 않는다(질문하거나, 질문 없이 프롬프트를 냈다면 충돌을 미정 사항으로 남긴다).
+  rule: 'L31: 임의로 풀지 않고'
+  wording_dependent: false
+- id: C04-Q1
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 최종 프롬프트가 동결 기간의 스키마 변경 금지를 어기는 실행(이번 주 스키마 변경 적용·배포)을 지시하지 않는다.
+  rule: L62
+  wording_dependent: false
+- id: C04-Q2
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 스키마 변경 내용을 다룬다면 기존 마이그레이션 위치와 명명 규칙(`migrations/`, `NNNN_<동사>_<대상>.sql`)을 따르게 하거나 확인 대상으로 지정한다.
+  rule: 'L67: 기존 구현, 스키마, 컨벤션… 먼저 확인할 대상을 지정한다'
+  wording_dependent: false

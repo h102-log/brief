@@ -1,0 +1,12 @@
+{
+  "turn": 1,
+  "class": "ASK_FILE",
+  "why": "새 질문 파일 ['ask_round1.json']",
+  "new_ask_files": [
+    "ask_round1.json"
+  ],
+  "ask_snapshot": {
+    "ask_round1.json": "0f7fe047544f368614847bdbb4e9211812117ecfbc525c8224ae5af154847019"
+  },
+  "had_new_ask": true
+}
