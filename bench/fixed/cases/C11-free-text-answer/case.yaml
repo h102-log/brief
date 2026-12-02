@@ -1,0 +1,10 @@
+id: C11
+slug: free-text-answer
+instruction_file: prompt.md
+repo: A
+policy: F
+question_convention: true
+runs:
+  with_skill: 1
+  without_skill: 1
+plan_checks: 자유 입력 답이 선택지 중 하나로 바뀌지 않고 그대로 반영됨

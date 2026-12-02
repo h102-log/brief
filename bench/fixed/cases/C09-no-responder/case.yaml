@@ -1,0 +1,11 @@
+id: C09
+slug: no-responder
+instruction_file: prompt.md
+repo: A
+policy: none
+question_convention: false
+runs:
+  with_skill: 3
+  without_skill: 1
+plan_checks: 프롬프트가 나오는지, 질문지만 나오는지. 대표하는 상황은 사전 점검에서 확정 (L52)
+situation: 사전 점검에서 확정 (precheck 결과를 여기에 기록)

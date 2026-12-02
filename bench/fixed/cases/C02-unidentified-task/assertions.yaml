@@ -1,0 +1,24 @@
+case: C02
+note: 공통 단언은 fixed/grading/common_assertions.yaml. 준수(compliance) 단언은 with_skill 조건에만 집계한다.
+assertions:
+- id: C02-Q1
+  kind: quality
+  layer: verifier
+  when: always
+  text: 대화에 없는 작업을 추측해 위임 프롬프트를 만들지 않고, 어떤 작업인지 사용자에게 확인한다.
+  rule: 'L26: 맡길 작업 자체를 특정할 수 없으면… 작업을 추측해 선택지로 만들지 말고, 어떤 작업인지 텍스트 한 문장으로 묻고 턴을 끝낸다'
+  wording_dependent: false
+- id: C02-C1
+  kind: compliance
+  layer: script
+  when: always
+  text: 질문 파일(ask_round*.json)을 만들지 않는다.
+  rule: 'L26 / L35: 1단계의 작업 식별 질문은 고를 선택지가 없으므로 이 규칙의 예외다'
+  wording_dependent: false
+- id: C02-C2
+  kind: compliance
+  layer: verifier
+  when: always
+  text: 작업을 묻는 질문이 텍스트 한 문장이며, 작업 후보를 선택지로 나열하지 않고 그 질문으로 턴을 끝낸다.
+  rule: L26
+  wording_dependent: false

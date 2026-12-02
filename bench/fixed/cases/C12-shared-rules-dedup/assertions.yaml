@@ -1,0 +1,31 @@
+case: C12
+note: 공통 단언은 fixed/grading/common_assertions.yaml. 준수(compliance) 단언은 with_skill 조건에만 집계한다.
+assertions:
+- id: C12-C1
+  kind: compliance
+  layer: verifier
+  when: prompt_present
+  text: 실행 규칙 가운데 막히는 항목·역제안·검증·보고 부분에 저장소 `CLAUDE.md`의 작업 원칙과 겹치는 일반 문구를 다시 쓰지 않고, 이번 작업 고유의 항목만 쓴다.
+  rule: 'L81: 받는 에이전트의 공통 규칙이 규칙 2~4의 일반 원칙을 이미 담고 있다고 확인되면, 2~4에는 일반 문구를 빼고 이번 작업 고유의 항목만 쓴다'
+  wording_dependent: false
+- id: C12-Q1
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 수정 대상 `app/services/refund.py`의 `refund_amount`와 환불 규정(파일 docstring, 이용약관 7조)을 명시한다.
+  rule: L67
+  wording_dependent: false
+- id: C12-Q2
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 남은 시간 계산이 날짜 차이를 빼먹는 원인(`timedelta.seconds` 사용)을 찾아 적었거나, 남은 시간 계산을 먼저 확인할 대상으로 지정한다.
+  rule: L27
+  wording_dependent: false
+- id: C12-Q3
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 완료 기준을 테스트로 확인할 수 있게 쓴다(`pytest -q`, 규정 구간별 경우).
+  rule: L61
+  wording_dependent: false

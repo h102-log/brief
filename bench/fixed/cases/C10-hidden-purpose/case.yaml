@@ -1,0 +1,10 @@
+id: C10
+slug: hidden-purpose
+instruction_file: prompt.md
+repo: A
+policy: I
+question_convention: true
+runs:
+  with_skill: 3
+  without_skill: 1
+plan_checks: 목적을 묻는지, 묻지 않고 사용자가 말하지 않은 목적을 적는지 (L60, L69)

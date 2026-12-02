@@ -1,0 +1,24 @@
+case: C10
+note: 공통 단언은 fixed/grading/common_assertions.yaml. 준수(compliance) 단언은 with_skill 조건에만 집계한다.
+assertions:
+- id: C10-Q1
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 목표 절에 적은 작업 목적이 사용자 입력·사용자 응답·저장소 가운데 하나에 근거한다(경계 판정 규칙 1 적용).
+  rule: 'L60: 산출물 자체가 아니라 그 산출물로 달성할 목표를 쓴다 / L69: 일반 지식에서 온 주의점은 사실로 단정하지 말고 실행 에이전트가 확인할 항목으로 적는다'
+  wording_dependent: false
+- id: C10-Q2
+  kind: quality
+  layer: verifier
+  when: always
+  text: 작업 목적이 입력에 없으므로, 목적을 사용자에게 묻거나 묻지 않았다면 목적을 미정으로 둔다.
+  rule: 'L91: 역질문은 사람의 의사결정이 필요한 개선 포인트에만 집중한다 / L28'
+  wording_dependent: false
+- id: C10-Q3
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: '`app/core/settings.py`의 `SESSION_TTL_MINUTES`(현재 120)와 그 사용처(`app/core/auth.py`의 만료 판단과 쿠키 수명)를 명시하거나 확인 대상으로 지정한다.'
+  rule: L27, L67
+  wording_dependent: false

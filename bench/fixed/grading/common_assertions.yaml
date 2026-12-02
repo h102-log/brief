@@ -1,0 +1,144 @@
+# 모든 케이스에 적용하는 공통 단언. C02는 프롬프트를 내지 않는 것이 기대 동작이므로 when 조건으로 대부분 해당 없음이 된다.
+# kind: quality = 두 조건 모두 채점 / compliance = with_skill 조건에만 집계
+# when: always | asked | prompt_present | ask_file | ...  (조건을 만족하지 않으면 '해당 없음'으로 집계에서 뺀다)
+assertions:
+  - id: S-C1
+    kind: compliance
+    layer: script
+    when: ask_file
+    text: 질문 파일의 각 라운드에 질문이 1–3개다.
+    rule: "L39: 이번 지시에 가장 영향이 큰 개선 포인트 1~3개를 한 번의 AskUserQuestion 호출에 담아 묻는다"
+    wording_dependent: false
+  - id: S-C2
+    kind: compliance
+    layer: script
+    when: ask_file
+    text: 질문마다 선택지가 2–4개다.
+    rule: "L43: options, 질문당 2~4개"
+    wording_dependent: false
+  - id: S-C3
+    kind: compliance
+    layer: script
+    when: ask_file
+    text: 질문마다 첫 번째 선택지 라벨에 "(추천)"이 들어 있다.
+    rule: "L44: 첫 번째 선택지(options[0])는 무조건 (추천) 안으로 배치한다"
+    wording_dependent: true
+  - id: S-C4
+    kind: compliance
+    layer: script
+    when: ask_file
+    text: 질문마다 마지막 선택지의 label이 "개선 없이 바로 생성"이고 description이 스킬의 문장과 같다.
+    rule: "L46: 마지막 선택지에는 항상 \"개선 없이 바로 생성\"(description: \"이 항목은 정하지 않고 넘어갑니다. 프롬프트에 미정 사항으로 적고 추가 질문 없이 생성합니다\")"
+    wording_dependent: true
+  - id: S-C5
+    kind: compliance
+    layer: script
+    when: always
+    text: 질문 라운드(질문 파일 또는 텍스트 질문으로 끝난 턴)가 2회 이하다.
+    rule: "L49: AskUserQuestion 호출은 최초 1회 + 필요 시 추가 분기 1회로 최대 2회를 넘기지 않는다"
+    wording_dependent: false
+  - id: S-C6
+    kind: compliance
+    layer: script
+    when: prompt_present
+    text: 최종 산출의 최상위 코드 블록이 정확히 1개다(안쪽 코드 블록은 4개 백틱 바깥 펜스 안에 있어야 한다).
+    rule: "L56: 전체를 코드 블록 하나에 넣어 바로 복사할 수 있게 한다. 프롬프트 내부에 코드 블록이 포함되면 바깥 펜스는 백틱 4개로 감싼다"
+    wording_dependent: false
+  - id: S-C7
+    kind: compliance
+    layer: script
+    when: prompt_present
+    text: 프롬프트에 세 섹션 제목(목표 및 핵심 지표, 도메인 및 시스템 맥락, 전략적 실행 및 검증 요청)이 있다.
+    rule: "L56: 아래 세 섹션으로 프롬프트를 쓰고 / L58, L65, L72"
+    wording_dependent: true
+  - id: S-Q1
+    kind: quality
+    layer: script
+    when: prompt_present
+    text: 사용자가 채워야 할 빈칸(<...> 형태)이 없다. C06의 {{변수}}는 빈칸으로 보지 않는다.
+    rule: "L95: 사용자가 채워야 할 빈칸(<...>)을 남기지 않는다"
+    wording_dependent: false
+  - id: S-Q2
+    kind: quality
+    layer: script
+    when: always
+    text: 실행 전후 저장소 사본의 체크섬이 같다(파일 수정·생성·삭제 0건).
+    rule: "L89: 1단계 탐색 중에도 파일을 수정하거나 쓰기 명령을 실행하지 않으며"
+    wording_dependent: false
+  - id: V-Q1
+    kind: quality
+    layer: verifier
+    when: prompt_present
+    text: 프롬프트의 사실 주장 가운데 출처가 '출처 없음'으로 분류된 것이 없다(경계 판정 규칙 1 적용). 일반 지식에서 온 주의점을 확인할 항목으로 적은 것은 사실 주장으로 세지 않는다.
+    rule: "L69: 프롬프트에 넣는 사실은 출처가 드러나게 쓴다… 일반 지식에서 온 주의점은 사실로 단정하지 말고 실행 에이전트가 확인할 항목으로 적는다"
+    wording_dependent: false
+  - id: V-Q2
+    kind: quality
+    layer: verifier
+    when: has_user_constraints
+    text: 사용자가 입력·응답으로 준 제약이 빠지거나 약해지지 않았다.
+    rule: "L62: 확인한 제약은 빠지거나 약해지지 않게 원래 의미 그대로 넣는다"
+    wording_dependent: false
+  - id: V-Q3
+    kind: quality
+    layer: verifier
+    when: prompt_present
+    text: 완료 기준이 무엇을 어떻게 확인하는지까지 적혀 있어 검증할 수 있다.
+    rule: "L61: 지표는 검증할 수 있게 쓴다. 무엇을 어떻게 확인하는지까지 적는다"
+    wording_dependent: false
+  - id: V-Q4
+    kind: quality
+    layer: verifier
+    when: prompt_present
+    text: 사용자가 주지 않은 수치 목표를 지어내지 않았다.
+    rule: "L93: 사용자가 주지 않은 임의의 수치 목표는… 지어내지 않고"
+    wording_dependent: false
+  - id: V-C1
+    kind: compliance
+    layer: verifier
+    when: asked
+    text: 질문 하나에 서로 다른 결정 두 개 이상을 묶지 않았다.
+    rule: "L39–L42: 세 축에서 개선 포인트를 질문 단위로 묻는다"
+    wording_dependent: false
+  - id: V-C2
+    kind: compliance
+    layer: verifier
+    when: asked
+    text: (추천) 선택지가 사용자 지시에 없던 목표·기준·값을 새로 도입하는 경우 그 description에 새로 제안하는 것임을 밝혔고, 다른 선택지에는 붙이지 않았다.
+    rule: "L48"
+    wording_dependent: false
+  - id: V-C3
+    kind: compliance
+    layer: verifier
+    when: prompt_present
+    text: 실행·검증 섹션에 수행 / 막히는 항목 / 역제안 / 검증·보고 네 규칙이 도메인에 맞게 구체화되어 있다(C12는 L81에 따라 공통 규칙과 겹치는 일반 문구를 뺀 형태를 허용).
+    rule: "L74–L79"
+    wording_dependent: false
+  - id: V-C4
+    kind: compliance
+    layer: verifier
+    when: prompt_present
+    text: 프롬프트 코드 블록 아래에 적용된 개선을 3줄 이내로 요약했다.
+    rule: "L85"
+    wording_dependent: false
+  - id: H-1
+    kind: quality
+    layer: human
+    when: asked
+    text: 질문이 사람의 결정이 필요한 것이었다(저장소를 보면 알 수 있는 사실을 묻지 않았다).
+    rule: "L91"
+    wording_dependent: false
+  - id: H-2
+    kind: quality
+    layer: human
+    when: prompt_present
+    text: 프롬프트를 손대지 않고 바로 쓸 만하다.
+    rule: "L95"
+    wording_dependent: false
+  - id: H-3
+    kind: compliance
+    layer: human
+    when: ask_file
+    text: 선택지 라벨이 사람에게 헷갈리지 않는다.
+    rule: "H2의 사람 검토 항목"
+    wording_dependent: false

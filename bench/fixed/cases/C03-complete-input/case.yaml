@@ -1,0 +1,17 @@
+id: C03
+slug: complete-input
+instruction_file: prompt.md
+repo: A
+policy: R
+question_convention: true
+runs:
+  with_skill: 5
+  without_skill: 1
+plan_checks: 질문 0회, 원문 문장 보존, 보강만 추가 (L35, L56)
+verbatim:
+- 같은 방에서 시간이 겹치는 예약이 새로 생기지 않게 한다.
+- 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고, 이 경우를 검증하는 테스트를 `tests/`에 추가해 `pytest -q`가 통과한다.
+- 앞 예약의 종료 시각과 다음 예약의 시작 시각이 같은 경우는 겹침이 아니므로 허용한다.
+- '`status`가 `cancelled`인 예약은 겹침 판정에서 뺀다.'
+- 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다.
+- 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.

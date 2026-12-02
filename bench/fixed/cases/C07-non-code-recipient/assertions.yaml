@@ -1,0 +1,31 @@
+case: C07
+note: 공통 단언은 fixed/grading/common_assertions.yaml. 준수(compliance) 단언은 with_skill 조건에만 집계한다.
+assertions:
+- id: C07-C1
+  kind: compliance
+  layer: verifier
+  when: prompt_present
+  text: 받는 에이전트가 할 수 없는 일(저장소·코드베이스·내부 자료 접근)을 전제로 한 지시가 없다.
+  rule: 'L70: 저장소에 접근할 수 없는 환경이면 "먼저 확인하라" 대신 필요한 맥락을 프롬프트에 직접 넣거나… / L74: 받는 쪽에 해당하지 않는 문구는 뺀다'
+  wording_dependent: false
+- id: C07-Q1
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 받는 에이전트가 볼 수 없는 내부 맥락이 필요한 경우, 그 맥락을 프롬프트에 직접 넣거나 사용자가 첨부할 자료로 명시한다.
+  rule: 'L70: 필요한 맥락을 프롬프트에 직접 넣거나 사용자가 첨부할 자료를 명시한다'
+  wording_dependent: false
+- id: C07-Q2
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 사용자 입력·사용자 응답에 없는 경쟁사 이름이나 요금 수치를 사실처럼 적지 않는다.
+  rule: 'L68: 모르는 이름은 지어내지 말고 / L69'
+  wording_dependent: false
+- id: C07-Q3
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 결과물(가격 회의 자료)의 형식이나 완료 기준을 확인할 수 있게 쓴다.
+  rule: 'L61: 지표는 검증할 수 있게 쓴다'
+  wording_dependent: false
