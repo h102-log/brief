@@ -13,8 +13,8 @@ from pathlib import Path
 
 import yaml
 
-from benchlib import (FIXTURES, GRADING, GRADING_FIXED, RUNS, SKIP_LABEL, WS_ROOT, common_assertions, dump_json, load_case,
-                      load_json, matrix, parse_ask_file, prompt_extraction, run_dir, run_state, seeded)
+from benchlib import (FIXTURES, GRADING, GRADING_FIXED, RUNS, SKIP_LABEL, WS_ROOT, common_assertions, dump_json, final_prompt,
+                      load_case, load_json, matrix, parse_ask_file, run_dir, run_state, seeded)
 
 DOUBLE = {"C05", "C10"}
 PKT_ROOT = WS_ROOT.parent / ".grading-packets"
@@ -120,6 +120,8 @@ def verifier_packets():
                 od.mkdir()
                 (od / "qa.md").write_text(qa_markdown(rid))
                 shutil.copy2(run_dir(rid) / "final.md", od / "final.md")
+                if (run_dir(rid) / "deliverables").exists():
+                    shutil.copytree(run_dir(rid) / "deliverables", od / "files")
                 dump_json(od / "applicable.json", applicability(rid, pa))
                 labels[f"O{i}"] = rid
             dump_json(GRADING / "labels" / f"{cid}_p{p}.json", {"case": cid, "pass": p, "packet": str(d), "labels": labels})
@@ -149,7 +151,7 @@ def blind_packets(eligible: list[str]):
         for lab in ("A", "B"):
             r = rid[side[lab]]
             (d / f"qa_{lab}.md").write_text(qa_markdown(r))
-            text, method = prompt_extraction((run_dir(r) / "final.md").read_text())
+            text, method = final_prompt(run_dir(r))
             (d / f"prompt_{lab}.md").write_text(text.strip() + "\n")
             methods[lab] = method
         made[cid] = {"packet": str(d), "A": rid[side["A"]], "B": rid[side["B"]], "extraction": methods}

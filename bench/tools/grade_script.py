@@ -10,7 +10,7 @@ from datetime import datetime
 from pathlib import Path
 
 from benchlib import (FIXTURES, GRADING, GRADING_FIXED, SECTION_TITLES, SKIP_DESC, SKIP_LABEL, common_assertions, dump_json,
-                      load_case, load_json, matrix, norm_ws, parse_ask_file, prompt_extraction, run_dir, run_state,
+                      final_prompt, load_case, load_json, matrix, norm_ws, parse_ask_file, run_dir, run_state,
                       top_level_blocks)
 
 PLACEHOLDER = re.compile(r"<\s*\.\.\.\s*>|<[가-힣][^<>\n]{0,40}>|<[A-Z][A-Z_ ]{2,40}>")
@@ -51,7 +51,7 @@ def grade_run(s: dict) -> dict | None:
     rd = run_dir(s["run_id"])
     case = load_case(s["case"])
     final = (rd / "final.md").read_text()
-    prompt, method = prompt_extraction(final)
+    prompt, method = final_prompt(rd)
     files = run_ask_files(rd)
     parsed = [parse_ask_file(p) for p in files]
     rounds = st["rounds"]

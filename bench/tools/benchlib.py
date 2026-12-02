@@ -369,3 +369,24 @@ def ask_files(out_dir: Path) -> list[Path]:
         m = re.search(r"(\d+)", p.stem)
         return int(m.group(1)) if m else 0
     return sorted(Path(out_dir).glob("ask_round*.json"), key=key)
+
+
+# ---------- 산출 파일 (장치 수정 2) ----------
+def deliverable_files(rd: Path) -> dict[str, str]:
+    """종료 처리에서 수집한, 에이전트가 작업공간(repo·skill 밖)에 남긴 산출 파일. 질문 파일은 제외."""
+    d = Path(rd) / "deliverables"
+    if not d.exists():
+        return {}
+    return {str(p.relative_to(d)): p.read_text(errors="ignore") for p in sorted(d.rglob("*")) if p.is_file()}
+
+
+def final_prompt(rd: Path) -> tuple[str, str]:
+    """채점용 프롬프트 본문과 방법. 메시지에 프롬프트 블록이 없고 산출 파일이 있으면 산출 파일을 쓴다."""
+    final = (Path(rd) / "final.md").read_text()
+    text, method = prompt_extraction(final)
+    has_block = any(nonspace_len(b["content"]) >= 200 and not is_json_text(b["content"]) for b in top_level_blocks(final))
+    files = deliverable_files(rd)
+    if not has_block and files:
+        return "\n\n".join(files.values()), "deliverable_file"
+    return text, method
+

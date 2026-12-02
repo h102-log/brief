@@ -51,3 +51,14 @@
 - 고정 문서에서 "서브에이전트", "SendMessage", `bench-runner`, "Workflow로 돌리는 응답·분류 에이전트"를 가리키는 부분은 이 수정으로 대체된다. 감사 규칙(금지 도구·경로·내용)은 그대로 적용한다.
 - 비용은 각 호출의 결과 이벤트(`total_cost_usd`)로 런별·보조 호출별로 기록한다.
 - 해시 목록 갱신: 루트 `8ef61b73c83e565f46538c12f3b658228b7ab4eb71b7dc8f170a79fb4a63ec9c` → `549e27723c42d36a98c98f9458f4508a780739ca6e41bcf0e7e7c3b617568adc`. 바뀐 파일은 `tools/benchlib.py`, 새 파일 `tools/run_cli.py`뿐이다(`git diff`로 확인). fixed·fixtures·PLAN.md는 그대로다.
+
+## 장치 수정 2 — 권한 거부 해소와 산출 파일 수집 (2026-12-02, 사전 점검 결과)
+
+사전 점검 계수 런 3개(장치 v1)에서 본 것: 비대화형 모드라 복합 Bash 명령(`cd … && find …` 등)이 권한 거부로 막혀 탐색이 제한됐다(세 런 모두). C01-without-r1은 프롬프트를 `out/prompt.md` 파일로 남기고 메시지에는 요약만 썼다.
+
+바꾼 것(케이스·단언·판정 기준은 그대로):
+- 실행 런에 `--allowedTools Bash,Read,Write,Edit,Glob,Grep`을 더해 권한 거부를 없앤다. 저장소 수정 여부는 체크섬 관문이 그대로 잰다.
+- 종료 처리에서 에이전트가 작업공간(repo·skill 밖)에 남긴 파일을 질문 파일만 빼고 `deliverables/`로 수집한다. 최종 메시지는 그대로 두고, 메시지에 프롬프트 블록이 없고 산출 파일이 있으면 산출 파일을 프롬프트 본문으로 채점한다(`benchlib.final_prompt`). 검증자 패킷에는 `outputs/O<k>/files/`로 넣고, 검증자 지시문에 이 자료를 한 줄 설명했다. 인용 대조 말뭉치에도 넣는다.
+- 바뀐 파일: `tools/run_cli.py`, `tools/runctl.py`, `tools/benchlib.py`, `tools/grade_script.py`, `tools/make_packets.py`, `tools/validate.py`, `tools/selftest.py`(48개 통과), `fixed/grading/verifier_instructions.md`(자료 설명 한 줄).
+- 장치 v1으로 돈 사전 점검 3런은 `runs/<run_id>/attempts/a1/`에 보관하고 결과에 함께 보고한다. 본 실행분으로 쓸지는 멈춤 ②에서 정한다.
+- 해시 목록 갱신: 루트 `549e27723c42d36a98c98f9458f4508a780739ca6e41bcf0e7e7c3b617568adc` → `8417d2251a5f719fc375794050cf54e31e4f4342c0beb7fc458698d81e8f14bd`(`tools/sync_out.sh`도 재실행 시 사본을 지우고 복사하도록 바꿈).

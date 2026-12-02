@@ -32,6 +32,9 @@ def fragments(evidence: str) -> list[str]:
 def corpus_for(packet: Path, label: str) -> str:
     texts = [(packet / "outputs" / label / "final.md").read_text(), (packet / "outputs" / label / "qa.md").read_text(),
              (packet / "input.md").read_text()]
+    files = packet / "outputs" / label / "files"
+    if files.exists():
+        texts += [p.read_text(errors="ignore") for p in sorted(files.rglob("*")) if p.is_file()]
     repo = packet / "repo"
     if repo.exists():
         texts += [p.read_text(errors="ignore") for p in sorted(repo.rglob("*")) if p.is_file()]

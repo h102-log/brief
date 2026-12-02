@@ -40,6 +40,8 @@ def log(rid: str, msg: str):
 def cli_call(cwd: Path, prompt: str, sid: str, resume: bool, tools: str, out_base: Path, schema: dict | None = None) -> dict:
     args = ["claude", "-p"] + (["--resume", sid] if resume else ["--session-id", sid]) + \
            ["--model", MODEL, "--output-format", "stream-json", "--verbose", "--disable-slash-commands", "--tools", tools]
+    if tools:  # 장치 수정 2: 비대화형 모드의 권한 거부를 없앤다(저장소 수정 여부는 체크섬 관문이 잰다)
+        args += ["--allowedTools", tools]
     if schema:
         args += ["--json-schema", json.dumps(schema, ensure_ascii=False)]
     args += ["--permission-mode", "acceptEdits", prompt]

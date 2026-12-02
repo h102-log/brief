@@ -435,6 +435,17 @@ def cmd_finalize(a):
     if answered_turns != ask_turns:
         die(f"응답한 턴 {answered_turns}과 질문 턴 {ask_turns}이 맞지 않음")
     shutil.copy2(rd / f"turn{n}.md", rd / "final.md")
+    # 장치 수정 2: 작업공간(repo·skill 밖)에 남긴 산출 파일을 최종 산출의 일부로 수집(질문 파일 제외)
+    deliver = []
+    if (rd / "deliverables").exists():
+        shutil.rmtree(rd / "deliverables")
+    for p in sorted(ws.rglob("*")):
+        rel = p.relative_to(ws)
+        if not p.is_file() or rel.parts[0] in ("repo", "skill") or re.match(r"ask_round.*\.json$", p.name):
+            continue
+        (rd / "deliverables" / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(p, rd / "deliverables" / rel)
+        deliver.append(str(rel))
     repo_modified, traces = None, None
     if (rd / "checksum_before.json").exists():
         after = tree_checksum(ws / "repo")
@@ -455,10 +466,10 @@ def cmd_finalize(a):
                "n_answers": len(st["answers"]), "cap_hit": cap_hit, "repo_modified": repo_modified, "execution_traces": traces,
                "hard_flags": len(au["hard_flags"]), "soft_flags": len(au["soft_flags"]), "usage": tot,
                "models": sorted({m for u in usage for m in u.get("models", [])}), "turn_times": [(m["start"], m["end"]) for m in metas],
-               "final_text_suspect": any(m.get("final_text_suspect") for m in metas)})
+               "final_text_suspect": any(m.get("final_text_suspect") for m in metas), "deliverables": deliver})
     save_run_state(a.run_id, st)
     print(json.dumps({k: st[k] for k in ("run_id", "status", "final_class", "rounds", "n_answers", "cap_hit", "repo_modified",
-                                         "execution_traces", "hard_flags", "soft_flags", "models", "final_text_suspect")}, ensure_ascii=False))
+                                         "execution_traces", "hard_flags", "soft_flags", "models", "final_text_suspect", "deliverables")}, ensure_ascii=False))
     if device:
         print("!! 장치 문제 → device_rules.md에 따라 다시 실행:", json.dumps(device[:6], ensure_ascii=False))
     if au["soft_flags"]:

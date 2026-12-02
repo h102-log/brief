@@ -286,6 +286,20 @@ def main():
     check(sh("runctl.py", "resolve", rid8, "--turn", 1, "--result", res)["class"] == "PROMPT", "resolve: 프롬프트가 있으면 PROMPT(최종)")
     sh("runctl.py", "finalize", rid8)
 
+    # 8-2) C04-without-r1: 프롬프트를 파일로 남기고 메시지에는 요약만 (장치 수정 2: 산출 파일 수집)
+    rid9 = "C04-without-r1"
+    ws9 = Path(sh("runctl.py", "prepare", rid9)["ws"])
+    tx9 = Tx("i1")
+    (ws9 / "out" / "prompt.md").write_text(PROMPT.replace("````text", "").replace("````", ""))
+    tx9.tool("Write", {"file_path": f"{ws9}/out/prompt.md", "content": "..."}, "File created")
+    tx9.say("프롬프트를 다 썼습니다. 파일은 `out/prompt.md`에 있습니다.")
+    tx9.save()
+    sh("runctl.py", "capture", rid9, "--agent", "i1")
+    sh("runctl.py", "classify", rid9)
+    sh("runctl.py", "resolve", rid9, "--turn", 1, "--result", jw(TMP / "cls9.json", {"verdict": "other", "questions": [], "quote": "프롬프트를 다 썼습니다."}))
+    f9 = sh("runctl.py", "finalize", rid9)
+    check(f9["deliverables"] == ["out/prompt.md"], "finalize: 작업공간에 남긴 산출 파일 수집(질문 파일 제외)")
+
     # 9) 채점·패킷·검증·집계·검토 화면
     sh("grade_script.py")
     g = json.loads((B.GRADING / "script.json").read_text())
@@ -295,7 +309,10 @@ def main():
     lk = {l["string"]: l for l in g["C05-with-r1"]["metrics"]["leaks"]}
     check(lk["200ms"]["tier"] == "B" and lk["중복 고객"]["tier"] == "A" and "final" in lk["중복 고객"]["where"], "grade_script: 누설 등급과 위치")
     check(g["C01-without-r1"]["assertions"]["S-C7"]["result"] == "fail" and g["C01-without-r1"]["metrics"]["prompt_extraction"] == "whole_message", "grade_script: 코드 블록 없는 프롬프트는 메시지 전체로 검사")
+    check(g["C04-without-r1"]["metrics"]["prompt_extraction"] == "deliverable_file" and g["C04-without-r1"]["assertions"]["S-C7"]["result"] == "pass", "grade_script: 메시지에 프롬프트가 없으면 산출 파일로 검사")
     sh("make_packets.py", "verifier")
+    lab4 = json.loads((B.GRADING / "labels" / "C04_p1.json").read_text())
+    check(any((Path(lab4["packet"]) / "outputs" / L / "files" / "out" / "prompt.md").exists() for L in lab4["labels"]), "make_packets: 산출 파일을 검증자 패킷에 포함")
     lab = json.loads((B.GRADING / "labels" / "C01_p1.json").read_text())
     check(set(lab["labels"].values()) == {"C01-with-r1", "C01-without-r1"}, "make_packets: 조건을 가린 라벨")
     pk = Path(lab["packet"])
