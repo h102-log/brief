@@ -12,6 +12,7 @@
 | H4 비대화형 환경에서 프롬프트 없음 | 확인됨 (C09 3/3) |
 | H5 예시 고착 | 확인되지 않음 |
 
+- 결과 보고서: [`REPORT.md`](REPORT.md) (가설별 근거, 효과 지표, 대표 사례, 수정 우선순위, 한계)
 - 집계: `results/benchmark.md`, `results/benchmark.json`
 - 검토 화면: `results/review.html`
 - 사람 검토: `grading/human.json`
