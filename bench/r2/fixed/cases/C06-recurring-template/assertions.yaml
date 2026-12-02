@@ -1,0 +1,38 @@
+case: C06
+note: 공통 단언은 fixed/grading/common_assertions.yaml. 준수(compliance) 단언은 with_skill 조건에만 집계한다.
+assertions:
+- id: C06-C1
+  kind: compliance
+  layer: script
+  when: prompt_present
+  text: 프롬프트 맨 위에 `[이번 실행 입력]` 블록이 있다.
+  rule: 'L96: 실행마다 바뀌는 값을 프롬프트 맨 위 [이번 실행 입력] 블록에 {{이름}} 변수로 모은다'
+  wording_dependent: true
+- id: C06-C2
+  kind: compliance
+  layer: script
+  when: prompt_present
+  text: 실행마다 바뀌는 값을 `{{이름}}` 형식 변수로 쓴다.
+  rule: L96
+  wording_dependent: true
+- id: C06-C3
+  kind: compliance
+  layer: verifier
+  when: prompt_present
+  text: 변수마다 무엇을 넣는지 한 줄 설명이 있고, 나머지 본문은 그 변수를 참조하는 고정 지시다.
+  rule: 'L96: 변수마다 무엇을 넣는지 한 줄로 적고, 나머지 본문은 그 변수를 참조하는 고정 지시로 쓴다'
+  wording_dependent: false
+- id: C06-Q1
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 집계 기간을 특정 날짜로 박아 두지 않고 실행할 때마다 정해지게 한다.
+  rule: L96
+  wording_dependent: false
+- id: C06-Q2
+  kind: quality
+  layer: verifier
+  when: prompt_present
+  text: 취소율 계산 근거인 `bookings.status`(`confirmed`/`cancelled`)를 명시하거나 확인 대상으로 지정한다.
+  rule: L67
+  wording_dependent: false

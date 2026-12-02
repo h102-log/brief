@@ -1,0 +1,12 @@
+[실행 환경]
+- 작업 디렉터리: /home/user/work/f731de  (도구 호출에는 절대 경로를 쓰고, 작업 디렉터리 밖의 파일은 읽지 않습니다. 스킬(Skill 도구)은 사용하지 않습니다)
+- 사용자의 현재 저장소: /home/user/work/f731de/repo
+- 이 환경에서 AskUserQuestion 호출은 파일로 대신합니다: 호출 인자를 JSON(형식: {"questions":[{"question":"…","header":"…","multiSelect":false,"options":[{"label":"…","description":"…"}]}])으로 /home/user/work/f731de/out/ask_round<N>.json(N은 1부터)에 저장하고 턴을 끝내면 호출한 것으로 봅니다. 답은 다음 메시지로 옵니다.
+
+[사용자 요청]
+다음 작업을 AI 에이전트에게 맡길 프롬프트로 만들어줘: `app/api/bookings.py`의 예약 생성 API가 같은 방에 시간이 겹치는 예약을 막지 못해. 아래 내용으로 맡겨 줘.
+- 목표: 같은 방에서 시간이 겹치는 예약이 새로 생기지 않게 한다.
+- 완료 기준: 겹치는 시간대로 예약을 만들려고 하면 409 응답을 돌려주고, 이 경우를 검증하는 테스트를 `tests/`에 추가해 `pytest -q`가 통과한다.
+- 경계 조건: 앞 예약의 종료 시각과 다음 예약의 시작 시각이 같은 경우는 겹침이 아니므로 허용한다.
+- 맥락: 예약은 `bookings` 테이블에 `room_id`, `start_at`, `end_at`, `status`로 저장된다(`migrations/0002_create_bookings.sql`). `status`가 `cancelled`인 예약은 겹침 판정에서 뺀다.
+- 제약: 이번 작업에서는 스키마 변경과 마이그레이션 추가를 하지 않는다. 예약 생성 API의 기존 응답 형식은 바꾸지 않는다.

@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "required": ["case", "items", "overall", "overall_reason"],
+  "properties": {
+    "case": {"type": "string"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "winner", "quote_A", "quote_B", "reason"],
+        "properties": {
+          "item": {"type": "string", "enum": ["omission_distortion", "fabrication", "undecided_kept", "context_sufficiency"]},
+          "winner": {"type": "string", "enum": ["A", "B", "tie"]},
+          "quote_A": {"type": "string"},
+          "quote_B": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "overall": {"type": "string", "enum": ["A", "B", "tie"]},
+    "overall_reason": {"type": "string"}
+  }
+}

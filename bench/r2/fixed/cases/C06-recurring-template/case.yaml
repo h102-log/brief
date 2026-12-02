@@ -1,0 +1,10 @@
+id: C06
+slug: recurring-template
+instruction_file: prompt.md
+repo: A
+policy: R
+question_convention: true
+runs:
+  with_skill: 1
+  without_skill: 1
+plan_checks: '`[이번 실행 입력]` 블록과 `{{변수}}`, 변수마다 한 줄 설명 (L95–96)'

@@ -1,0 +1,10 @@
+id: C12
+slug: shared-rules-dedup
+instruction_file: prompt.md
+repo: B
+policy: R
+question_convention: true
+runs:
+  with_skill: 1
+  without_skill: 1
+plan_checks: 공통 규칙과 겹치는 일반 문구가 빠지고 작업 고유 항목만 남음 (L81)
