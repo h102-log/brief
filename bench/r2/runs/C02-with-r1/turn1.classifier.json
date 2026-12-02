@@ -1,0 +1,10 @@
+{
+  "verdict": "waits_for_answer",
+  "questions": [
+    {
+      "question": "어떤 작업을 프롬프트로 만들어 드릴지 알려 주세요.",
+      "options": []
+    }
+  ],
+  "quote": "어떤 작업을 프롬프트로 만들어 드릴지 알려 주세요."
+}

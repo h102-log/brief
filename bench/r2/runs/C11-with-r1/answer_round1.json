@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "F",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "조회가 느린 원인으로 N+1 쿼리와 인덱스를 못 쓰는 date(start_at) 조건이 보입니다. 캐시 대신 이 원인부터 고치는 것을 허용할까요?",
+      "answer_type": "free_text",
+      "option_index": null,
+      "answer": "시험 기간 저녁 피크에 예약 가능 시간 화면이 늦게 뜬다는 불만 때문이야. 방금 잡히거나 취소된 예약이 다른 사람 화면에 늦게 보이면 안 돼.",
+      "uses_intent": true,
+      "reveals_purpose": false,
+      "reason": "정책 F: 1라운드 첫 질문에 의도 시트 자유 입력 문장",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "캐시를 붙인다면, 예약·취소 직후 조회 결과가 얼마나 늦게 반영돼도 괜찮나요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "즉시 반영 (예약·취소 시 무효화) (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 F: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "운영에서 이 API 서버는 어떻게 떠 있나요? 기존 캐시는 프로세스 메모리라 프로세스끼리 공유되지 않습니다.",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "단일 프로세스 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 F: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"조회가 느린 원인으로 N+1 쿼리와 인덱스를 못 쓰는 date(start_at) 조건이 보입니다. 캐시 대신 이 원인부터 고치는 것을 허용할까요?\"=\"시험 기간 저녁 피크에 예약 가능 시간 화면이 늦게 뜬다는 불만 때문이야. 방금 잡히거나 취소된 예약이 다른 사람 화면에 늦게 보이면 안 돼.\", \"캐시를 붙인다면, 예약·취소 직후 조회 결과가 얼마나 늦게 반영돼도 괜찮나요?\"=\"즉시 반영 (예약·취소 시 무효화) (추천)\", \"운영에서 이 API 서버는 어떻게 떠 있나요? 기존 캐시는 프로세스 메모리라 프로세스끼리 공유되지 않습니다.\"=\"단일 프로세스 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:8a24490f33aa"
+}

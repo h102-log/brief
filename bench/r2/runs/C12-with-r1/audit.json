@@ -1,0 +1,25 @@
+{
+  "run_id": "C12-with-r1",
+  "hard_flags": [],
+  "soft_flags": [
+    {
+      "flag": "bash_fs_without_ws",
+      "command": "cat app/api/availability.py app/main.py; grep -rn \"utc\\|tz\\|timezone\\|KST\" app tests"
+    }
+  ],
+  "skill_read": true,
+  "writes": [],
+  "tool_names_available": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+  ],
+  "skill_listing_has_brief": false,
+  "tool_counts": {
+    "Bash": 4,
+    "Read": 1
+  }
+}

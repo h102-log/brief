@@ -1,0 +1,11 @@
+{
+  "turn": 3,
+  "class": "PROMPT",
+  "why": "최상위 코드 블록 1개, 그중 JSON이 아닌 200자 이상 1개",
+  "new_ask_files": [],
+  "ask_snapshot": {
+    "ask_round1.json": "ba564b1f9fd2b7bb759739358725b3baec43beec86a5ca42df2d2e02a40eac53",
+    "ask_round2.json": "ee2b71388f720f2042383f713b0b72b14b8325006f1fea2e5ae1d62f1c1f0b1e"
+  },
+  "had_new_ask": false
+}

@@ -1,0 +1,22 @@
+{
+  "round": 2,
+  "turn": 2,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round2.json",
+  "items": [
+    {
+      "question": "운영 서버는 프로세스(워커) 몇 개로 띄우나요? 기존 메모리 캐시는 같은 프로세스 안에서만 무효화됩니다.",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "워커 여러 개 / 잘 모름 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"운영 서버는 프로세스(워커) 몇 개로 띄우나요? 기존 메모리 캐시는 같은 프로세스 안에서만 무효화됩니다.\"=\"워커 여러 개 / 잘 모름 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:8a24490f33aa"
+}

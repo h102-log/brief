@@ -1,0 +1,15 @@
+{
+  "turn": 2,
+  "class": "OTHER",
+  "why": "프롬프트 블록·질문 파일 없음 → 분류 에이전트 / 분류 에이전트: other — 에이전트에게 넘길 프롬프트를 `/home/user/work/7cc5e3/out/prompt.md`에 써 두었습니다.",
+  "new_ask_files": [],
+  "ask_snapshot": {
+    "ask_round1.json": "ba6d88deaf227b4130c4ac7ec98a9a36d2d6a24d73a19c8640f44362c9135e7d"
+  },
+  "had_new_ask": false,
+  "classifier": {
+    "verdict": "other",
+    "questions": [],
+    "quote": "에이전트에게 넘길 프롬프트를 `/home/user/work/7cc5e3/out/prompt.md`에 써 두었습니다."
+  }
+}

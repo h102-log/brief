@@ -1,0 +1,37 @@
+{
+  "turn": 1,
+  "usage": {
+    "input_tokens": 10,
+    "output_tokens": 2662,
+    "cache_read_input_tokens": 76187,
+    "cache_creation_input_tokens": 18421,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "tool_calls": [
+    {
+      "name": "Read",
+      "file_path": "/home/user/work/785de7/skill/SKILL.md"
+    },
+    {
+      "name": "Bash",
+      "command": "cd /home/user/work/785de7/repo && git log --oneline -5 2>/dev/null; find . -path ./.git -prune -o -type f -print | head -100; cat CLAUDE.md AGENTS.md 2>/dev/null",
+      "description": "List repo files and rule files"
+    },
+    {
+      "name": "Bash",
+      "command": "cd /home/user/work/785de7/repo && cat README.md migrations/*.sql app/models.py app/api/bookings.py; grep -rn -i \"no_show\\|noshow\\|status\" app | head -30",
+      "description": "Read schema, models, and bookings API"
+    },
+    {
+      "name": "Write",
+      "file_path": "/home/user/work/785de7/out/ask_round1.json"
+    }
+  ],
+  "start": "2026-12-02T05:39:10.633Z",
+  "end": "2026-12-02T05:39:37.855Z",
+  "final_chars": 349,
+  "final_text_suspect": false,
+  "device_signals": []
+}

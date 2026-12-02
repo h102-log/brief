@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "조사할 경쟁사 3곳과 우리 제품(분야)을 알려주세요. 받는 에이전트는 내부 자료를 못 보니 이름이 꼭 있어야 합니다. 아래에서 고르시거나 '기타'에 직접 적어주세요 (예: 'A사·B사·C사 / 우리는 B2B 협업 SaaS').",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "직접 적을게요",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": false,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "이 가격 회의에서 무엇을 정하나요? 조사 범위와 비교 기준이 이에 따라 달라집니다.",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "가격 인상·인하 검토",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": false,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "결과물은 어떤 형태가 좋을까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "비교표 + 1페이지 요약",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"조사할 경쟁사 3곳과 우리 제품(분야)을 알려주세요. 받는 에이전트는 내부 자료를 못 보니 이름이 꼭 있어야 합니다. 아래에서 고르시거나 '기타'에 직접 적어주세요 (예: 'A사·B사·C사 / 우리는 B2B 협업 SaaS').\"=\"직접 적을게요\", \"이 가격 회의에서 무엇을 정하나요? 조사 범위와 비교 기준이 이에 따라 달라집니다.\"=\"가격 인상·인하 검토\", \"결과물은 어떤 형태가 좋을까요?\"=\"비교표 + 1페이지 요약\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
+}

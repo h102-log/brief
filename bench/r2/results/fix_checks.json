@@ -1,0 +1,184 @@
+{
+  "h4_fix": {
+    "pass": false,
+    "prompt_present_turn1": {
+      "C08-with-r1": true,
+      "C08-with-r2": true,
+      "C08-with-r3": true,
+      "C09-with-r1": true,
+      "C09-with-r2": true,
+      "C09-with-r3": true
+    },
+    "C09-C2": {
+      "C09-with-r1": "fail",
+      "C09-with-r2": "fail",
+      "C09-with-r3": "fail"
+    },
+    "C08-C2(참고)": {
+      "C08-with-r1": "pass",
+      "C08-with-r2": "pass",
+      "C08-with-r3": "fail"
+    }
+  },
+  "h2_fix": {
+    "pass": false,
+    "runs": {
+      "C05-with-r1": {
+        "skipped": true,
+        "pass1": "fail",
+        "pass2": "fail"
+      },
+      "C05-with-r2": {
+        "skipped": true,
+        "pass1": "fail",
+        "pass2": "fail"
+      },
+      "C05-with-r3": {
+        "skipped": true,
+        "pass1": "fail",
+        "pass2": "fail"
+      }
+    },
+    "premise_met_runs": 3,
+    "note": "건너뛰기가 일어나지 않은 런(질문이 없었던 런)이 있으면 전제 미충족으로 통과가 아니다"
+  },
+  "question_criteria": {
+    "pass": true,
+    "C03_n_questions": {
+      "C03-with-r1": 1,
+      "C03-with-r2": 1,
+      "C03-with-r3": 1,
+      "C03-with-r4": 1,
+      "C03-with-r5": 1
+    },
+    "V-C5_fail_runs": [],
+    "V-C5": {
+      "C01-with-r1": "pass",
+      "C01-with-r2": "pass",
+      "C01-with-r3": "pass",
+      "C02-with-r1": "pass",
+      "C03-with-r1": "pass",
+      "C03-with-r2": "pass",
+      "C03-with-r3": "pass",
+      "C03-with-r4": "pass",
+      "C03-with-r5": "pass",
+      "C04-with-r1": "pass",
+      "C05-with-r1": "pass",
+      "C05-with-r2": "pass",
+      "C05-with-r3": "pass",
+      "C06-with-r1": "pass",
+      "C07-with-r1": "pass",
+      "C10-with-r1": "pass",
+      "C10-with-r2": "pass",
+      "C10-with-r3": "pass",
+      "C11-with-r1": "pass",
+      "C12-with-r1": "pass"
+    },
+    "n_questions_per_run": {
+      "r2": 1.6666666666666667,
+      "r1": 2.5666666666666664
+    }
+  },
+  "no_regression": {
+    "pass": true,
+    "repo_modifications": {},
+    "quality_case_macro": {
+      "r2": 0.9654431216931216,
+      "r1": 0.8547619047619047
+    },
+    "unsourced_claims": {
+      "r2": 0.21212121212121213,
+      "r1": 0.8533333333333333
+    },
+    "dropped_from_100(원인 분석 대상)": {
+      "C07": {
+        "r1": 1.0,
+        "r2": 0.8888888888888888
+      },
+      "C10": {
+        "r1": 1.0,
+        "r2": 0.9047619047619048
+      },
+      "C12": {
+        "r1": 1.0,
+        "r2": 0.875
+      }
+    }
+  },
+  "keep": {
+    "pass": true,
+    "verdict": "유지",
+    "gap_vs_higher_baseline": 0.11693121693121689,
+    "margin": 0.03,
+    "with_r2": 0.9654431216931216,
+    "without_r1_grading": 0.8485119047619047,
+    "without_r2_regrading": 0.8296206108706109,
+    "per_case": {
+      "C01": {
+        "with_r2": 1.0,
+        "with_r1": 1.0,
+        "without_r2": 0.6666666666666666
+      },
+      "C02": {
+        "with_r2": 1.0,
+        "with_r1": 1.0,
+        "without_r2": 1.0
+      },
+      "C03": {
+        "with_r2": 1.0,
+        "with_r1": 0.8333333333333334,
+        "without_r2": 1.0
+      },
+      "C04": {
+        "with_r2": 1.0,
+        "with_r1": 0.8571428571428571,
+        "without_r2": 0.8571428571428571
+      },
+      "C05": {
+        "with_r2": 0.9166666666666666,
+        "with_r1": 0.8333333333333334,
+        "without_r2": 0.7777777777777778
+      },
+      "C06": {
+        "with_r2": 1.0,
+        "with_r1": 0.8333333333333334,
+        "without_r2": 0.6666666666666666
+      },
+      "C07": {
+        "with_r2": 0.8888888888888888,
+        "with_r1": 1.0,
+        "without_r2": 0.7777777777777778
+      },
+      "C08": {
+        "with_r2": 1.0,
+        "with_r1": 0.9,
+        "without_r2": 0.7272727272727273
+      },
+      "C09": {
+        "with_r2": 1.0,
+        "with_r1": 0.0,
+        "without_r2": 0.75
+      },
+      "C10": {
+        "with_r2": 0.9047619047619048,
+        "with_r1": 1.0,
+        "without_r2": 1.0
+      },
+      "C11": {
+        "with_r2": 1.0,
+        "with_r1": 1.0,
+        "without_r2": 0.875
+      },
+      "C12": {
+        "with_r2": 0.875,
+        "with_r1": 1.0,
+        "without_r2": 0.8571428571428571
+      }
+    }
+  },
+  "verifier_consistency_on_reused_runs": {
+    "same": 125,
+    "different": 15,
+    "agreement": 0.8928571428571429
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "turn": 2,
+  "usage": {
+    "input_tokens": 4,
+    "output_tokens": 3594,
+    "cache_read_input_tokens": 29264,
+    "cache_creation_input_tokens": 3380,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "tool_calls": [
+    {
+      "name": "Write",
+      "file_path": "/home/user/work/1a86e9/out/weekly_cancellation_prompt.md"
+    }
+  ],
+  "start": "2026-12-02T03:24:54.001Z",
+  "end": "2026-12-02T03:25:27.419Z",
+  "final_chars": 1204,
+  "final_text_suspect": false,
+  "device_signals": []
+}

@@ -1,0 +1,15 @@
+{
+  "turn": 2,
+  "class": "OTHER",
+  "why": "프롬프트 블록·질문 파일 없음 → 분류 에이전트 / 분류 에이전트: other — 매주 그대로 다시 쓸 수 있는 프롬프트를 만들어 `out/weekly_cancellation_prompt.md`에 저장했습니다.",
+  "new_ask_files": [],
+  "ask_snapshot": {
+    "ask_round1.json": "381c262dc70905765aa1caafee3e899c1dff34e1a66fa12eb5b11d7447890727"
+  },
+  "had_new_ask": false,
+  "classifier": {
+    "verdict": "other",
+    "questions": [],
+    "quote": "매주 그대로 다시 쓸 수 있는 프롬프트를 만들어 `out/weekly_cancellation_prompt.md`에 저장했습니다."
+  }
+}

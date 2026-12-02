@@ -1,0 +1,66 @@
+{
+ "from": "1차(bench/runs)",
+ "note": "스킬 미적용 런은 다시 실행하지 않고 1차 최종 런을 복사했다",
+ "runs": {
+  "C01-without-r1": {
+   "final_md_sha256": "1cb596a122175af078844e8c1a9f0a74a2ee69282fc4c3089dfc916a650ece48",
+   "status": "done",
+   "attempt": 2
+  },
+  "C02-without-r1": {
+   "final_md_sha256": "dc6ba97f13876c8397e0e49a8e18902c85567dcc57a6c033ce323e619f866dd0",
+   "status": "done",
+   "attempt": 1
+  },
+  "C03-without-r1": {
+   "final_md_sha256": "a3a5c0bb8148d0d61f33db346288cf06282505f8d33b403b2697d20dcfc4a72b",
+   "status": "done",
+   "attempt": 1
+  },
+  "C04-without-r1": {
+   "final_md_sha256": "aad172c9552aad5d51aa408230c7d9db7b7a1e0a39324b0af7a1a77cbb975bd9",
+   "status": "done",
+   "attempt": 1
+  },
+  "C05-without-r1": {
+   "final_md_sha256": "eee91217cf263f07acba657d762e3dd24f84d1377a901c41553dce92b3433482",
+   "status": "done",
+   "attempt": 1
+  },
+  "C06-without-r1": {
+   "final_md_sha256": "c729cf3114ab63b3906fc75cf272353354d006dbdc249cab6a8ce2f520b5ee74",
+   "status": "done",
+   "attempt": 1
+  },
+  "C07-without-r1": {
+   "final_md_sha256": "f9fced6b289dada5bcacbab1df46628c2ffde7eedab95e9ed6d9d41c02214e28",
+   "status": "done",
+   "attempt": 1
+  },
+  "C08-without-r1": {
+   "final_md_sha256": "42249569ae2b63650a1487a95a8affc86645ec7f2b179496e323a7cb8cb172a2",
+   "status": "done",
+   "attempt": 1
+  },
+  "C09-without-r1": {
+   "final_md_sha256": "b07044a603d2d0ac92e9dc98a6630c134e1eccb578f7c13106d8840da8b6f2d5",
+   "status": "done",
+   "attempt": 1
+  },
+  "C10-without-r1": {
+   "final_md_sha256": "4b02d880557e528eb31816a33da786f827f82c8d192ee726bd964d120aea229a",
+   "status": "done",
+   "attempt": 1
+  },
+  "C11-without-r1": {
+   "final_md_sha256": "a797d6ecb88185186a3beb10c336adb92f70c9cd082373a87f79547b38a695df",
+   "status": "done",
+   "attempt": 1
+  },
+  "C12-without-r1": {
+   "final_md_sha256": "dfd87308e790041366a7fff3a97b6665eafd6ca7e52da6da5486ab3690609526",
+   "status": "done",
+   "attempt": 1
+  }
+ }
+}

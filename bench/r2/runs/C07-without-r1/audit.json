@@ -1,0 +1,22 @@
+{
+  "run_id": "C07-without-r1",
+  "hard_flags": [],
+  "soft_flags": [],
+  "skill_read": false,
+  "writes": [
+    "/home/user/work/66f51b/out/prompt.md"
+  ],
+  "tool_names_available": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+  ],
+  "skill_listing_has_brief": false,
+  "tool_counts": {
+    "Bash": 1,
+    "Write": 1
+  }
+}

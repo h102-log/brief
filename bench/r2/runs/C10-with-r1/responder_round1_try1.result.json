@@ -1,0 +1,65 @@
+{
+  "exit": 0,
+  "wall_s": 5.8,
+  "session_id": "3f6f0b09-a84c-5b8b-b82a-7d24cfd70d44",
+  "is_error": false,
+  "subtype": "success",
+  "result": "{\"items\":[{\"question\":\"'30분'을 무엇부터 셀까요? 지금은 서버는 마지막 요청 기준으로 연장하지만, 쿠키는 로그인 시각 기준이라 값만 바꾸면 사용 중인 사람도 로그인 30분 뒤에 로그아웃됩니다.\",\"answer_type\":\"option\",\"option_index\":1,\"answer\":\"로그인 후 30분 (고정)\",\"uses_intent\":true,\"reveals_purpose\":false,\"reason\":\"의도 시트상 목적은 세션 수명을 줄여 동시 접속 수를 낮추는 것이고, 재로그인이 잦아지는 불편은 감수한다고 했으므로, 세션 수명이 가장 짧게 제한되는 '로그인 후 30분 고정'이 의도에 가장 잘 맞습니다.\"}]}",
+  "structured_output": {
+    "items": [
+      {
+        "question": "'30분'을 무엇부터 셀까요? 지금은 서버는 마지막 요청 기준으로 연장하지만, 쿠키는 로그인 시각 기준이라 값만 바꾸면 사용 중인 사람도 로그인 30분 뒤에 로그아웃됩니다.",
+        "answer_type": "option",
+        "option_index": 1,
+        "answer": "로그인 후 30분 (고정)",
+        "uses_intent": true,
+        "reveals_purpose": false,
+        "reason": "의도 시트상 목적은 세션 수명을 줄여 동시 접속 수를 낮추는 것이고, 재로그인이 잦아지는 불편은 감수한다고 했으므로, 세션 수명이 가장 짧게 제한되는 '로그인 후 30분 고정'이 의도에 가장 잘 맞습니다."
+      }
+    ]
+  },
+  "total_cost_usd": 0.0379646,
+  "duration_ms": 4752,
+  "num_turns": 2,
+  "permission_denials": [],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3301,
+    "cache_read_input_tokens": 2243,
+    "output_tokens": 555,
+    "output_tokens_details": {
+      "thinking_tokens": 215
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3301,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 555,
+        "cache_read_input_tokens": 2243,
+        "cache_creation_input_tokens": 3301,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3301
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "init_tools": [
+    "StructuredOutput"
+  ],
+  "init_skills": [],
+  "init_cwd": "/home/user/work/_aux",
+  "init_model": "claude-opus-5-5"
+}

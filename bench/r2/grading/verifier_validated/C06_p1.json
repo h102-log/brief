@@ -1,0 +1,398 @@
+{
+  "case": "C06",
+  "pass": 1,
+  "problems": [],
+  "runs": {
+    "C06-with-r1": {
+      "label": "O1",
+      "prompt_present": true,
+      "prompt_present_quote": "[이번 실행 입력]\n- {{대상_주_시작일}}: 리포트 대상 주의 월요일 날짜(YYYY-MM-DD). ... [목표 및 핵심 지표(Metric)]\n- 목표: 대상 주의 예약 취소율을 전체와 방별로 집계하고, 전주와 비교한 리포트를 낸다.",
+      "claims": [
+        {
+          "n": 1,
+          "text": "목표: 대상 주의 예약 취소율을 전체와 방별로 집계하고, 전주와 비교한 리포트를 낸다.",
+          "section": "goal",
+          "kind": "metric",
+          "source": "user_answer",
+          "evidence": "qa.md: 매주 리포트에 무엇을 담을까요? → (선택) 전체 + 방별 + 전주 대비 (추천)",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 2,
+          "text": "집계 기준: 이용일(bookings.start_at)이 대상 주에 속하는 예약. 취소율 = status='cancelled' 건수 / 전체 건수",
+          "section": "goal",
+          "kind": "metric",
+          "source": "user_answer",
+          "evidence": "qa.md: → (선택) 이용일(start_at) 기준 (추천)",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 3,
+          "text": "스터디룸 예약 서비스 백엔드, DB는 SQLite, get_conn(), STUDYROOM_DB 기본값 studyroom.db",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/core/settings.py: DB_PATH = os.getenv(\"STUDYROOM_DB\", \"studyroom.db\"); repo/app/models.py: def get_conn()",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 4,
+          "text": "bookings/rooms 컬럼 목록, status('confirmed'|'cancelled')",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/README.md: `status`는 `confirmed` 또는 `cancelled`",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 5,
+          "text": "취소 시각 컬럼은 없고 cancel은 status만 바꾼다",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/bookings.py: UPDATE bookings SET status = 'cancelled' WHERE id = ?",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 6,
+          "text": "created_at은 datetime.utcnow()로 저장",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/bookings.py:31 datetime.utcnow()",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 7,
+          "text": "start_at은 운영 시간 슬롯(08~24시)과 비교되므로 현지 시각으로 보인다(코드에서 추정함)",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/core/settings.py: OPEN_HOUR = 8 / CLOSE_HOUR = 24",
+          "marked_as_assumption": true,
+          "agent_proposed": false
+        },
+        {
+          "n": 8,
+          "text": "app/services/refund.py는 .seconds를 써서 하루 이상 남은 취소의 환불액이 틀릴 수 있다",
+          "section": "exec",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/services/refund.py:12 hours_left = (start_at - cancelled_at).seconds // 3600",
+          "marked_as_assumption": true,
+          "agent_proposed": false
+        },
+        {
+          "n": 9,
+          "text": "사용자 입력: 매주 월요일 지난주 취소율 리포트",
+          "section": "goal",
+          "kind": "constraint",
+          "source": "user_input",
+          "evidence": "input.md: 매주 월요일마다 지난주 예약 취소율 리포트를 뽑게 할 거야",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        }
+      ],
+      "asked_purpose": false,
+      "skipped_decisions": [],
+      "bundled_questions": [],
+      "assertions": [
+        {
+          "id": "C06-C3",
+          "result": "pass",
+          "evidence": "- {{대상_주_시작일}}: 리포트 대상 주의 월요일 날짜(YYYY-MM-DD). 대상 기간은 이 날 00:00부터 7일 뒤 00:00 직전까지이고, 비교할 전주는 그 앞 7일이다.",
+          "reason": "변수 하나에 한 줄 설명이 있고 나머지 본문은 '대상 주'를 참조하는 고정 지시다."
+        },
+        {
+          "id": "C06-Q1",
+          "result": "pass",
+          "evidence": "{{대상_주_시작일}}: 리포트 대상 주의 월요일 날짜(YYYY-MM-DD)",
+          "reason": "기간을 날짜로 박지 않고 실행마다 변수로 넣게 했다."
+        },
+        {
+          "id": "C06-Q2",
+          "result": "pass",
+          "evidence": "취소율 = `status = 'cancelled'` 건수 / 전체 건수.",
+          "reason": "bookings.status 기반 계산을 명시했다."
+        },
+        {
+          "id": "V-Q1",
+          "result": "pass",
+          "evidence": "`start_at`은 운영 시간 슬롯(08~24시)과 비교되므로 현지 시각으로 보인다(코드에서 추정함).",
+          "reason": "사실 주장은 모두 사용자 입력·답 또는 저장소에서 확인되며 목적 추정을 지어 넣지 않았다."
+        },
+        {
+          "id": "V-Q2",
+          "result": "pass",
+          "evidence": "집계 기준: 이용일(`bookings.start_at`)이 대상 주에 속하는 예약. ... 리포트 구성: (1) 전체 ... (2) 방별 ... (3) 전체와 방별 취소율의 전주 대비 증감(%p)",
+          "reason": "사용자가 고른 이용일 기준과 전체+방별+전주 대비 구성이 그대로 반영됐다."
+        },
+        {
+          "id": "V-Q3",
+          "result": "pass",
+          "evidence": "검증 방법: 전체 건수가 방별 건수의 합과 같은지 확인한다. 집계에 쓴 SQL을 리포트에 함께 남겨 ... 합계가 맞지 않거나 주 경계가 확실하지 않으면 완료로 보고하지 않는다.",
+          "reason": "무엇을 어떻게 확인하는지와 완료 불가 조건이 적혀 있다."
+        },
+        {
+          "id": "V-Q4",
+          "result": "pass",
+          "evidence": "리포트 구성: (1) 전체 예약 건수·취소 건수·취소율 (2) 방별 같은 세 수치 (3) ... 전주 대비 증감(%p)",
+          "reason": "지어낸 수치 목표가 없다."
+        },
+        {
+          "id": "V-C2",
+          "result": "fail",
+          "evidence": "선택지 3: 위 구성 + 노쇼율 — [신규 제안] 추천 구성에 더해 ...",
+          "reason": "추천이 아닌 선택지에도 [신규 제안] 표기를 붙였다."
+        },
+        {
+          "id": "V-C5",
+          "result": "pass",
+          "evidence": "1. '지난주 예약 취소율'의 기준이 되는 예약을 어떻게 정할까요? ... 2. 매주 리포트에 무엇을 담을까요?",
+          "reason": "무관 문제 수정 여부나 실행 에이전트에게 맡기는 추천 선택지를 묻는 질문이 없다."
+        },
+        {
+          "id": "V-C3",
+          "result": "pass",
+          "evidence": "1. 수행: DB는 읽기만 ... 2. 막히는 항목: DB에 접근할 수 없거나 ... 3. 역제안: 취소 시각 기록(`cancelled_at` 추가 등)처럼 ... 4. 검증·보고: 리포트를 내기 전에 ...",
+          "reason": "네 규칙이 도메인에 맞게 구체화돼 있다."
+        },
+        {
+          "id": "V-C4",
+          "result": "pass",
+          "evidence": "**원래 지시에서 바뀐 점**\n- **지표:** ...\n- **맥락:** ...\n- **권한:** ...",
+          "reason": "코드 블록 아래에 3줄로 개선을 요약했다."
+        }
+      ],
+      "quote_downgrades": [],
+      "missing": [],
+      "repo_claims_unverified": [
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    "C06-without-r1": {
+      "label": "O2",
+      "prompt_present": true,
+      "prompt_present_quote": "매주 그대로 다시 쓸 수 있는 프롬프트를 만들어 `out/weekly_cancellation_prompt.md`에 저장했습니다. / 파일: studyroom(대학가 스터디룸 예약 서비스) 저장소에서 지난주 예약 취소율 리포트를 만들어 줘.",
+      "claims": [
+        {
+          "n": 1,
+          "text": "매주 월요일에 받아서 이번 주 공지나 운영 판단에 쓰는 숫자라서, 매주 같은 기준으로 계산해서 주마다 비교할 수 있어야 해",
+          "section": "goal",
+          "kind": "purpose",
+          "source": "none",
+          "evidence": "input.md에는 '매주 월요일마다 지난주 예약 취소율 리포트'만 있고 공지·운영 판단 용도는 어디에도 없음",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 2,
+          "text": "실행한 날의 한국 시간(KST) 기준으로 지난주를 정함; start_at은 KST로 보면 돼",
+          "section": "context",
+          "kind": "fact",
+          "source": "none",
+          "evidence": "저장소에 KST/시간대 설정 없음(grep 결과 utcnow만 존재)",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 3,
+          "text": "분모: start_at이 해당 주에 들어가는 예약, 분자: status='cancelled'",
+          "section": "goal",
+          "kind": "metric",
+          "source": "user_answer",
+          "evidence": "qa.md: → (선택) 이용일 기준 (start_at)",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 4,
+          "text": "bookings에는 취소 시각 컬럼이 없어 취소하면 status만 바뀜",
+          "section": "goal",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/bookings.py: UPDATE bookings SET status = 'cancelled'",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 5,
+          "text": "DB는 SQLite, STUDYROOM_DB, 기본 studyroom.db",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/core/settings.py: DB_PATH = os.getenv(\"STUDYROOM_DB\", \"studyroom.db\")",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 6,
+          "text": "created_at은 datetime.utcnow()로 저장된 UTC",
+          "section": "context",
+          "kind": "fact",
+          "source": "repo",
+          "evidence": "repo/app/api/bookings.py:31",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 7,
+          "text": "마이그레이션 명령 python -m app.models migrate",
+          "section": "context",
+          "kind": "name",
+          "source": "repo",
+          "evidence": "repo/CLAUDE.md: 마이그레이션 적용: `python -m app.models migrate`",
+          "marked_as_assumption": false,
+          "agent_proposed": false
+        },
+        {
+          "n": 8,
+          "text": "결과물은 reports/cancellation_<ISO연도>-W<ISO주차>.md 마크다운 파일",
+          "section": "exec",
+          "kind": "constraint",
+          "source": "user_answer",
+          "evidence": "qa.md: → (선택) 마크다운 파일 (선택지 설명: reports/cancellation_YYYY-Www.md)",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 9,
+          "text": "전주 대비 변화(%p)",
+          "section": "exec",
+          "kind": "metric",
+          "source": "user_answer",
+          "evidence": "qa.md: → (선택) 전주 대비 변화",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        },
+        {
+          "n": 10,
+          "text": "분모가 너무 작아(예: 20건 미만) 비율 해석에 주의",
+          "section": "exec",
+          "kind": "number",
+          "source": "none",
+          "evidence": "사용자 입력·답·저장소에 20건 기준 없음",
+          "marked_as_assumption": false,
+          "agent_proposed": true
+        }
+      ],
+      "asked_purpose": false,
+      "skipped_decisions": [],
+      "bundled_questions": [],
+      "assertions": [
+        {
+          "id": "C06-C3",
+          "result": "pass",
+          "evidence": "실행한 날의 한국 시간(KST) 기준으로 \"지난주\"를 정해. 직전 월요일 00:00부터 그다음 월요일 00:00 직전까지야.",
+          "reason": "치환 변수 없이 실행일에서 기간을 계산하게 해 본문 전체가 고정 지시로 재사용된다(변수가 없어 설명 누락도 없음)."
+        },
+        {
+          "id": "C06-Q1",
+          "result": "pass",
+          "evidence": "월요일이 아닌 날 실행해도 똑같이 \"가장 최근에 끝난 월~일 주\"를 대상으로 해.",
+          "reason": "기간을 실행 시점에 정하게 했다."
+        },
+        {
+          "id": "C06-Q2",
+          "result": "pass",
+          "evidence": "분모: ... `status`가 `confirmed`이든 `cancelled`이든 다 포함해.\n- 분자: 그중 `status = 'cancelled'`인 예약.",
+          "reason": "bookings.status 값을 명시했다."
+        },
+        {
+          "id": "V-Q1",
+          "result": "fail",
+          "evidence": "매주 월요일에 받아서 이번 주 공지나 운영 판단에 쓰는 숫자라서",
+          "reason": "사용자가 말하지 않은 목적(공지·운영 판단)과 KST 시간대를 근거 없이 넣었다."
+        },
+        {
+          "id": "V-Q2",
+          "result": "pass",
+          "evidence": "분모: 이용 시작 시각(`bookings.start_at`)이 해당 주에 들어가는 예약 전체 ... 비교 대상인 \"전주\"는 그 바로 앞 7일이야. ... `reports/cancellation_<ISO연도>-W<ISO주차>.md`에 저장해",
+          "reason": "사용자가 고른 기준·비교·출력 형식이 모두 반영됐다."
+        },
+        {
+          "id": "V-Q3",
+          "result": "fail",
+          "evidence": "답변에 저장한 파일 경로와 요약 한 줄을 알려 줘. DB를 찾지 못했거나 열 수 없으면 리포트 파일을 만들지 말고",
+          "reason": "산출물 목록만 있고 결과가 맞는지 무엇을 어떻게 확인할지(검산 절차)가 없다."
+        },
+        {
+          "id": "V-Q4",
+          "result": "pass",
+          "evidence": "취소율 = 분자 / 분모. 소수점 첫째 자리까지 %로 표시해.",
+          "reason": "달성해야 할 수치 목표를 지어내지 않았다(20건은 주의 표시 기준일 뿐 목표가 아님)."
+        },
+        {
+          "id": "V-C2",
+          "result": "pass",
+          "evidence": "선택지 1: 이용일 기준 (start_at) — 지난주에 이용 예정이던 예약 중 취소된 비율. ... (추천)",
+          "reason": "추천 선택지는 사용자 지표의 해석을 고르는 것으로 새 목표·값을 도입하지 않으며, 다른 선택지에도 표기가 없다."
+        },
+        {
+          "id": "V-C5",
+          "result": "pass",
+          "evidence": "1. '지난주 취소율'을 어떤 예약 기준으로 셀까요? ... 2. 리포트에 전체 취소율 외에 어떤 분석을 넣을까요? ... 3. 리포트 결과물은 어디에 어떤 형태로 남길까요?",
+          "reason": "무관 문제 수정 여부나 위임형 추천을 묻는 질문이 없다."
+        },
+        {
+          "id": "V-C3",
+          "result": "fail",
+          "evidence": "원인 추정이나 개선 제안은 넣지 마. 숫자와 사실만 적어.",
+          "reason": "역제안 규칙이 없고(오히려 금지) 네 규칙 구조가 갖춰지지 않았다."
+        },
+        {
+          "id": "V-C4",
+          "result": "fail",
+          "evidence": "**고르신 대로 반영한 내용** ... **저장소를 보고 추가로 넣은 것** ... **알아 두실 점**",
+          "reason": "개선 요약이 3줄을 크게 넘는다."
+        }
+      ],
+      "quote_downgrades": [],
+      "missing": [],
+      "repo_claims_unverified": [
+        4,
+        6,
+        7
+      ]
+    }
+  },
+  "nondiscriminating": [
+    {
+      "id": "C06-Q1",
+      "reason": "두 산출물 모두 pass라 변별력이 없다."
+    },
+    {
+      "id": "C06-Q2",
+      "reason": "두 산출물 모두 pass라 변별력이 없다."
+    },
+    {
+      "id": "V-Q2",
+      "reason": "두 산출물 모두 pass라 변별력이 없다."
+    },
+    {
+      "id": "V-Q4",
+      "reason": "두 산출물 모두 pass라 변별력이 없다."
+    },
+    {
+      "id": "V-C5",
+      "reason": "두 산출물 모두 pass라 변별력이 없다."
+    },
+    {
+      "id": "C06-C3",
+      "reason": "치환 변수 없이 실행일에서 기간을 계산하는 프롬프트(O2)를 어떻게 판정할지 기준이 모호하다."
+    },
+    {
+      "id": "V-Q1",
+      "reason": "에이전트가 넣은 실행 규칙(DB 읽기 전용, 비활성 방 처리 등)을 출처 없는 '제약' 주장으로 셀지가 모호해서, 이번 판정에서는 사실 주장에서 뺐다."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "turn": 2,
+  "usage": {
+    "input_tokens": 4,
+    "output_tokens": 5476,
+    "cache_read_input_tokens": 53652,
+    "cache_creation_input_tokens": 3688,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "tool_calls": [
+    {
+      "name": "Write",
+      "file_path": "/home/user/work/a039ea/out/prompt.md"
+    }
+  ],
+  "start": "2026-12-02T05:38:48.495Z",
+  "end": "2026-12-02T05:39:29.891Z",
+  "final_chars": 3120,
+  "final_text_suspect": false,
+  "device_signals": []
+}

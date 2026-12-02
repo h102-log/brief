@@ -1,0 +1,22 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "같은 방·같은 시간대로 예약 요청이 동시에 두 건 들어오면 둘 다 겹침 검사를 통과할 수 있습니다(스키마 변경 불가라 DB 제약으로는 못 막음). 이 경우까지 막는 것을 이번 작업 범위에 넣을까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "동시 요청까지 막기 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"같은 방·같은 시간대로 예약 요청이 동시에 두 건 들어오면 둘 다 겹침 검사를 통과할 수 있습니다(스키마 변경 불가라 DB 제약으로는 못 막음). 이 경우까지 막는 것을 이번 작업 범위에 넣을까요?\"=\"동시 요청까지 막기 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:8a24490f33aa"
+}
