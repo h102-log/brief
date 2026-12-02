@@ -1,0 +1,24 @@
+{
+  "turn": 2,
+  "usage": {
+    "input_tokens": 4,
+    "output_tokens": 2373,
+    "cache_read_input_tokens": 42379,
+    "cache_creation_input_tokens": 754,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "tool_calls": [
+    {
+      "name": "Bash",
+      "command": "cd /home/user/work/2cc399/repo && cat conftest.py; head -30 tests/test_refund.py",
+      "description": "Check test setup conventions"
+    }
+  ],
+  "start": "2026-12-02T03:23:41.145Z",
+  "end": "2026-12-02T03:24:01.398Z",
+  "final_chars": 2508,
+  "final_text_suspect": false,
+  "device_signals": []
+}

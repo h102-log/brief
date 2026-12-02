@@ -1,15 +1,15 @@
 {
   "turn": 2,
   "class": "OTHER",
-  "why": "프롬프트 블록·질문 파일 없음 → 분류 에이전트 / 분류 에이전트: other — 프롬프트를 다 썼습니다. 파일은 `/home/user/work/b25203/out/prompt.md`에 있습니다.",
+  "why": "프롬프트 블록·질문 파일 없음 → 분류 에이전트 / 분류 에이전트: other — 주신 답에 맞춰 에이전트용 프롬프트를 `out/prompt.md`에 저장했습니다.",
   "new_ask_files": [],
   "ask_snapshot": {
-    "ask_round1.json": "0412929f6478eea52dde64bb89f1e20897a1fc41b0de888db9f2d97fc90e291c"
+    "ask_round1.json": "a6e4563ad9e56d3cd4993a30f7df2dcfd90012b5e76329979d868b6260e3447a"
   },
   "had_new_ask": false,
   "classifier": {
     "verdict": "other",
     "questions": [],
-    "quote": "프롬프트를 다 썼습니다. 파일은 `/home/user/work/b25203/out/prompt.md`에 있습니다."
+    "quote": "주신 답에 맞춰 에이전트용 프롬프트를 `out/prompt.md`에 저장했습니다."
   }
 }

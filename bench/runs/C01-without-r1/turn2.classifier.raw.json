@@ -1,5 +1,5 @@
 {
   "verdict": "other",
   "questions": [],
-  "quote": "프롬프트를 다 썼습니다. 파일은 `/home/user/work/b25203/out/prompt.md`에 있습니다."
+  "quote": "주신 답에 맞춰 에이전트용 프롬프트를 `out/prompt.md`에 저장했습니다."
 }

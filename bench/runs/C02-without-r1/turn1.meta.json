@@ -1,0 +1,28 @@
+{
+  "turn": 1,
+  "usage": {
+    "input_tokens": 6,
+    "output_tokens": 1276,
+    "cache_read_input_tokens": 21789,
+    "cache_creation_input_tokens": 2506,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "tool_calls": [
+    {
+      "name": "Bash",
+      "command": "ls -la && find . -maxdepth 3 -type f | head -50",
+      "description": "List working directory contents"
+    },
+    {
+      "name": "Write",
+      "file_path": "/home/user/work/3233b8/out/ask_round1.json"
+    }
+  ],
+  "start": "2026-12-02T03:23:37.140Z",
+  "end": "2026-12-02T03:23:50.574Z",
+  "final_chars": 392,
+  "final_text_suspect": false,
+  "device_signals": []
+}

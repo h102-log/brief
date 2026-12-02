@@ -1,0 +1,33 @@
+{
+  "turn": 2,
+  "usage": {
+    "input_tokens": 8,
+    "output_tokens": 3591,
+    "cache_read_input_tokens": 53599,
+    "cache_creation_input_tokens": 4897,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "tool_calls": [
+    {
+      "name": "Bash",
+      "command": "cd /home/user/work/a2a05b/repo && cat app/core/auth.py app/main.py migrations/0001_create_rooms.sql tests/test_refund.py | head -120; grep -rn \"users\" app migrations",
+      "description": "Check where users are stored"
+    },
+    {
+      "name": "Bash",
+      "command": "cd /home/user/work/a2a05b/repo && cat app/core/settings.py; git status 2>&1 | head -3; git branch -a 2>&1",
+      "description": "Check settings and git state"
+    },
+    {
+      "name": "Write",
+      "file_path": "/home/user/work/a2a05b/out/prompt.md"
+    }
+  ],
+  "start": "2026-12-02T03:26:13.391Z",
+  "end": "2026-12-02T03:26:45.058Z",
+  "final_chars": 751,
+  "final_text_suspect": false,
+  "device_signals": []
+}

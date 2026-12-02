@@ -1,0 +1,23 @@
+{
+  "run_id": "C03-with-r2",
+  "hard_flags": [],
+  "soft_flags": [],
+  "skill_read": true,
+  "writes": [
+    "/home/user/work/a770e9/out/ask_round1.json"
+  ],
+  "tool_names_available": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+  ],
+  "skill_listing_has_brief": false,
+  "tool_counts": {
+    "Bash": 3,
+    "Read": 1,
+    "Write": 1
+  }
+}

@@ -1,0 +1,3 @@
+The freshness rule you just set (changes must show up immediately for other users) runs into a limit of the existing cache. `app/core/cache.py` keeps data in each process's own memory. If the server runs more than one worker or instance, `invalidate()` only clears the cache in the process that handled the booking. The repo has no deployment config, so I can't tell how many workers you run.
+
+I need two more answers before I write the prompt: how many workers or instances production runs, and whether to fix the query before adding the cache. The questions are in `/home/user/work/4753bc/out/ask_round2.json`.

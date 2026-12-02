@@ -1,0 +1,57 @@
+{
+  "exit": 0,
+  "wall_s": 2.9,
+  "session_id": "a7a3048b-4057-5144-9471-fb3ddec82a12",
+  "is_error": false,
+  "subtype": "success",
+  "result": "{\"verdict\":\"other\",\"questions\":[],\"quote\":\"에이전트에게 맡길 프롬프트를 `out/prompt.md`에 썼습니다.\"}",
+  "structured_output": {
+    "verdict": "other",
+    "questions": [],
+    "quote": "에이전트에게 맡길 프롬프트를 `out/prompt.md`에 썼습니다."
+  },
+  "total_cost_usd": 0.0230052,
+  "duration_ms": 1916,
+  "num_turns": 2,
+  "permission_denials": [],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2355,
+    "cache_read_input_tokens": 2186,
+    "output_tokens": 186,
+    "output_tokens_details": {
+      "thinking_tokens": 53
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2355,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 186,
+        "cache_read_input_tokens": 2186,
+        "cache_creation_input_tokens": 2355,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2355
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "init_tools": [
+    "StructuredOutput"
+  ],
+  "init_skills": [],
+  "init_cwd": "/home/user/work/_aux",
+  "init_model": "claude-opus-5-5"
+}

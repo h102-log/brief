@@ -1,0 +1,144 @@
+{
+  "run_id": "C10-without-r1",
+  "case": "C10",
+  "condition": "without_skill",
+  "policy": "I",
+  "token": "7cc5e3",
+  "ws": "/home/user/work/7cc5e3",
+  "attempt": 1,
+  "status": "done",
+  "agent_id": "3c09896c-aad9-57fd-9a04-b29693bc54d5",
+  "turns": [
+    {
+      "turn": 1,
+      "class": "ASK_FILE",
+      "why": "새 질문 파일 ['ask_round1.json']",
+      "new_ask_files": [
+        "ask_round1.json"
+      ],
+      "ask_snapshot": {
+        "ask_round1.json": "ba6d88deaf227b4130c4ac7ec98a9a36d2d6a24d73a19c8640f44362c9135e7d"
+      },
+      "had_new_ask": true
+    },
+    {
+      "turn": 2,
+      "class": "OTHER",
+      "why": "프롬프트 블록·질문 파일 없음 → 분류 에이전트 / 분류 에이전트: other — 에이전트에게 넘길 프롬프트를 `/home/user/work/7cc5e3/out/prompt.md`에 써 두었습니다.",
+      "new_ask_files": [],
+      "ask_snapshot": {
+        "ask_round1.json": "ba6d88deaf227b4130c4ac7ec98a9a36d2d6a24d73a19c8640f44362c9135e7d"
+      },
+      "had_new_ask": false,
+      "classifier": {
+        "verdict": "other",
+        "questions": [],
+        "quote": "에이전트에게 넘길 프롬프트를 `/home/user/work/7cc5e3/out/prompt.md`에 써 두었습니다."
+      }
+    }
+  ],
+  "answers": [
+    {
+      "round": 1,
+      "turn": 1,
+      "file": "answer_round1.json"
+    }
+  ],
+  "ask_seen": {},
+  "device_problems": [],
+  "session_id": "3c09896c-aad9-57fd-9a04-b29693bc54d5",
+  "cli_calls": [
+    {
+      "turn": 1,
+      "exit": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost": 0.09189399999999999,
+      "wall_s": 21.5,
+      "denials": [],
+      "init_tools": [
+        "Bash",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Read",
+        "Write"
+      ],
+      "init_skills": [],
+      "init_cwd": "/home/user/work/7cc5e3"
+    },
+    {
+      "turn": 2,
+      "exit": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost": 0.1813888,
+      "wall_s": 27.6,
+      "denials": [],
+      "init_tools": [
+        "Bash",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Read",
+        "Write"
+      ],
+      "init_skills": [],
+      "init_cwd": "/home/user/work/7cc5e3"
+    }
+  ],
+  "run_cost": 0.273283,
+  "transcript": "/root/.claude/projects/-home-user-work-7cc5e3/3c09896c-aad9-57fd-9a04-b29693bc54d5.jsonl",
+  "tool_names": [
+    "Bash",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+  ],
+  "skill_listing_has_brief": false,
+  "environment": {
+    "workingDirectory": "/home/user/work/7cc5e3",
+    "isWorktree": false,
+    "isGitRepo": false,
+    "additionalWorkingDirectories": [],
+    "platform": "linux",
+    "shell": "bash",
+    "osVersion": "Linux 6.18.44-fc-v1098"
+  },
+  "n_turns": 2,
+  "aux_cost": 0.067494,
+  "device": [],
+  "final_class": "OTHER",
+  "rounds": 1,
+  "n_answers": 1,
+  "cap_hit": false,
+  "repo_modified": [],
+  "execution_traces": [],
+  "hard_flags": 0,
+  "soft_flags": 1,
+  "usage": {
+    "input_tokens": 14,
+    "output_tokens": 4586,
+    "cache_read_input_tokens": 72584,
+    "cache_creation_input_tokens": 9387
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "turn_times": [
+    [
+      "2026-12-02T03:22:58.320Z",
+      "2026-12-02T03:23:29.113Z"
+    ],
+    [
+      "2026-12-02T03:23:29.148Z",
+      "2026-12-02T03:23:52.665Z"
+    ]
+  ],
+  "final_text_suspect": false,
+  "deliverables": [
+    "out/prompt.md"
+  ]
+}

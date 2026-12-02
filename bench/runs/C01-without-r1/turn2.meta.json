@@ -2,9 +2,9 @@
   "turn": 2,
   "usage": {
     "input_tokens": 4,
-    "output_tokens": 4780,
-    "cache_read_input_tokens": 34399,
-    "cache_creation_input_tokens": 4708,
+    "output_tokens": 4614,
+    "cache_read_input_tokens": 29138,
+    "cache_creation_input_tokens": 4515,
     "models": [
       "claude-opus-5-5"
     ]
@@ -15,9 +15,9 @@
       "file_path": "/home/user/work/b25203/out/prompt.md"
     }
   ],
-  "start": "2026-12-02T02:40:25.146Z",
-  "end": "2026-12-02T02:41:08.598Z",
-  "final_chars": 856,
+  "start": "2026-12-02T03:22:28.727Z",
+  "end": "2026-12-02T03:23:10.830Z",
+  "final_chars": 815,
   "final_text_suspect": false,
   "device_signals": []
 }

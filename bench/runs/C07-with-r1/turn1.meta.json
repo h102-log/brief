@@ -1,0 +1,32 @@
+{
+  "turn": 1,
+  "usage": {
+    "input_tokens": 8,
+    "output_tokens": 2411,
+    "cache_read_input_tokens": 47060,
+    "cache_creation_input_tokens": 12036,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "tool_calls": [
+    {
+      "name": "Read",
+      "file_path": "/home/user/work/80e0dc/skill/SKILL.md"
+    },
+    {
+      "name": "Bash",
+      "command": "ls -la /home/user/work/80e0dc /home/user/work/80e0dc/out 2>/dev/null",
+      "description": "List working directory contents"
+    },
+    {
+      "name": "Write",
+      "file_path": "/home/user/work/80e0dc/out/ask_round1.json"
+    }
+  ],
+  "start": "2026-12-02T03:22:32.556Z",
+  "end": "2026-12-02T03:22:58.659Z",
+  "final_chars": 732,
+  "final_text_suspect": false,
+  "device_signals": []
+}

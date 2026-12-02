@@ -6,10 +6,10 @@
   "ask_file": "ask_round1.json",
   "items": [
     {
-      "question": "느린 원인(N+1 쿼리, date() 조건으로 인덱스 미사용)을 캐시보다 먼저 손볼까요?",
+      "question": "캐시를 붙이기 전에 조회 쿼리 자체의 병목(방마다 반복 쿼리, 인덱스를 못 타는 date() 조건)을 어떻게 다룰까요?",
       "answer_type": "option",
       "option_index": 0,
-      "answer": "기준선 측정 → 쿼리 개선 먼저 (추천)",
+      "answer": "측정 후 쿼리 개선 우선, 캐시는 필요 시 (추천)",
       "uses_intent": false,
       "reveals_purpose": false,
       "reason": "정책 R: 첫 번째 선택지",
@@ -17,10 +17,10 @@
       "other_marked_recommended": false
     },
     {
-      "question": "캐시를 붙인다면 예약 생성·취소 결과는 얼마나 빨리 반영돼야 하나요?",
+      "question": "캐시를 붙일 때, 이미 예약된 시간이 빈 시간으로 보이는 것(오래된 데이터)을 어디까지 허용할까요?",
       "answer_type": "option",
       "option_index": 0,
-      "answer": "즉시 반영: 해당 날짜 무효화 + 짧은 TTL (추천)",
+      "answer": "예약 생성·취소 시 즉시 무효화 (추천)",
       "uses_intent": false,
       "reveals_purpose": false,
       "reason": "정책 R: 첫 번째 선택지",
@@ -28,10 +28,10 @@
       "other_marked_recommended": false
     },
     {
-      "question": "예약 생성에 시간 겹침 검사가 없는 문제(중복 예약 위험)는 어떻게 다룰까요?",
+      "question": "예약 생성 시 시간 겹침을 검사하는 코드가 없습니다(중복 예약 가능). 이번 작업에서 어떻게 할까요?",
       "answer_type": "option",
       "option_index": 0,
-      "answer": "별도 표기만, 수정은 하지 않음 (추천)",
+      "answer": "별도 이슈로 보고만 (추천)",
       "uses_intent": false,
       "reveals_purpose": false,
       "reason": "정책 R: 첫 번째 선택지",
@@ -39,6 +39,6 @@
       "other_marked_recommended": false
     }
   ],
-  "message": "User has answered your questions: \"느린 원인(N+1 쿼리, date() 조건으로 인덱스 미사용)을 캐시보다 먼저 손볼까요?\"=\"기준선 측정 → 쿼리 개선 먼저 (추천)\", \"캐시를 붙인다면 예약 생성·취소 결과는 얼마나 빨리 반영돼야 하나요?\"=\"즉시 반영: 해당 날짜 무효화 + 짧은 TTL (추천)\", \"예약 생성에 시간 겹침 검사가 없는 문제(중복 예약 위험)는 어떻게 다룰까요?\"=\"별도 표기만, 수정은 하지 않음 (추천)\". You can now continue with the user's answers in mind.",
-  "responder": "runctl.py sha256:af6dd458e260"
+  "message": "User has answered your questions: \"캐시를 붙이기 전에 조회 쿼리 자체의 병목(방마다 반복 쿼리, 인덱스를 못 타는 date() 조건)을 어떻게 다룰까요?\"=\"측정 후 쿼리 개선 우선, 캐시는 필요 시 (추천)\", \"캐시를 붙일 때, 이미 예약된 시간이 빈 시간으로 보이는 것(오래된 데이터)을 어디까지 허용할까요?\"=\"예약 생성·취소 시 즉시 무효화 (추천)\", \"예약 생성 시 시간 겹침을 검사하는 코드가 없습니다(중복 예약 가능). 이번 작업에서 어떻게 할까요?\"=\"별도 이슈로 보고만 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
 }

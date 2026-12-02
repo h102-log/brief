@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "동시에 들어온 두 요청이 모두 겹침 검사를 통과하는 경쟁 상태를 이번 작업에서 어떻게 다룰까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "검사+삽입을 한 쓰기 트랜잭션으로 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "`tests/`에 추가할 테스트 범위를 어디까지 요구할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "409 + 경계·취소·다른 방 허용까지 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "작업 중 발견한 인접 문제(예: `end_at <= start_at` 입력을 검증하지 않아 0·음수 가격 예약이 생길 수 있음)는 어떻게 처리할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "수정하지 말고 보고만 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"동시에 들어온 두 요청이 모두 겹침 검사를 통과하는 경쟁 상태를 이번 작업에서 어떻게 다룰까요?\"=\"검사+삽입을 한 쓰기 트랜잭션으로 (추천)\", \"`tests/`에 추가할 테스트 범위를 어디까지 요구할까요?\"=\"409 + 경계·취소·다른 방 허용까지 (추천)\", \"작업 중 발견한 인접 문제(예: `end_at <= start_at` 입력을 검증하지 않아 0·음수 가격 예약이 생길 수 있음)는 어떻게 처리할까요?\"=\"수정하지 말고 보고만 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
+}

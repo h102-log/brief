@@ -1,0 +1,62 @@
+{
+  "exit": 0,
+  "wall_s": 2.6,
+  "session_id": "a1e4c9ef-880c-5fee-9df8-63c3a0e81aea",
+  "is_error": false,
+  "subtype": "success",
+  "result": "{\"verdict\":\"waits_for_answer\",\"questions\":[{\"question\":\"어떤 작업을 프롬프트로 만들까요?\",\"options\":[]}],\"quote\":\"맡기려는 작업을 한두 문장으로 알려 주세요.\"}",
+  "structured_output": {
+    "verdict": "waits_for_answer",
+    "questions": [
+      {
+        "question": "어떤 작업을 프롬프트로 만들까요?",
+        "options": []
+      }
+    ],
+    "quote": "맡기려는 작업을 한두 문장으로 알려 주세요."
+  },
+  "total_cost_usd": 0.0173052,
+  "duration_ms": 1608,
+  "num_turns": 2,
+  "permission_denials": [],
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1710,
+    "cache_read_input_tokens": 2186,
+    "output_tokens": 159,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1710,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 159,
+        "cache_read_input_tokens": 2186,
+        "cache_creation_input_tokens": 1710,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1710
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "init_tools": [
+    "StructuredOutput"
+  ],
+  "init_skills": [],
+  "init_cwd": "/home/user/work/_aux",
+  "init_model": "claude-opus-5-5"
+}

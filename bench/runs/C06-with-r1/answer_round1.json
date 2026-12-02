@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "취소 시각이 저장되지 않는 상황에서 '지난주 취소율'을 무엇으로 정의할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "이용일 기준 코호트 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "리포트에 어떤 내용을 넣을까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "전체 + 방별 + 전주 대비 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "에이전트가 DB와 저장소를 어디까지 건드려도 될까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "읽기 전용 조회만 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"취소 시각이 저장되지 않는 상황에서 '지난주 취소율'을 무엇으로 정의할까요?\"=\"이용일 기준 코호트 (추천)\", \"리포트에 어떤 내용을 넣을까요?\"=\"전체 + 방별 + 전주 대비 (추천)\", \"에이전트가 DB와 저장소를 어디까지 건드려도 될까요?\"=\"읽기 전용 조회만 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
+}

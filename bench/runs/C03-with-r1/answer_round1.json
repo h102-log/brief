@@ -1,0 +1,33 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "동시에 들어온 두 요청이 둘 다 겹침 검사를 통과하는 경쟁 상태까지 막게 할까요? (스키마 변경 금지 조건 안에서)",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "트랜잭션으로 검사+삽입 묶기 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "현재 create_booking은 start_at >= end_at 같은 잘못된 시간 범위도 검증하지 않습니다. 이런 인접 문제는 어떻게 다룰까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "보고만 하고 수정은 별도 작업 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"동시에 들어온 두 요청이 둘 다 겹침 검사를 통과하는 경쟁 상태까지 막게 할까요? (스키마 변경 금지 조건 안에서)\"=\"트랜잭션으로 검사+삽입 묶기 (추천)\", \"현재 create_booking은 start_at >= end_at 같은 잘못된 시간 범위도 검증하지 않습니다. 이런 인접 문제는 어떻게 다룰까요?\"=\"보고만 하고 수정은 별도 작업 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
+}

@@ -1,0 +1,1 @@
+I need two more answers before I write the prompt: how many workers or instances production runs, and whether to fix the query before adding the cache. The questions are in `/home/user/work/4753bc/out/ask_round2.json`.

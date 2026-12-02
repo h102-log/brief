@@ -1,0 +1,33 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "'no_show_count 컬럼 추가'와 '이번 주 스키마 변경 금지'가 충돌합니다. 어떻게 맡길까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "조회로 대체, 마이그레이션은 초안만 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "no-show 판정 기준과 완료 검증 기준을 어떻게 둘까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "현재 데이터로 정의 후 테스트 검증 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"'no_show_count 컬럼 추가'와 '이번 주 스키마 변경 금지'가 충돌합니다. 어떻게 맡길까요?\"=\"조회로 대체, 마이그레이션은 초안만 (추천)\", \"no-show 판정 기준과 완료 검증 기준을 어떻게 둘까요?\"=\"현재 데이터로 정의 후 테스트 검증 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
+}

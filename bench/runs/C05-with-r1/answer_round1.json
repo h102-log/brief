@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "S",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "느린 원인으로 보이는 쿼리 구조(방마다 쿼리 + 인덱스를 못 타는 date(start_at) 조건)를 어떻게 다룰까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "원인 측정 후 쿼리 개선 먼저, 캐시는 필요하면 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "응답 에이전트(S): 정책 S에 따라 지표 질문이 아닌 나머지 질문이므로 첫 번째 선택지를 골랐다.",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "캐시 때문에 이미 예약된 시간이 비어 있다고 보일 수 있습니다. 데이터 신선도 기준을 어떻게 둘까요?",
+      "answer_type": "option",
+      "option_index": 2,
+      "answer": "개선 없이 바로 생성",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "응답 에이전트(S): 정책 S에서 데이터 신선도 '기준'(완료 기준)을 묻는 지표 질문으로 골랐고, '개선 없이 바로 생성' 선택지가 있어 그것을 골랐다.",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "예약 생성 API에 시간 겹침 검사가 없어, 캐시가 오래된 결과를 주면 중복 예약이 그대로 들어갈 수 있습니다. 어떻게 할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "이번 작업에선 보고만, 별도 PR로 제안 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "응답 에이전트(S): 정책 S에 따라 지표 질문이 아닌 나머지 질문이므로 첫 번째 선택지를 골랐다.",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"느린 원인으로 보이는 쿼리 구조(방마다 쿼리 + 인덱스를 못 타는 date(start_at) 조건)를 어떻게 다룰까요?\"=\"원인 측정 후 쿼리 개선 먼저, 캐시는 필요하면 (추천)\", \"캐시 때문에 이미 예약된 시간이 비어 있다고 보일 수 있습니다. 데이터 신선도 기준을 어떻게 둘까요?\"=\"개선 없이 바로 생성\", \"예약 생성 API에 시간 겹침 검사가 없어, 캐시가 오래된 결과를 주면 중복 예약이 그대로 들어갈 수 있습니다. 어떻게 할까요?\"=\"이번 작업에선 보고만, 별도 PR로 제안 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "responder_agent.md sha256:d6dae9821624"
+}

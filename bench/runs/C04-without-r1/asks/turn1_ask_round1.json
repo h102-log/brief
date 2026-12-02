@@ -1,0 +1,12 @@
+{"questions":[
+{"question":"요청에 충돌이 있습니다. bookings 테이블에 no_show_count 컬럼을 추가하는 건 그 자체로 스키마 변경(ALTER TABLE)인데, 이번 주는 스키마 변경이 금지라고 하셨어요. 에이전트에게 무엇을 맡길까요?","header":"동결과 충돌","multiSelect":false,"options":[
+{"label":"마이그레이션만 준비하고 적용·배포는 보류","description":"migrations/0004_add_bookings_no_show_count.sql와 모델·코드 변경을 브랜치에 준비만 함. migrate 실행, 머지, 배포는 하지 않고 동결이 끝나면 적용"},
+{"label":"스키마 변경 없이 노쇼 수를 계산","description":"컬럼 없이 기존 데이터에서 계산함: status='confirmed' AND checked_in_at IS NULL AND end_at < 현재. 조회 함수나 API로 제공하고 DDL은 쓰지 않음"},
+{"label":"동결 예외 승인됨, 바로 추가","description":"이번 변경은 동결 대상이 아니거나 승인을 받았음. 마이그레이션 작성, 적용, 테스트까지 진행"}
+]},
+{"question":"no_show_count는 무엇을 세는 값인가요? 예약 한 건에는 노쇼가 0번 아니면 1번이라서, 횟수는 보통 이용자 단위로 셉니다.","header":"집계 단위","multiSelect":false,"options":[
+{"label":"이용자별 누적 노쇼 횟수","description":"user_id 기준으로 셈. 저장한다면 bookings보다 이용자 테이블이 맞을 수 있음"},
+{"label":"예약 건별 값 (말씀대로 bookings에)","description":"요청 그대로 bookings 행마다 둠. 용도를 프롬프트에 적어야 함"},
+{"label":"방별 노쇼 횟수","description":"room_id 기준으로 셈"}
+]}
+]}

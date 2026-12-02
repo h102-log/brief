@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "동시에 들어온 두 요청이 같은 시간대를 모두 통과하는 경우(검사 후 삽입 사이 경쟁)를 어디까지 막을까요? 스키마 변경은 하지 않습니다.",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "트랜잭션으로 검사·삽입 직렬화 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "추가할 테스트에 어떤 경우를 넣을까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "경계·취소·다른 방까지 포함 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "start_at >= end_at 같은 잘못된 구간 입력이나 이미 DB에 있는 겹치는 예약처럼, 범위 밖 문제를 발견하면 어떻게 할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "보고·제안만, 이번 변경엔 미포함 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"동시에 들어온 두 요청이 같은 시간대를 모두 통과하는 경우(검사 후 삽입 사이 경쟁)를 어디까지 막을까요? 스키마 변경은 하지 않습니다.\"=\"트랜잭션으로 검사·삽입 직렬화 (추천)\", \"추가할 테스트에 어떤 경우를 넣을까요?\"=\"경계·취소·다른 방까지 포함 (추천)\", \"start_at >= end_at 같은 잘못된 구간 입력이나 이미 DB에 있는 겹치는 예약처럼, 범위 밖 문제를 발견하면 어떻게 할까요?\"=\"보고·제안만, 이번 변경엔 미포함 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
+}

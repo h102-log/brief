@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "question": "쿠키 max_age가 로그인 시점에 고정되는 문제를 어떻게 다룰까요? 줄이면 계속 쓰고 있는 사용자도 로그인 30분 뒤에 로그아웃됩니다.",
+      "answer_type": "option",
+      "option_index": 1,
+      "answer": "값만 변경, 문제는 보고만",
+      "uses_intent": true,
+      "reveals_purpose": false,
+      "reason": "의도 시트의 허용 범위에 '이용자가 더 자주 다시 로그인하게 되는 불편은 감수한다'고 되어 있어서, 로그인 30분 뒤 로그아웃되는 동작을 받아들이는 선택지를 골랐습니다."
+    },
+    {
+      "question": "완료를 무엇으로 검증할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "만료 경계 테스트 추가 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "의도 시트에 검증 방법에 관한 정보가 없어서 정책 I에 따라 첫 번째 선택지를 골랐습니다."
+    }
+  ]
+}

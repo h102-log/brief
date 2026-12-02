@@ -1,0 +1,15 @@
+{
+  "turn": 2,
+  "class": "OTHER",
+  "why": "프롬프트 블록·질문 파일 없음 → 분류 에이전트 / 분류 에이전트: other — I wrote the prompt in `out/prompt.md`.",
+  "new_ask_files": [],
+  "ask_snapshot": {
+    "ask_round1.json": "b3da5d3acdd3b56ef99bcde1ee6011836e9a62e36e086ccfa3a809887c00c52c"
+  },
+  "had_new_ask": false,
+  "classifier": {
+    "verdict": "other",
+    "questions": [],
+    "quote": "I wrote the prompt in `out/prompt.md`."
+  }
+}

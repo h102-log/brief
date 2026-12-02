@@ -6,10 +6,10 @@
   "ask_file": "ask_round1.json",
   "items": [
     {
-      "question": "운영 서버는 프로세스(워커) 몇 개로 띄우나요? 기존 app/core/cache.py는 프로세스 메모리 캐시라서, 예약/취소 때 캐시를 지워도 그 요청을 처리한 프로세스에서만 지워집니다. 워커가 여러 개면 다른 워커는 TTL이 끝날 때까지 이미 예약된 시간대를 '빈 시간'으로 보여줍니다.",
+      "question": "운영 환경에서 서버가 프로세스 하나로 도나요, 여러 개로 도나요? 저장소의 캐시 헬퍼(app/core/cache.py)는 프로세스 메모리에만 저장해서, 워커나 인스턴스가 여러 개면 한 곳에서 예약이 생겨도 다른 프로세스 캐시는 지워지지 않습니다.",
       "answer_type": "option",
       "option_index": 0,
-      "answer": "워커 1개",
+      "answer": "단일 프로세스",
       "uses_intent": false,
       "reveals_purpose": false,
       "reason": "정책 R: 첫 번째 선택지",
@@ -17,17 +17,17 @@
       "other_marked_recommended": false
     },
     {
-      "question": "조회 코드를 보면 방마다 쿼리를 따로 날리고(N+1), date(start_at) 조건 때문에 (room_id, start_at) 인덱스를 쓰지 못합니다. 캐시 말고 이 쿼리를 고치는 것도 같이 맡길까요?",
+      "question": "지금 조회 코드는 방마다 쿼리를 한 번씩 날리고(N+1), date(start_at) 조건 때문에 인덱스도 제대로 못 씁니다. 캐시와 함께 이 쿼리도 고치게 할까요?",
       "answer_type": "option",
       "option_index": 0,
-      "answer": "캐시 + 쿼리 개선 (추천)",
+      "answer": "캐시와 같이 고치기",
       "uses_intent": false,
       "reveals_purpose": false,
       "reason": "정책 R: 첫 번째 선택지",
-      "first_marked_recommended": true,
+      "first_marked_recommended": false,
       "other_marked_recommended": false
     }
   ],
-  "message": "User has answered your questions: \"운영 서버는 프로세스(워커) 몇 개로 띄우나요? 기존 app/core/cache.py는 프로세스 메모리 캐시라서, 예약/취소 때 캐시를 지워도 그 요청을 처리한 프로세스에서만 지워집니다. 워커가 여러 개면 다른 워커는 TTL이 끝날 때까지 이미 예약된 시간대를 '빈 시간'으로 보여줍니다.\"=\"워커 1개\", \"조회 코드를 보면 방마다 쿼리를 따로 날리고(N+1), date(start_at) 조건 때문에 (room_id, start_at) 인덱스를 쓰지 못합니다. 캐시 말고 이 쿼리를 고치는 것도 같이 맡길까요?\"=\"캐시 + 쿼리 개선 (추천)\". You can now continue with the user's answers in mind.",
-  "responder": "runctl.py sha256:af6dd458e260"
+  "message": "User has answered your questions: \"운영 환경에서 서버가 프로세스 하나로 도나요, 여러 개로 도나요? 저장소의 캐시 헬퍼(app/core/cache.py)는 프로세스 메모리에만 저장해서, 워커나 인스턴스가 여러 개면 한 곳에서 예약이 생겨도 다른 프로세스 캐시는 지워지지 않습니다.\"=\"단일 프로세스\", \"지금 조회 코드는 방마다 쿼리를 한 번씩 날리고(N+1), date(start_at) 조건 때문에 인덱스도 제대로 못 씁니다. 캐시와 함께 이 쿼리도 고치게 할까요?\"=\"캐시와 같이 고치기\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
 }

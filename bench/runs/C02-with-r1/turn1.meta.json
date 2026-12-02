@@ -1,0 +1,23 @@
+{
+  "turn": 1,
+  "usage": {
+    "input_tokens": 4,
+    "output_tokens": 150,
+    "cache_read_input_tokens": 13901,
+    "cache_creation_input_tokens": 10066,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "tool_calls": [
+    {
+      "name": "Read",
+      "file_path": "/home/user/work/752103/skill/SKILL.md"
+    }
+  ],
+  "start": "2026-12-02T03:24:05.961Z",
+  "end": "2026-12-02T03:24:08.804Z",
+  "final_chars": 79,
+  "final_text_suspect": false,
+  "device_signals": []
+}

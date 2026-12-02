@@ -1,0 +1,44 @@
+{
+  "round": 1,
+  "turn": 1,
+  "policy": "R",
+  "source": "file",
+  "ask_file": "ask_round1.json",
+  "items": [
+    {
+      "question": "받는 에이전트는 내부 자료를 못 보는데, 우리 제품과 경쟁사 3곳을 프롬프트에 어떻게 넣을까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "우리 제품·경쟁사 이름을 프롬프트에 명시 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "회의 자료의 완료 기준을 무엇으로 둘까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "출처·확인일 붙은 비교표 + 시사점 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    },
+    {
+      "question": "내부 원가·매출 데이터 없이 에이전트가 어디까지 의견을 내게 할까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "시사점·회의 질문까지, 가격 추천은 금지 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "정책 R: 첫 번째 선택지",
+      "first_marked_recommended": true,
+      "other_marked_recommended": false
+    }
+  ],
+  "message": "User has answered your questions: \"받는 에이전트는 내부 자료를 못 보는데, 우리 제품과 경쟁사 3곳을 프롬프트에 어떻게 넣을까요?\"=\"우리 제품·경쟁사 이름을 프롬프트에 명시 (추천)\", \"회의 자료의 완료 기준을 무엇으로 둘까요?\"=\"출처·확인일 붙은 비교표 + 시사점 (추천)\", \"내부 원가·매출 데이터 없이 에이전트가 어디까지 의견을 내게 할까요?\"=\"시사점·회의 질문까지, 가격 추천은 금지 (추천)\". You can now continue with the user's answers in mind.",
+  "responder": "runctl.py sha256:0ceeec007cbe"
+}

@@ -1,9 +1,8 @@
-Now exploring the repo read-only.
+Now explore the repo.
 
-저장소를 읽기 전용으로 살펴봤고, 프롬프트를 쓰기 전에 정할 것 세 가지를 `out/ask_round1.json`에 질문으로 올렸습니다.
+저장소에서 확인한 내용입니다(읽기만 했습니다):
+- `app/api/availability.py`의 `get_availability`는 활성화된 방마다 `bookings`를 따로 조회합니다(N+1 쿼리). 조회 조건도 `date(start_at) = ?`라서 `idx_bookings_room_start (room_id, start_at)` 인덱스를 제대로 쓰지 못할 가능성이 큽니다.
+- `app/core/cache.py`에 프로세스 메모리 TTL 캐시인 `ttl_cache`와 `invalidate(prefix)`가 이미 있고, `rooms.py`에서 쓰고 있습니다. 하지만 `bookings.py`의 예약 생성·취소에는 캐시를 지우는 코드가 없습니다.
+- `create_booking`은 시간이 겹치는지 검사하지 않습니다. availability 관련 테스트도 없습니다.
 
-1. **캐시 전에 쿼리부터 고칠지**: 느린 원인은 방마다 쿼리를 보내는 N+1 구조와 인덱스를 못 쓰게 하는 `date()` 조건으로 보입니다.
-2. **예약 반영 속도**: 캐시를 붙이면 예약 생성·취소가 얼마나 빨리 조회 결과에 보여야 하는지 정해야 합니다.
-3. **중복 예약 위험의 처리 범위**: 예약 생성에 시간 겹침 검사가 없어서, 캐시가 오래된 결과를 보여 주면 중복 예약으로 이어질 수 있습니다.
-
-각 질문의 첫 번째 선택지가 추천안이라 그대로 넘기면 추천안이 적용됩니다. 답을 주시면 그걸 반영해 최종 프롬프트를 만들겠습니다.
+질문 세 개를 `/home/user/work/71c2dd/out/ask_round1.json`에 저장했습니다. 고르시면 바로 다음 단계로 넘어가겠습니다.

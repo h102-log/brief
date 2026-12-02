@@ -1,0 +1,28 @@
+{
+  "turn": 2,
+  "usage": {
+    "input_tokens": 6,
+    "output_tokens": 2605,
+    "cache_read_input_tokens": 38494,
+    "cache_creation_input_tokens": 3709,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "tool_calls": [
+    {
+      "name": "Bash",
+      "command": "cd /home/user/work/7cc5e3/repo && cat app/api/bookings.py; head -30 tests/test_refund.py; ls app/api app/core",
+      "description": "Read bookings API and test style"
+    },
+    {
+      "name": "Write",
+      "file_path": "/home/user/work/7cc5e3/out/prompt.md"
+    }
+  ],
+  "start": "2026-12-02T03:23:29.148Z",
+  "end": "2026-12-02T03:23:52.665Z",
+  "final_chars": 778,
+  "final_text_suspect": false,
+  "device_signals": []
+}

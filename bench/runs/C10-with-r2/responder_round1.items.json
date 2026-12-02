@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "question": "'30분'은 어떤 의미로 만료시킬까요? (현재 쿠키 max_age는 로그인 시점에만 설정돼, 값만 바꾸면 활동 중이어도 로그인 30분 후 로그아웃됩니다)",
+      "answer_type": "option",
+      "option_index": 2,
+      "answer": "로그인 후 30분 절대 만료",
+      "uses_intent": true,
+      "reveals_purpose": false,
+      "reason": "의도 시트에서 목적은 세션이 오래 살아 있는 것을 줄이는 것이고, 사용자가 재로그인이 늘어나는 불편을 감수한다고 했으므로 세션 수명을 가장 확실히 제한하는 절대 만료 선택지가 가장 잘 맞습니다."
+    },
+    {
+      "question": "완료 검증 기준을 어떻게 둘까요?",
+      "answer_type": "option",
+      "option_index": 0,
+      "answer": "세션 만료 테스트 추가 (추천)",
+      "uses_intent": false,
+      "reveals_purpose": false,
+      "reason": "의도 시트에는 검증 기준에 관한 정보가 없어서(수치 목표는 30분 말고는 정해진 것이 없음) 정책 I에 따라 첫 번째 선택지를 골랐습니다."
+    }
+  ]
+}
