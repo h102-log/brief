@@ -76,6 +76,20 @@
 
 1차에 하지 못한 H-1(질문이 사람의 결정이 필요한 것이었는가)을 합니다. H-3(새 라벨이 헷갈리지 않는가)도 함께 봅니다.
 
+## 멈춤 1의 결정 (2026-12-02, 사용자)
+
+| 결정 | 답 |
+|---|---|
+| "기계적 완료보다 실제 가치 우선" 지시의 위치 | 목표 절에서 빼고 실행·검증 규칙 4로 옮긴다 |
+| 건너뛰기 동작 | 그 질문과 거기서 갈라지는 추가 질문만 건너뛴다 |
+| 진행 | 이대로 고정하고 실행한다. 사전 점검 뒤 추정 비용이 25달러를 넘으면 멈춘다 |
+
+세 답 모두 검토를 반영한 수정안과 같아, 확인 뒤 스킬을 더 고치지 않았습니다.
+
 ## 고정
 
-(해시는 사용자 확인 뒤 채웁니다.)
+- 스킬 스냅샷 `bench/r2/fixed/skill_snapshot/SKILL.md` sha256: `b1b600320676d73781fe770cf39df822555664935cdfebd4a987ce4e162ede86` (저장소 루트 `SKILL.md`와 같은 파일)
+- 해시 목록 `bench/r2/fixed/MANIFEST.sha256`: 158개 파일(`r2/fixed`, `fixtures`, `tools`, `PLAN.md`), 루트 `606ad191edc63a894845d9e0488d8d00c9ffd83625c17ec668e6369877fbb309`
+- 확인: `bash bench/tools/verify_fixed.sh r2/fixed`
+- 실행 환경 변수: `BENCH_FIXED=/home/user/brief/bench/r2/fixed`, `BENCH_OUT=/home/user/.bench-out-r2`, `BENCH_PKT_ROOT=/home/user/.grading-packets-r2`. 작업공간은 1차와 같은 `/home/user/work/<토큰>`이고 토큰은 새 시드로 만들어 1차와 겹치지 않습니다.
+- 이 뒤로 `bench/r2/fixed/`와 판정 기준은 바꾸지 않습니다. 장치(`tools/`)를 고쳐야 하면 아래에 "장치 수정"으로 기록하고 해시 목록을 갱신합니다.
