@@ -9,7 +9,7 @@ class Settings:
     SESSION_TTL_MINUTES = 120
 
     # 예약 단위(분)와 운영 시간
-    SLOT_MINUTES = 30
+    SLOT_MINUTES = 60
     OPEN_HOUR = 8
     CLOSE_HOUR = 24
 

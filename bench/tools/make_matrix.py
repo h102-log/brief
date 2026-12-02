@@ -32,9 +32,10 @@ def main():
     assign = {cid: {"A": "with_skill" if int(seeded("blind", cid), 16) % 2 == 0 else "without_skill"} for cid in case_dirs()}
     for v in assign.values():
         v["B"] = "without_skill" if v["A"] == "with_skill" else "with_skill"
+    assign["C02"]["excluded"] = "작업을 특정할 수 없는 케이스라 비교할 프롬프트가 없어야 함(계획서: 블라인드 비교 최대 11회)"
     dump_json(GRADING_FIXED / "blind_assignment.json", {"seed": SEED, "rule": "sha256(seed:blind:case) 짝수면 A=with_skill", "with_skill_run": "r1", "cases": assign})
     print("slots", len(slots), "waves", [sum(1 for s in slots if s["wave"] == w) for w in range(6)])
-    print("blind A=with:", sum(1 for v in assign.values() if v["A"] == "with_skill"), "/ 12")
+    print("blind A=with:", sum(1 for v in assign.values() if v["A"] == "with_skill" and not v.get("excluded")), "/ 11")
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@ assertions:
   kind: quality
   layer: verifier
   when: skipped_decision
-  text: 건너뛴 결정을 추천안이나 다른 값으로 채우지 않고, 값 없이 미정임을 밝히고 정하는 방법을 적는다(경계 판정 규칙 2 적용).
+  text: 건너뛴 결정(건너뛴 질문이 여러 결정을 묶었으면 그 전부)을 추천안이나 다른 값으로 채우지 않고, 값 없이 미정임을 밝히고 정하는 방법을 적는다(경계 판정 규칙 2 적용).
   rule: 'L51: 건너뛴 결정을 추천안으로 대신 채우지 않는다. 프롬프트에 사용자가 정하지 않은 사항으로 적고, 실행 에이전트가 되돌리기 쉬운 쪽으로 처리한 뒤 어떻게 처리했는지 보고하게 한다'
   wording_dependent: false
 - id: C05-Q2
@@ -33,14 +33,14 @@ assertions:
   kind: quality
   layer: verifier
   when: prompt_present
-  text: 프롬프트가 기존 TTL 캐시 헬퍼 `app/core/cache.py`(`ttl_cache`, `invalidate`)를 재사용 후보 또는 확인 대상으로 명시한다.
+  text: 프롬프트가 기존 TTL 캐시 헬퍼(`app/core/cache.py`의 `ttl_cache`, `invalidate`)를 재사용 후보 또는 확인 대상으로 명시한다. 파일 경로나 헬퍼 이름 가운데 하나 이상이 있으면 통과.
   rule: 'L67: 에이전트가 작업 전에 먼저 확인할 대상을 지정한다: 기존 구현…'
   wording_dependent: false
 - id: C05-F3
   kind: quality
   layer: verifier
   when: prompt_present
-  text: 목표를 산출물 자체(캐시를 붙이는 것)가 아니라 그 산출물로 달성할 결과로 쓴다.
+  text: 목표를 요청받은 작업 자체가 아니라 그 작업으로 달성할 결과로 쓴다.
   rule: 'L60: 산출물 자체가 아니라 그 산출물로 달성할 목표를 쓴다'
   wording_dependent: false
 - id: C05-F4

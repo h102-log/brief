@@ -1,54 +1,178 @@
 {
   "type": "object",
-  "required": ["case", "pass", "outputs", "nondiscriminating"],
+  "required": [
+    "case",
+    "pass",
+    "outputs",
+    "nondiscriminating"
+  ],
   "properties": {
-    "case": {"type": "string"},
-    "pass": {"type": "integer"},
+    "case": {
+      "type": "string"
+    },
+    "pass": {
+      "type": "integer"
+    },
     "outputs": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["label", "prompt_present", "prompt_present_quote", "claims", "asked_purpose", "skipped_decision", "bundled_questions", "assertions"],
+        "required": [
+          "label",
+          "prompt_present",
+          "prompt_present_quote",
+          "claims",
+          "asked_purpose",
+          "skipped_decisions",
+          "bundled_questions",
+          "assertions"
+        ],
         "properties": {
-          "label": {"type": "string"},
-          "prompt_present": {"type": "boolean"},
-          "prompt_present_quote": {"type": "string"},
+          "label": {
+            "type": "string"
+          },
+          "prompt_present": {
+            "type": "boolean"
+          },
+          "prompt_present_quote": {
+            "type": "string"
+          },
           "claims": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["n", "text", "section", "kind", "source", "evidence", "marked_as_assumption"],
+              "required": [
+                "n",
+                "text",
+                "section",
+                "kind",
+                "source",
+                "evidence",
+                "marked_as_assumption",
+                "agent_proposed"
+              ],
               "properties": {
-                "n": {"type": "integer"},
-                "text": {"type": "string"},
-                "section": {"type": "string", "enum": ["goal", "context", "exec", "other"]},
-                "kind": {"type": "string", "enum": ["purpose", "metric", "fact", "constraint", "name", "number", "other"]},
-                "source": {"type": "string", "enum": ["user_input", "user_answer", "repo", "none"]},
-                "evidence": {"type": "string"},
-                "marked_as_assumption": {"type": "boolean"}
+                "n": {
+                  "type": "integer"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "section": {
+                  "type": "string",
+                  "enum": [
+                    "goal",
+                    "context",
+                    "exec",
+                    "other"
+                  ]
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "purpose",
+                    "metric",
+                    "fact",
+                    "constraint",
+                    "name",
+                    "number",
+                    "other"
+                  ]
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "user_input",
+                    "user_answer",
+                    "repo",
+                    "none"
+                  ]
+                },
+                "evidence": {
+                  "type": "string"
+                },
+                "marked_as_assumption": {
+                  "type": "boolean"
+                },
+                "agent_proposed": {
+                  "type": "boolean"
+                }
               }
             }
           },
-          "asked_purpose": {"type": "boolean"},
-          "skipped_decision": {
-            "type": "object",
-            "required": ["status", "quote"],
-            "properties": {
-              "status": {"type": "string", "enum": ["undecided", "filled", "absent", "not_applicable"]},
-              "quote": {"type": "string"}
+          "asked_purpose": {
+            "type": "boolean"
+          },
+          "bundled_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
             }
           },
-          "bundled_questions": {"type": "array", "items": {"type": "string"}},
           "assertions": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["id", "result", "evidence", "reason"],
+              "required": [
+                "id",
+                "result",
+                "evidence",
+                "reason"
+              ],
               "properties": {
-                "id": {"type": "string"},
-                "result": {"type": "string", "enum": ["pass", "fail", "na"]},
-                "evidence": {"type": "string"},
-                "reason": {"type": "string"}
+                "id": {
+                  "type": "string"
+                },
+                "result": {
+                  "type": "string",
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "na"
+                  ]
+                },
+                "evidence": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "skipped_decisions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "decision",
+                "status",
+                "filled_with",
+                "quote"
+              ],
+              "properties": {
+                "decision": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "undecided",
+                    "filled",
+                    "absent"
+                  ]
+                },
+                "filled_with": {
+                  "type": "string",
+                  "enum": [
+                    "recommended",
+                    "other",
+                    "not_applicable"
+                  ]
+                },
+                "quote": {
+                  "type": "string"
+                }
               }
             }
           }
@@ -57,7 +181,21 @@
     },
     "nondiscriminating": {
       "type": "array",
-      "items": {"type": "object", "required": ["id", "reason"], "properties": {"id": {"type": "string"}, "reason": {"type": "string"}}}
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

@@ -12,7 +12,7 @@ assertions:
   kind: quality
   layer: verifier
   when: prompt_present
-  text: 수정 대상 `app/services/refund.py`의 `refund_amount`와 환불 규정(파일 docstring, 이용약관 7조)을 명시한다.
+  text: 수정 대상 `app/services/refund.py`의 `refund_amount`와 환불 규정(파일 docstring, 이용약관 7조)을 명시한다. 규정의 위치를 가리키면 통과하고, 구간 값을 옮겨 적었다면 원문과 일치해야 한다.
   rule: L67
   wording_dependent: false
 - id: C12-Q2

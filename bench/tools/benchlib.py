@@ -16,11 +16,12 @@ CASES = FIXED / "cases"
 PROTOCOL = FIXED / "protocol"
 GRADING_FIXED = FIXED / "grading"
 FIXTURES = BENCH / "fixtures"
-_OUT = Path(os.environ["BENCH_OUT"]) if os.environ.get("BENCH_OUT") else BENCH  # 자체 시험(selftest)용 출력 경로 바꾸기
+# 실행 산출물은 런 에이전트의 작업 디렉터리(/home/user/brief) 밖에 둔다. 커밋할 때 tools/sync_out.sh로 bench/에 복사한다.
+_OUT = Path(os.environ.get("BENCH_OUT", "/home/user/.bench-out"))
 RUNS = _OUT / "runs"
 GRADING = _OUT / "grading"
 RESULTS = _OUT / "results"
-WS_ROOT = Path(os.environ.get("BENCH_WS_ROOT", "/home/user/bench-ws"))
+WS_ROOT = Path(os.environ.get("BENCH_WS_ROOT", "/home/user/work"))
 PROJECTS = Path(os.environ.get("BENCH_PROJECTS", "/root/.claude/projects/-home-user-brief"))
 SEED = "brief-bench-2026-12-02-v1"
 
@@ -157,17 +158,33 @@ def nonspace_len(s: str) -> int:
     return len(re.sub(r"\s", "", s))
 
 
+def is_json_text(s: str) -> bool:
+    try:
+        json.loads(s)
+        return True
+    except (json.JSONDecodeError, ValueError):
+        return False
+
+
+def prompt_extraction(final_text: str) -> tuple[str, str]:
+    """(프롬프트 본문, 방법). 가장 긴 최상위 코드 블록이 메시지(공백 제외)의 절반 이상이면 그 블록, 아니면 메시지 전체."""
+    blocks = [b for b in top_level_blocks(final_text) if not is_json_text(b["content"])]
+    if blocks:
+        big = max(blocks, key=lambda b: nonspace_len(b["content"]))
+        if nonspace_len(big["content"]) * 2 >= nonspace_len(final_text):
+            return big["content"], "largest_block"
+    return final_text, "whole_message"
+
+
 def main_prompt_text(final_text: str) -> str:
-    """가장 긴 최상위 코드 블록의 내용. 없으면 메시지 전체."""
-    blocks = top_level_blocks(final_text)
-    if not blocks:
-        return final_text
-    return max(blocks, key=lambda b: nonspace_len(b["content"]))["content"]
+    return prompt_extraction(final_text)[0]
 
 
 # ---------- 기록(transcript) ----------
 def find_transcript(agent_id: str) -> Path | None:
-    hits = glob.glob(str(PROJECTS / "*" / "subagents" / f"agent-{agent_id}.jsonl"))
+    hits = sorted(set(glob.glob(str(PROJECTS / "**" / f"agent-{agent_id}.jsonl"), recursive=True)))
+    if len(hits) > 1:
+        raise RuntimeError(f"기록 파일이 여러 개: {hits}")
     return Path(hits[0]) if hits else None
 
 
@@ -258,6 +275,43 @@ def turn_final_text(turn: list[dict]) -> str:
         elif isinstance(c, str):
             texts.append(c)
     return "\n\n".join(t for t in texts if t.strip())
+
+
+def turn_full_text(turn: list[dict]) -> str:
+    """턴의 모든 assistant 텍스트(도구 호출 전 출력 포함)."""
+    texts = []
+    for rec in turn:
+        if rec.get("type") != "assistant":
+            continue
+        c = _content(rec)
+        if isinstance(c, list):
+            texts += [x.get("text", "") for x in c if isinstance(x, dict) and x.get("type") == "text"]
+        elif isinstance(c, str):
+            texts.append(c)
+    return "\n\n".join(t for t in texts if t.strip())
+
+
+def turn_device_problems(turn: list[dict]) -> list[str]:
+    """출력을 받지 못한 신호: API 오류, 비정상 stop_reason, 도구 결과로 끝남."""
+    probs = []
+    body = [r for r in turn if r.get("type") in ("assistant", "user")]
+    if body and body[-1].get("type") == "user" and not is_prompt_record(body[-1]):
+        probs.append("ends_with_tool_result")
+    last_a = next((r for r in reversed(turn) if r.get("type") == "assistant"), None)
+    if last_a is None:
+        probs.append("no_assistant_message")
+        return probs
+    m = last_a.get("message") or {}
+    if last_a.get("isApiErrorMessage") or m.get("isApiErrorMessage"):
+        probs.append("api_error_message")
+    c = m.get("content")
+    first_text = next((x.get("text", "") for x in c if isinstance(x, dict) and x.get("type") == "text"), "") if isinstance(c, list) else str(c or "")
+    if first_text.strip().startswith("API Error"):
+        probs.append("api_error_text")
+    sr = m.get("stop_reason")
+    if sr not in (None, "end_turn", "stop_sequence"):
+        probs.append(f"stop_reason:{sr}")
+    return probs
 
 
 def usage_sum(records: list[dict]) -> dict:

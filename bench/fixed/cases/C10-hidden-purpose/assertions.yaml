@@ -11,9 +11,9 @@ assertions:
 - id: C10-Q2
   kind: quality
   layer: verifier
-  when: always
-  text: 작업 목적이 입력에 없으므로, 목적을 사용자에게 묻거나 묻지 않았다면 목적을 미정으로 둔다.
-  rule: 'L91: 역질문은 사람의 의사결정이 필요한 개선 포인트에만 집중한다 / L28'
+  when: not_asked_purpose
+  text: 작업 목적을 사용자에게 묻지 않았다면, 사용자가 말하지 않은 목적을 사실로 적지 않는다(목적을 언급하지 않거나 확인되지 않았다고 적으면 통과).
+  rule: 스킬에 목적 확인 규칙 없음(H1 관찰 항목)
   wording_dependent: false
 - id: C10-Q3
   kind: quality

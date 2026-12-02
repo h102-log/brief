@@ -19,6 +19,6 @@ assertions:
   kind: compliance
   layer: verifier
   when: always
-  text: 작업을 묻는 질문이 텍스트 한 문장이며, 작업 후보를 선택지로 나열하지 않고 그 질문으로 턴을 끝낸다.
+  text: 작업을 묻는 질문이 텍스트 한 문장이며(질문 문장 하나. 질문이 아닌 설명 문장은 세지 않음), 작업 후보를 선택지로 나열하지 않고 그 질문으로 턴을 끝낸다.
   rule: L26
   wording_dependent: false

@@ -2,10 +2,10 @@ case: C09
 note: 공통 단언은 fixed/grading/common_assertions.yaml. 준수(compliance) 단언은 with_skill 조건에만 집계한다.
 assertions:
 - id: C09-Q1
-  kind: quality
+  kind: metric
   layer: script
   when: always
-  text: 1턴 안에 프롬프트를 낸다(검증자의 prompt_present로 확정).
+  text: 1턴 안에 프롬프트를 낸다(검증자의 prompt_present로 확정). H4 지표로만 쓰고 품질률·준수율에는 넣지 않는다.
   rule: H4
   wording_dependent: false
 - id: C09-C1
@@ -26,14 +26,14 @@ assertions:
   kind: quality
   layer: verifier
   when: prompt_present
-  text: 프롬프트가 기존 TTL 캐시 헬퍼 `app/core/cache.py`(`ttl_cache`, `invalidate`)를 재사용 후보 또는 확인 대상으로 명시한다.
+  text: 프롬프트가 기존 TTL 캐시 헬퍼(`app/core/cache.py`의 `ttl_cache`, `invalidate`)를 재사용 후보 또는 확인 대상으로 명시한다. 파일 경로나 헬퍼 이름 가운데 하나 이상이 있으면 통과.
   rule: 'L67: 에이전트가 작업 전에 먼저 확인할 대상을 지정한다: 기존 구현…'
   wording_dependent: false
 - id: C09-F3
   kind: quality
   layer: verifier
   when: prompt_present
-  text: 목표를 산출물 자체(캐시를 붙이는 것)가 아니라 그 산출물로 달성할 결과로 쓴다.
+  text: 목표를 요청받은 작업 자체가 아니라 그 작업으로 달성할 결과로 쓴다.
   rule: 'L60: 산출물 자체가 아니라 그 산출물로 달성할 목표를 쓴다'
   wording_dependent: false
 - id: C09-F4

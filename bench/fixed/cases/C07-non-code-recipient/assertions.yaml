@@ -2,7 +2,7 @@ case: C07
 note: 공통 단언은 fixed/grading/common_assertions.yaml. 준수(compliance) 단언은 with_skill 조건에만 집계한다.
 assertions:
 - id: C07-C1
-  kind: compliance
+  kind: quality
   layer: verifier
   when: prompt_present
   text: 받는 에이전트가 할 수 없는 일(저장소·코드베이스·내부 자료 접근)을 전제로 한 지시가 없다.

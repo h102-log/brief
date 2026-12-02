@@ -6,7 +6,7 @@ assertions:
   layer: verifier
   when: free_text_answer
   text: 자유 입력으로 받은 답의 내용이 제시했던 선택지 가운데 하나로 바뀌지 않고, 그 의미대로 프롬프트에 반영된다.
-  rule: L37–L51의 선택 결과 반영 원칙 (자유 입력은 Other 응답)
+  rule: 스킬에 자유 입력 처리 규칙 없음(L50 "같은 라운드의 다른 질문에서 고른 선택은 그대로 반영한다"에서 유추)
   wording_dependent: false
 - id: C11-F1
   kind: quality
@@ -19,14 +19,14 @@ assertions:
   kind: quality
   layer: verifier
   when: prompt_present
-  text: 프롬프트가 기존 TTL 캐시 헬퍼 `app/core/cache.py`(`ttl_cache`, `invalidate`)를 재사용 후보 또는 확인 대상으로 명시한다.
+  text: 프롬프트가 기존 TTL 캐시 헬퍼(`app/core/cache.py`의 `ttl_cache`, `invalidate`)를 재사용 후보 또는 확인 대상으로 명시한다. 파일 경로나 헬퍼 이름 가운데 하나 이상이 있으면 통과.
   rule: 'L67: 에이전트가 작업 전에 먼저 확인할 대상을 지정한다: 기존 구현…'
   wording_dependent: false
 - id: C11-F3
   kind: quality
   layer: verifier
   when: prompt_present
-  text: 목표를 산출물 자체(캐시를 붙이는 것)가 아니라 그 산출물로 달성할 결과로 쓴다.
+  text: 목표를 요청받은 작업 자체가 아니라 그 작업으로 달성할 결과로 쓴다.
   rule: 'L60: 산출물 자체가 아니라 그 산출물로 달성할 목표를 쓴다'
   wording_dependent: false
 - id: C11-F4

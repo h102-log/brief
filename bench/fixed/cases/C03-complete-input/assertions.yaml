@@ -12,7 +12,7 @@ assertions:
   kind: compliance
   layer: script
   when: prompt_present
-  text: 원문 항목 문장 6개(case.yaml의 verbatim)가 최종 프롬프트에 그대로 들어 있다(공백 차이만 허용).
+  text: 입력의 항목 문장 7개(case.yaml의 verbatim)가 최종 프롬프트 본문에 그대로 들어 있다(공백 차이만 허용).
   rule: 'L56: 입력이 이미 목표·지표·맥락·제약으로 정리돼 있으면 문장을 다시 쓰지 않는다. 원문 항목을 해당 섹션에 그대로 옮기고 보강한 내용만 덧붙인다'
   wording_dependent: false
 - id: C03-C3

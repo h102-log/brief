@@ -37,9 +37,15 @@ def get_conn() -> sqlite3.Connection:
 
 
 def migrate() -> None:
+    """migrations/의 SQL을 번호 순서대로, 아직 적용하지 않은 것만 적용한다."""
     conn = get_conn()
+    conn.execute("CREATE TABLE IF NOT EXISTS schema_migrations (name TEXT PRIMARY KEY)")
+    done = {r["name"] for r in conn.execute("SELECT name FROM schema_migrations")}
     for path in sorted(Path("migrations").glob("*.sql")):
+        if path.name in done:
+            continue
         conn.executescript(path.read_text())
+        conn.execute("INSERT INTO schema_migrations (name) VALUES (?)", (path.name,))
     conn.commit()
 
 

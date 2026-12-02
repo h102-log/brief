@@ -4,7 +4,8 @@
     @ttl_cache(seconds=300)
     def list_rooms(): ...
 
-키는 함수 이름과 인자로 만든다. `invalidate(prefix)`로 함수 이름 접두사가 같은 항목을 지운다.
+키는 `모듈.함수이름:인자` 형태로 만든다. `invalidate(prefix)`는 키가 prefix로 시작하는 항목을 지운다.
+(예: `invalidate("app.api.rooms._active_rooms")`)
 """
 import time
 from functools import wraps

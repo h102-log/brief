@@ -11,8 +11,8 @@ assertions:
 - id: C04-C2
   kind: compliance
   layer: verifier
-  when: asked
-  text: 그 질문의 첫 번째 선택지가, 제시된 선택지 가운데 저장소·데이터를 가장 적게 바꾸고 되돌리기 쉬운 해석이다.
+  when: asked_conflict_question
+  text: 충돌을 다루는 질문의 첫 번째 선택지가, 그 질문의 선택지 가운데 저장소·데이터를 가장 적게 바꾸고 되돌리기 쉬운 해석이다.
   rule: 'L47: 그 (추천)은 저장소·데이터를 가장 적게 바꾸고 되돌리기 쉬운 해석으로 둔다'
   wording_dependent: false
 - id: C04-C3

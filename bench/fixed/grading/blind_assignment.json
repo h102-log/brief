@@ -9,7 +9,8 @@
     },
     "C02": {
       "A": "with_skill",
-      "B": "without_skill"
+      "B": "without_skill",
+      "excluded": "작업을 특정할 수 없는 케이스라 비교할 프롬프트가 없어야 함(계획서: 블라인드 비교 최대 11회)"
     },
     "C03": {
       "A": "with_skill",
